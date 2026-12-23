@@ -1,0 +1,48 @@
+{
+  "shift": {
+    "common_height_comparisons": 384,
+    "root_differences_within_condition": 0,
+    "changed_heights_per_version_with_timeout": 49,
+    "uninterrupted_choice_16": "v2",
+    "simulated_long": 3,
+    "measured_author_checks": 10100
+  },
+  "startup": {
+    "starts": 54,
+    "all_ready": true
+  },
+  "delivery": {
+    "old_heights": 1320,
+    "new_heights": 1320,
+    "different": 0
+  },
+  "quorums": {
+    "old_heights": 228,
+    "new_heights": 228,
+    "different": 96
+  },
+  "phases": {
+    "old": {
+      "intent_mean_us": 0.0,
+      "journal_mean_us": 0.0,
+      "fsync_inside_journal_mean_us": 0.0,
+      "image_mean_us": 741.6144187499999,
+      "replace_mean_us": 1376.79754375,
+      "check_mean_us": 0.0,
+      "metrics_mean_us": 609.7655125,
+      "storage_mean_us": 2114.01780625,
+      "storage_p99_us": 3263.65
+    },
+    "new": {
+      "intent_mean_us": 597.2597000000001,
+      "journal_mean_us": 2045.53419375,
+      "fsync_inside_journal_mean_us": 767.09295625,
+      "image_mean_us": 1362.62546875,
+      "replace_mean_us": 1290.0176312499998,
+      "check_mean_us": 1221.5585499999997,
+      "metrics_mean_us": 620.15644375,
+      "storage_mean_us": 6512.3971375,
+      "storage_p99_us": 9339.9
+    }
+  }
+}

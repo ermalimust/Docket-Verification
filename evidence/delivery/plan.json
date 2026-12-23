@@ -1,0 +1,116 @@
+{
+  "spec": {
+    "purpose": "Full commit-latency distribution (p50/p95/p99/p99.9) under sustained empty-block operation.",
+    "n": [
+      4,
+      7,
+      16
+    ],
+    "networks": [
+      "LAN",
+      "WAN_EMULATED"
+    ],
+    "heights": 100,
+    "warmup_heights": 10,
+    "mempool_depth": 0,
+    "replicates": 1
+  },
+  "jobs": [
+    {
+      "campaign": "tail",
+      "ordinal": 8,
+      "id": "tail-n7-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 12,
+      "id": "tail-n16-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 9,
+      "id": "tail-n16-B0_NATIVE-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 3,
+      "id": "tail-n4-B4_FULL-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 4,
+      "id": "tail-n4-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 11,
+      "id": "tail-n16-B4_FULL-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 10,
+      "id": "tail-n16-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 6,
+      "id": "tail-n7-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 2,
+      "id": "tail-n4-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 5,
+      "id": "tail-n7-B0_NATIVE-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 7,
+      "id": "tail-n7-B4_FULL-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 1,
+      "id": "tail-n4-B0_NATIVE-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    }
+  ]
+}

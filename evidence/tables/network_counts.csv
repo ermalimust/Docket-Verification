@@ -1,0 +1,5 @@
+﻿identity_id,final_scheduler_weight,target_share,proposer_count,observed_share,absolute_share_error,maximum_missed_opportunities_between_selections,longest_consecutive_selection_run
+v1,9,0.75,7499,0.7499,0.00009999999999998899,1,4
+v2,1,0.08333333333333333,834,0.0834,0.0000666666666666732,11,1
+v3,1,0.08333333333333333,833,0.0833,0.00003333333333332966,11,1
+v4,1,0.08333333333333333,834,0.0834,0.0000666666666666732,11,1

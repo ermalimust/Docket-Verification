@@ -1,0 +1,494 @@
+diff --git a/experiments/code/bft_prototype/checkpoint.mjs b/experiments/code/bft_prototype/checkpoint.mjs
+new file mode 100644
+--- /dev/null
++++ b/experiments/code/bft_prototype/checkpoint.mjs
+@@ -0,0 +1,210 @@
++// Storage for the single-writer, fixed-configuration RC7 prototype (Node >= 22).
++// One synced decision per committed height. The JSON image is a materialization.
++// Assumes trustworthy local files, no rollback of all files and one writer per
++// data directory. This does not replace a host's lock or signing journal.
++import fs from "node:fs";
++import path from "node:path";
++import { canonicalize, utf8Compare } from "../common/canonical_json.mjs";
++import {
++  finalizeCommittedBlock, schedulerRoot, stateRoot
++} from "../reference_model/reference_model.mjs";
++import { verifyNetworkMessage } from "./network_crypto.mjs";
++
++function check(ok, text) {
++  if (!ok) throw new Error("checkpoint: " + text);
++}
++
++function readOptional(file) {
++  try { return fs.readFileSync(file, "utf8"); }
++  catch (e) { if (e.code !== "ENOENT") throw e; return null; }
++}
++
++function parseLines(text, name) {
++  check(text.length > 0 && text.endsWith("\n"), name + " missing or incomplete");
++  return text.slice(0, -1).split("\n").map((row) => JSON.parse(row));
++}
++
++function validateImage(state) {
++  check(state && typeof state.height === "string" && /^(0|[1-9][0-9]*)$/.test(state.height),
++        "invalid snapshot height");
++  check(state.state_root === stateRoot(state), "snapshot root mismatch");
++}
++
++// A resolution carries the proposal and the individual signed COMMIT messages.
++// They must all refer to this exact proposal and predecessor, from distinct members.
++export function matchesVote(proposal, vote) {
++  const p = proposal.body;
++  const b = vote?.body;
++  return vote?.type === "COMMIT" && b && b.epoch === p.epoch && b.height === p.height &&
++    b.round === p.round && b.proposal_digest === proposal.digest &&
++    b.predecessor_state_root === p.predecessor_state_root;
++}
++
++function replayOne(state, row, publicKeys, quorum) {
++  const { proposal, votes } = row;
++  const p = proposal.body;
++  check(row.kind === "decision" && proposal.type === "PRE_PREPARE" &&
++    proposal.signer_id === p.proposer && publicKeys.has(p.proposer) &&
++    verifyNetworkMessage(proposal, publicKeys.get(p.proposer)), "proposal evidence");
++  check(p.epoch === state.gamma.epoch && p.height === (BigInt(state.height) + 1n).toString() &&
++    p.predecessor_state_root === state.state_root && p.scheduler_root === schedulerRoot(state) &&
++    Array.isArray(p.timeout_qcs) && p.round === String(p.timeout_qcs.length),
++    "decision chain mismatch");
++  check(Array.isArray(votes) && votes.length >= quorum, "incomplete certificate");
++  const seen = new Set();
++  for (const v of votes) {
++    check(matchesVote(proposal, v) && publicKeys.has(v.signer_id) && !seen.has(v.signer_id) &&
++      verifyNetworkMessage(v, publicKeys.get(v.signer_id)), "commit evidence");
++    seen.add(v.signer_id);
++  }
++  const next = finalizeCommittedBlock(state, p);
++  check(next.height === p.height && next.state_root === row.state_root, "replay mismatch");
++  return next;
++}
++
++export class CheckpointStore {
++  constructor(dir, node, genesis, emit) {
++    this.statePath = path.join(dir, "state.json");
++    this.tmp = this.statePath + ".tmp";
++    this.log = path.join(dir, "decisions.ndjson");
++    this.events = path.join(dir, "events.ndjson");
++    this.emit = emit;
++    this.genesis = genesis;
++    this.node = node;
++    this.phase = "open";
++    this.lastStored = null;
++    this.lastJournaled = null;
++    this.retries = 0;
++    validateImage(genesis);
++    this.keys = new Map(genesis.gamma.validators.map((v) => [v.identity_id, v.public_key_pem]));
++    this.q = Number(genesis.gamma.q);
++    check(this.keys.has(node) && this.keys.size === genesis.gamma.validators.length &&
++      Number.isSafeInteger(this.q) && this.q > 0 && this.q <= this.keys.size, "genesis configuration");
++  }
++
++  // Fail closed on incomplete, inconsistent or unanchored storage. A .tmp
++  // file alone never constitutes a decision. Rebuild only by checked replay.
++  recover() {
++    const journal = readOptional(this.log);
++    const image = readOptional(this.statePath);
++    const temp = readOptional(this.tmp);
++    const trace = readOptional(this.events);
++    const header = { format: "docket-decisions-v1", node: this.node,
++                     genesis: this.genesis.state_root, height: this.genesis.height };
++    let current = this.genesis;
++    const notifications = new Map();
++    const roots = new Map([[current.height, current.state_root]]);
++    if (journal === null) {
++      check(image === null && temp === null && !trace, "missing journal in existing run");
++      fs.writeFileSync(this.log, JSON.stringify(header) + "\n", { flag: "wx", flush: true });
++    } else {
++      const rows = parseLines(journal, "decision journal");
++      check(canonicalize(rows[0]) === canonicalize(header), "wrong journal origin");
++      for (let i = 1; i < rows.length; ++i) {
++        current = replayOne(current, rows[i], this.keys, this.q);
++        roots.set(current.height, current.state_root);
++        const { proposal, votes } = rows[i];
++        notifications.set(current.height, {
++          height: current.height, state_root: current.state_root, round: proposal.body.round,
++          proposer: proposal.body.proposer, proposal_digest: proposal.digest,
++          commit_signers: votes.map(v => v.signer_id).sort(utf8Compare)
++        });
++      }
++    }
++    this.logSize = fs.statSync(this.log).size;
++    this.lastJournaled = current.height;
++    if (trace) {
++      for (const ev of parseLines(trace, "event history")) {
++        if (ev.type === "COMMITTED") {
++          const record = notifications.get(ev.height);
++          check(record && record.proposal_digest === ev.proposal_digest &&
++            record.proposer === ev.proposer && record.round === ev.round, "duplicate or inconsistent commit event");
++          notifications.delete(ev.height);
++        }
++        if (["DECIDED", "COMMITTED", "PERSIST_OK", "READY", "PERSIST_FAILED"].includes(ev.type)) {
++          check(ev.identity_id === this.node && roots.get(ev.height) === ev.state_root &&
++                roots.has(ev.height), "event absent from verified journal");
++        }
++      }
++    }
++    let old = null;
++    if (image !== null) {
++      old = JSON.parse(image);
++      validateImage(old);
++      check(roots.get(old.height) === old.state_root, "snapshot not on verified chain");
++      this.lastStored = old.height;
++    }
++    if (temp !== null) {
++      // Incomplete writes must be examined rather than silently discarded.
++      const staged = JSON.parse(temp);
++      validateImage(staged);
++      check(roots.get(staged.height) === staged.state_root, "unexplained temporary image");
++    }
++    if (old?.state_root !== current.state_root || temp !== null) {
++      this.install(current);
++      if (journal !== null) this.emit("REPLAY_INSTALLED", {
++        from_height: old?.height ?? null, height: current.height, state_root: current.state_root
++      });
++    }
++    // An exit may occur between installation and the separate observation
++    // event. Reconstruct the missing observation once, and flag its time as
++    // replay time so latency calculations can exclude it.
++    for (const record of notifications.values()) {
++      this.emit("COMMITTED", { ...record, recovered: true });
++    }
++    this.phase = "ready";
++    return current;
++  }
++
++  save(previous, next, proposal, votes) {
++    this.phase = "journal";
++    check(previous.height === this.lastStored && this.lastJournaled === previous.height &&
++          (BigInt(previous.height) + 1n).toString() === next.height &&
++          proposal.body.height === next.height && proposal.body.predecessor_state_root === previous.state_root &&
++          votes.length >= this.q && votes.every((v) => matchesVote(proposal, v)) &&
++          new Set(votes.map((v) => v.signer_id)).size === votes.length, "nonconsecutive decision");
++    // Signatures were verified by handleMessage before insertion into commitVotes.
++    const row = { kind: "decision", proposal, votes, state_root: next.state_root };
++    // r+ does not silently create a replacement journal if the file disappears.
++    const fd = fs.openSync(this.log, "r+");
++    try {
++      const bytes = Buffer.from(JSON.stringify(row) + "\n", "utf8");
++      const start = fs.fstatSync(fd).size;
++      check(start === this.logSize, "journal size changed");
++      let total = 0;
++      while (total < bytes.length) {
++        const n = fs.writeSync(fd, bytes, total, bytes.length - total, start + total);
++        check(n > 0, "short write");
++        total += n;
++      }
++      fs.fsyncSync(fd);
++      this.logSize += total;
++    } finally { fs.closeSync(fd); }
++    this.lastJournaled = next.height;
++    this.install(next);
++    this.phase = "ready";
++  }
++
++  install(next) {
++    this.phase = "snapshot";
++    const bytes = JSON.stringify(next, null, 2) + "\n";
++    fs.writeFileSync(this.tmp, bytes, { flush: true });
++    this.phase = "rename";
++    const delays = [10, 20, 40, 80];
++    for (let attempt = 0; ; ++attempt) {
++      try { fs.renameSync(this.tmp, this.statePath); break; }
++      catch (err) {
++        if (!["EPERM", "EBUSY", "EACCES"].includes(err.code) || attempt >= delays.length) throw err;
++        this.retries++;
++        this.emit("RENAME_RETRY", { height: next.height, code: err.code, delay_ms: delays[attempt] });
++        // Keep the state transition synchronous. No other callback may observe
++        // or modify the candidate while replacement is in progress.
++        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, delays[attempt]);
++      }
++    }
++    this.phase = "readback";
++    check(fs.readFileSync(this.statePath, "utf8") === bytes, "readback mismatch");
++    this.lastStored = next.height;
++    this.emit("PERSIST_OK", { height: next.height, state_root: next.state_root });
++  }
++}
+diff --git a/experiments/code/bft_prototype/replica.mjs b/experiments/code/bft_prototype/replica.mjs
+--- a/experiments/code/bft_prototype/replica.mjs
++++ b/experiments/code/bft_prototype/replica.mjs
+@@ -1,4 +1,5 @@
+ import fs from "node:fs";
++import { CheckpointStore, matchesVote } from "./checkpoint.mjs";
+ import http from "node:http";
+ import path from "node:path";
+ import process from "node:process";
+@@ -27,13 +28,16 @@
+ const dataDir = path.resolve(config.data_dir);
+ fs.mkdirSync(dataDir, { recursive: true });
+ 
+-const statePath = path.join(dataDir, "state.json");
+ const eventPath = path.join(dataDir, "events.ndjson");
+ const metricPath = path.join(dataDir, "metrics.json");
+-let state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : config.genesis_state;
+-if (state.state_root !== stateRoot(state)) throw new Error("persisted/genesis state root mismatch");
+-
+ const id = config.identity_id;
++const controlToken = process.env.ACCUCHAIN_CONTROL_TOKEN;
++if (typeof controlToken !== "string" || Buffer.byteLength(controlToken, "utf8") < 32) {
++  throw new Error("ACCUCHAIN_CONTROL_TOKEN must contain at least 32 bytes");
++}
++const store = new CheckpointStore(dataDir, id, config.genesis_state, event);
++let storageError = null;
++let state = store.recover();
+ const privateKey = config.private_key_pem;
+ const peers = config.peers;
+ const publicKeys = Object.fromEntries(state.gamma.validators.map((entry) => [entry.identity_id, entry.public_key_pem]));
+@@ -93,13 +97,37 @@
+   fs.appendFileSync(eventPath, JSON.stringify({ ts_ms: Date.now(), identity_id: id, type, ...details }) + "\n", "utf8");
+ }
+ 
+-function persist() {
+-  const started = process.hrtime.bigint();
+-  const temp = `${statePath}.tmp`;
+-  fs.writeFileSync(temp, JSON.stringify(state, null, 2) + "\n", "utf8");
+-  fs.renameSync(temp, statePath);
+-  fs.writeFileSync(metricPath, JSON.stringify(metrics, null, 2) + "\n", "utf8");
+-  metrics.persist_ns = (BigInt(metrics.persist_ns) + (process.hrtime.bigint() - started)).toString();
++function saveMetrics() {
++  try {
++    fs.writeFileSync(metricPath, JSON.stringify(metrics, null, 2) + "\n", "utf8");
++  } catch (error) {
++    // Telemetry is not a decision or snapshot. Keep its status separate.
++    try { event("METRICS_WRITE_FAILED", { height: state.height, code: error.code }); }
++    catch { process.stderr.write("Unable to log metric write failure\n"); }
++  }
++}
++
++function assertReady() {
++  if (shuttingDown) throw new Error("replica stopping");
++  if (storageError) throw new Error("replica requires checkpoint recovery");
++}
++
++function persistCandidate(next, proposal, votes) {
++  const tick = process.hrtime.bigint();
++  const details = { height: next.height, state_root: next.state_root };
++  try {
++    store.phase = "decision_event";
++    event("DECIDED", { ...details, proposal_digest: proposal.digest });
++    store.save(state, next, proposal, votes);
++  } catch (err) {
++    storageError = { ...details, stage: store.phase, code: err.code ?? "CHECKPOINT_ERROR" };
++    clearTimer();
++    try { event("PERSIST_FAILED", storageError); }
++    catch { process.stderr.write("Storage failure, recovery required\n"); }
++    throw err;
++  } finally {
++    metrics.persist_ns = (BigInt(metrics.persist_ns) + process.hrtime.bigint() - tick).toString();
++  }
+ }
+ 
+ function peerUrl(peer, endpoint) {
+@@ -119,6 +147,7 @@
+       const jitter = networkJitterMs > 0 ? sample % (networkJitterMs + 1) : 0;
+       await new Promise((resolve) => setTimeout(resolve, networkDelayMs + jitter));
+     }
++    if (storageError || shuttingDown) return;
+     const response = await fetch(url, {
+       method: "POST",
+       headers: { "content-type": "application/json" },
+@@ -131,6 +160,7 @@
+ }
+ 
+ async function broadcast(message) {
++  assertReady();
+   await Promise.all(peers.filter((peer) => peer.identity_id !== id).map((peer) => postJson(peerUrl(peer, "/message"), message)));
+ }
+ 
+@@ -175,6 +205,7 @@
+ }
+ 
+ async function drive() {
++  assertReady();
+   const height = currentHeight();
+   const round = roundNumber();
+   const key = `${height}:${round}`;
+@@ -275,14 +306,18 @@
+   const commits = commitVotes.get(proposalDigest);
+   if (!proposal || !commits || commits.size < q) return;
+   if (proposal.body.height !== currentHeight()) return;
++  const acceptedVotes = [...commits.values()].filter((v) => matchesVote(proposal, v));
++  if (acceptedVotes.length < q) return;
+   const finalizeStarted = process.hrtime.bigint();
+-  state = finalizeCommittedBlock(state, {
++  const next = finalizeCommittedBlock(state, {
+     proposer: proposal.body.proposer,
+     timeout_qcs: proposal.body.timeout_qcs,
+     work_admissions: proposal.body.work_admissions
+   });
+   metrics.finalize_ns = (BigInt(metrics.finalize_ns) +
+     (process.hrtime.bigint() - finalizeStarted)).toString();
++  persistCandidate(next, proposal, acceptedVotes);
++  state = next;
+   committedDigests.add(proposalDigest);
+   mempool = mempool.filter((work) => !proposal.body.work_admissions.some((included) => included.work_id === work.work_id));
+   metrics.commits += 1;
+@@ -295,7 +330,7 @@
+     round: proposal.body.round,
+     proposal_digest: proposalDigest,
+     state_root: state.state_root,
+-    commit_signers: [...commits.keys()].sort(utf8Compare)
++    commit_signers: acceptedVotes.map((v) => v.signer_id).sort(utf8Compare)
+   });
+   clearTimer();
+   timeoutPrefix = [];
+@@ -307,7 +342,7 @@
+   timeoutVoteDigestBySignerRound.clear();
+   sentPrepare.clear();
+   sentCommit.clear();
+-  persist();
++  saveMetrics();
+   if (autoDriveUntilHeight !== null && BigInt(state.height) < autoDriveUntilHeight) {
+     setImmediate(() => {
+       drive().catch((error) => event("AUTO_DRIVE_ERROR", { message: error.message }));
+@@ -316,6 +351,7 @@
+ }
+ 
+ async function initiateTimeout(height, round) {
++  if (storageError || shuttingDown) return;
+   if (height !== currentHeight() || round !== roundNumber()) return;
+   const body = expectedTimeoutBody(state, timeoutPrefix);
+   const digest = timeoutQcDigest(body);
+@@ -387,6 +423,7 @@
+ }
+ 
+ async function handleMessage(message, self = false) {
++  assertReady();
+   if (message.type === "TIMEOUT_VOTE") return handleTimeoutVote(message, self);
+   if (!self && !verify(message)) throw new Error("network message signature invalid");
+   if (message.type === "PRE_PREPARE") {
+@@ -417,7 +454,7 @@
+       throw new Error("commit context mismatch");
+     }
+     const votes = voteMap(commitVotes, message.body.proposal_digest);
+-    votes.set(message.signer_id, message.signature);
++    votes.set(message.signer_id, message);
+     await maybeFinalize(message.body.proposal_digest);
+     return;
+   }
+@@ -428,11 +465,6 @@
+   const body = JSON.stringify(object);
+   response.writeHead(status, { "content-type": "application/json", "content-length": Buffer.byteLength(body) });
+   response.end(body);
+-}
+-
+-const controlToken = process.env.ACCUCHAIN_CONTROL_TOKEN;
+-if (typeof controlToken !== "string" || Buffer.byteLength(controlToken, "utf8") < 32) {
+-  throw new Error("ACCUCHAIN_CONTROL_TOKEN must contain at least 32 bytes");
+ }
+ 
+ function isAuthorizedControlRequest(request) {
+@@ -470,11 +502,21 @@
+   });
+   request.on("end", async () => {
+     try {
++      if (storageError && !(request.method === "POST" && request.url === "/control/stop")) {
++        jsonResponse(response, request.method === "GET" && request.url === "/status" ? 200 : 503, {
++          identity_id: id, ready: false, recovery_required: true, storage_error: storageError,
++          journal_height: store.lastJournaled, persisted_height: store.lastStored
++        });
++        return;
++      }
+       const raw = Buffer.concat(chunks);
+       if (request.method === "GET" && request.url === "/status") {
+         jsonResponse(response, 200, {
+           identity_id: id,
+           ready: true,
++          journal_height: store.lastJournaled,
++          persisted_height: store.lastStored,
++          rename_retries: store.retries,
+           height: state.height,
+           state_root: state.state_root,
+           authorization_hash: authorizationHash(state),
+@@ -536,11 +578,15 @@
+       }
+       if (request.method === "POST" && request.url === "/control/stop") {
+         jsonResponse(response, 200, { ok: true });
+-        setTimeout(() => server.close(() => process.exit(0)), 10);
++        beginShutdown();
+         return;
+       }
+       jsonResponse(response, 404, { error: "not found" });
+     } catch (error) {
++      if (storageError) {
++        jsonResponse(response, 503, { ready: false, recovery_required: true, storage_error: storageError });
++        return;
++      }
+       event("REQUEST_REJECTED", { url: request.url, error: String(error.message ?? error) });
+       jsonResponse(response, 400, { error: String(error.message ?? error) });
+     }
+@@ -548,21 +594,20 @@
+ });
+ 
+ server.listen(config.port, config.bind_host ?? "127.0.0.1", () => {
+-  persist();
++  saveMetrics();
+   event("READY", { port: config.port, height: state.height, state_root: state.state_root });
+   process.stdout.write(JSON.stringify({ status: "READY", identity_id: id, port: config.port }) + "\n");
+ });
+ 
+ let shuttingDown = false;
+-process.on("SIGTERM", () => {
++function beginShutdown() {
+   if (shuttingDown) return;
+   shuttingDown = true;
+   clearTimer();
+-  persist();
+-  server.close(() => process.exit(0));
++  // Let libuv finish outstanding close callbacks, including those belonging
++  // to outbound HTTP traffic. Do not force process.exit() from a close callback.
++  server.close();
+   server.closeIdleConnections?.();
+-  const closeConnections = setTimeout(() => server.closeAllConnections?.(), 250);
+-  closeConnections.unref();
+-  const forceExit = setTimeout(() => process.exit(0), 2000);
+-  forceExit.unref();
+-});
++  setTimeout(() => server.closeAllConnections?.(), 500).unref();
++}
++process.on("SIGTERM", beginShutdown);
+diff --git a/experiments/runners/run_censorship_network.mjs b/experiments/runners/run_censorship_network.mjs
+--- a/experiments/runners/run_censorship_network.mjs
++++ b/experiments/runners/run_censorship_network.mjs
+@@ -92,7 +92,7 @@
+ for (const peer of peers) {
+   const dir = path.join(runDir, peer.identity_id);
+   fs.mkdirSync(dir, { recursive: true });
+-  for (const name of ["state.json", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
++  for (const name of ["state.json", "state.json.tmp", "decisions.ndjson", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
+     const file = path.join(dir, name);
+     if (fs.existsSync(file)) fs.rmSync(file);
+   }
+diff --git a/experiments/runners/run_network_extended.mjs b/experiments/runners/run_network_extended.mjs
+--- a/experiments/runners/run_network_extended.mjs
++++ b/experiments/runners/run_network_extended.mjs
+@@ -42,7 +42,7 @@
+   for (const peer of peers) {
+     const dir = path.join(runDir, peer.identity_id);
+     fs.mkdirSync(dir, { recursive: true });
+-    for (const name of ["state.json", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
++    for (const name of ["state.json", "state.json.tmp", "decisions.ndjson", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
+       const file = path.join(dir, name);
+       if (fs.existsSync(file)) fs.rmSync(file);
+     }
+diff --git a/experiments/runners/run_network_smoke.mjs b/experiments/runners/run_network_smoke.mjs
+--- a/experiments/runners/run_network_smoke.mjs
++++ b/experiments/runners/run_network_smoke.mjs
+@@ -36,7 +36,7 @@
+   for (const peer of peers) {
+     const dir = path.join(runDir, peer.identity_id);
+     fs.mkdirSync(dir, { recursive: true });
+-    for (const name of ["state.json", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
++    for (const name of ["state.json", "state.json.tmp", "decisions.ndjson", "events.ndjson", "metrics.json", "stdout.log", "stderr.log"]) {
+       const file = path.join(dir, name);
+       if (fs.existsSync(file)) fs.rmSync(file);
+     }

@@ -1,0 +1,918 @@
+{
+  "scope": "Docket RC7, censorship-network-01, v1 state snapshot restart verification",
+  "platform": {
+    "windows_build": 26300,
+    "node": "v24.13.1",
+    "python": "3.12.14"
+  },
+  "package_sha256": "d0b6c86c6f9412195bd1c816fcbcb15dcd308ff083fb6f2bd15914abd76c3c1f",
+  "vector_order": [
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+  ],
+  "historical": {
+    "archived_trace": "experiments/runs/rc7/censorship-network-01/run/v1/events.ndjson",
+    "v1_events": [
+      {
+        "line": 7126,
+        "ts_ms": 1786154193659,
+        "utc": "2026-08-08T01:56:33.659Z",
+        "type": "COMMITTED",
+        "height": 1189,
+        "proposer": "v1",
+        "state_root": "13217bfd5ef3ce39d94bf229401c35055ffc9fee3aa0e60360cf22ad957e7e92"
+      },
+      {
+        "line": 7133,
+        "ts_ms": 1786154193667,
+        "utc": "2026-08-08T01:56:33.667Z",
+        "type": "COMMITTED",
+        "height": 1190,
+        "proposer": "v1",
+        "state_root": "84f59f37b2ae6ca39108bce3c5fb51d898615f2e05295d0049b06837031f04aa"
+      },
+      {
+        "line": 7134,
+        "ts_ms": 1786154193668,
+        "utc": "2026-08-08T01:56:33.668Z",
+        "type": "REQUEST_REJECTED",
+        "error": "EPERM",
+        "operation": "rename state.json.tmp -> state.json",
+        "height": null,
+        "inferred_height": 1190
+      },
+      {
+        "line": 7140,
+        "ts_ms": 1786154193674,
+        "utc": "2026-08-08T01:56:33.674Z",
+        "type": "COMMITTED",
+        "height": 1191,
+        "proposer": "v4",
+        "state_root": "bbb5ad39f0a165cdff89ab9700f92d3882b39cd1e4b55548ac45c3f1a1d99d6e"
+      }
+    ],
+    "matching_commits_across_replicas": 8000,
+    "rename_failure_count": 1,
+    "original_handle_owner": null,
+    "terminal_snapshot_sha256": "f2d28de7d0924559f15e396e5e96949758e5b5c96cb61d9c87c6879ad15c0db3",
+    "archived_restart_heights": [
+      2,
+      3
+    ]
+  },
+  "trial_notes": {
+    "none": "no additional handle",
+    "other": "read-only metrics.json; share read/write/delete",
+    "allow": "read-only state.json; share read/write/delete",
+    "deny": "read-only state.json; share read/write",
+    "restart": "all = restart all nodes, v1 = restart v1 only, then check again after 1 second",
+    "full_state_1191": "true = verified against full control image at 1191, false = test stopped after observing the stale primary, no claim about later progress",
+    "shutdown": "native control stop without exit flush, not a power cut"
+  },
+  "trials": [
+    {
+      "repetition": 1,
+      "restart": "all",
+      "reader": "none",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 1,
+      "restart": "all",
+      "reader": "other",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 1,
+      "restart": "all",
+      "reader": "allow",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 1,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 1,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 1,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 1,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 2,
+      "restart": "all",
+      "reader": "none",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 2,
+      "restart": "all",
+      "reader": "other",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 2,
+      "restart": "all",
+      "reader": "allow",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 2,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 2,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 2,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 2,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 3,
+      "restart": "all",
+      "reader": "none",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 3,
+      "restart": "all",
+      "reader": "other",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 0,
+      "primary_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": null,
+      "reload": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v4",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 3,
+      "restart": "all",
+      "reader": "allow",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 3,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 3,
+      "restart": "all",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    },
+    {
+      "repetition": 3,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": false,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "next_proposer": [
+        "v1",
+        "v4",
+        "v4",
+        "v4"
+      ],
+      "root_prefix_on_reload": [
+        "13217bfd5ef3ce39",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3",
+        "84f59f37b2ae6ca3"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": false
+    },
+    {
+      "repetition": 3,
+      "restart": "v1",
+      "reader": "deny",
+      "memory_after_1190": [
+        1190,
+        1190,
+        1190,
+        1190
+      ],
+      "continue_before_restart": true,
+      "rename_errors": 1,
+      "primary_after_1190": [
+        1189,
+        1190,
+        1190,
+        1190
+      ],
+      "tmp_at_capture": 1190,
+      "reload": [
+        1191,
+        1191,
+        1191,
+        1191
+      ],
+      "next_proposer": [
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "root_prefix_on_reload": [
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd",
+        "bbb5ad39f0a165cd"
+      ],
+      "checked_root_and_authorization": true,
+      "full_state_1191": true
+    }
+  ],
+  "excluded": "Pilot batches, including one aborted on a non-zero child exit during teardown, are not pooled with this complete batch.",
+  "source_sha256": "e4d83a182a417ba60477ecb1633876a2f03aabcb2af05c0b52f38b7b9788daff"
+}

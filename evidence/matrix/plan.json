@@ -1,0 +1,3725 @@
+{
+  "sha256": {
+    "matrix.py": "70d02e47cee44bbd681d86a016040abe2777f19624a92ea7b8786db2ecf0be93",
+    "matrix.mjs": "75b449e3f45f7579efe501b4a33dd0b3cd84abcdace414490119d1b611842c8e",
+    "replica.mjs": "b1270e0320ae08ba41786709d582a079f6b4a5d6b752dda9f9f66b14168ff0ef",
+    "checkpoint.mjs": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b"
+  },
+  "node": "v24.13.1",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "cases": [
+    {
+      "campaign": "pilot",
+      "ordinal": 6,
+      "id": "pilot-n4-B4_FULL-LAN-TOP_SILENT-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 8,
+      "id": "pilot-n4-B4_FULL-WAN_EMULATED-TOP_SILENT-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 7,
+      "id": "pilot-n4-B4_FULL-WAN_EMULATED-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 4,
+      "id": "pilot-n4-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 3,
+      "id": "pilot-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 1,
+      "id": "pilot-n4-B0_NATIVE-LAN-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 5,
+      "id": "pilot-n4-B4_FULL-LAN-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "pilot",
+      "ordinal": 2,
+      "id": "pilot-n4-B0_NATIVE-LAN-TOP_SILENT-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 51,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 35,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 153,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 139,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 14,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 31,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 147,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 71,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 73,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 93,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 67,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 136,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 49,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 15,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 99,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 77,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 78,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 150,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 138,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 22,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 66,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 151,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 142,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 5,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 144,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 63,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 1,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 52,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 11,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 88,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 18,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 128,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 84,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 59,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 45,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 112,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 83,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 9,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 80,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 91,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 2,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 114,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 156,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 122,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 74,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 41,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 158,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 65,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 127,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 135,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 47,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 120,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 108,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 57,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 130,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 16,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 121,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 81,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 85,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 46,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 27,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 146,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 39,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 76,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 160,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 82,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 102,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 119,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 155,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 98,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 143,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 54,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 116,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 30,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 87,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 96,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 3,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 100,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 48,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 42,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 110,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 90,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 70,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 68,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 53,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 148,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 50,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 104,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 25,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 32,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 137,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 105,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 117,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 157,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 44,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 37,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 154,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 89,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 29,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 26,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 92,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 60,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 111,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 132,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 34,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 4,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 103,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 94,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 159,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 21,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 115,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 134,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r14",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 149,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 123,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 118,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 6,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 75,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 152,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 23,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 125,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 28,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 13,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 101,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 19,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 72,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 17,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 79,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r19",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 10,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 131,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r11",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 20,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 40,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 113,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 7,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 86,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 43,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 61,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 55,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 141,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 145,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 33,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 140,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r20",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 62,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 95,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r15",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 69,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 8,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 12,
+      "id": "main-n7-B0_NATIVE-LAN-HEALTHY-r12",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 56,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 109,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 58,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 64,
+      "id": "main-n7-B0_NATIVE-WAN_EMULATED-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 38,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r18",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 36,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r16",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 107,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 124,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 129,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 126,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 24,
+      "id": "main-n7-B0_NATIVE-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 133,
+      "id": "main-n7-B4_FULL-WAN_EMULATED-HEALTHY-r13",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 97,
+      "id": "main-n7-B4_FULL-LAN-HEALTHY-r17",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "main",
+      "ordinal": 106,
+      "id": "main-n7-B4_FULL-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 43,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 9,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 38,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 4,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 12,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 5,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 16,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 69,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 15,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 54,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 65,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 35,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 50,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 1,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 68,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 64,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 27,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 32,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 23,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 29,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 26,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 71,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 63,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 20,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 79,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 76,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 49,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 36,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 77,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 56,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 40,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 61,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 10,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 47,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 39,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 72,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 41,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 24,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 37,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 2,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 30,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 17,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 55,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 25,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 60,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 53,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 28,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 48,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 11,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 13,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 67,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 3,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 19,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 59,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 7,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 34,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 57,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 22,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 52,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 33,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 75,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 58,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 78,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 51,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 44,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 66,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 14,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 70,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 80,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 73,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 62,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 6,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 8,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 31,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-TOP_SILENT-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 46,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 42,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 21,
+      "id": "ablation-n7-B2_EXACT_ID_ONLY-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 45,
+      "id": "ablation-n7-B3_NO_TIMEOUT-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 18,
+      "id": "ablation-n7-B1_ADMISSION_ONLY-LAN-TOP_SILENT-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "ablation",
+      "ordinal": 74,
+      "id": "ablation-n7-B5_STATIC_WEIGHT-LAN-TOP_SILENT-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 19,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r09",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 91,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 86,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r06",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 69,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 49,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 10,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r10",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 35,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r05",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 37,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r07",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 107,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r07",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 26,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r06",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 119,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r09",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 99,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r09",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 13,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 47,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 15,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r05",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 102,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 11,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 62,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 106,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r06",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 95,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r05",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 120,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r10",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 24,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r04",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 32,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 116,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r06",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 8,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r08",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 85,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r05",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 80,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 22,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 111,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 36,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r06",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 30,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r10",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 76,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 33,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 87,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r07",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 20,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r10",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 4,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r04",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 75,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 60,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 68,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 23,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 97,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r07",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 34,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r04",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 27,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r07",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 61,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 57,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 114,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r04",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 105,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r05",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 58,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 117,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r07",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 70,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 50,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r10",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 53,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 45,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 93,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 103,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 98,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r08",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 48,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 67,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 38,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r08",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 46,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 56,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 78,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r08",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 65,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 17,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r07",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 72,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 73,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 40,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r10",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 3,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 2,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 42,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 55,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r05",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 63,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 109,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r09",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 94,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r04",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 39,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r09",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 25,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r05",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 31,
+      "id": "scale-n4-B4_FULL-WAN_EMULATED-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 90,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r10",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 12,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 82,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 74,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 71,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 108,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r08",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 112,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 118,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r08",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 44,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 5,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r05",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 79,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 21,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 110,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r10",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 83,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 16,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r06",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 64,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 41,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 115,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r05",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 81,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 7,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r07",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 52,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 9,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r09",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 28,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r08",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 29,
+      "id": "scale-n4-B4_FULL-LAN-HEALTHY-r09",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 89,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r09",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 88,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r08",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 66,
+      "id": "scale-n7-B4_FULL-LAN-HEALTHY-r06",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 96,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r06",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 54,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r04",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 14,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r04",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 113,
+      "id": "scale-n10-B4_FULL-WAN_EMULATED-HEALTHY-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 100,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r10",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 1,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 59,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r09",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 51,
+      "id": "scale-n7-B0_NATIVE-WAN_EMULATED-HEALTHY-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 84,
+      "id": "scale-n10-B0_NATIVE-LAN-HEALTHY-r04",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 18,
+      "id": "scale-n4-B0_NATIVE-WAN_EMULATED-HEALTHY-r08",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 101,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 43,
+      "id": "scale-n7-B0_NATIVE-LAN-HEALTHY-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 6,
+      "id": "scale-n4-B0_NATIVE-LAN-HEALTHY-r06",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 104,
+      "id": "scale-n10-B4_FULL-LAN-HEALTHY-r04",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 77,
+      "id": "scale-n7-B4_FULL-WAN_EMULATED-HEALTHY-r07",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "scale",
+      "ordinal": 92,
+      "id": "scale-n10-B0_NATIVE-WAN_EMULATED-HEALTHY-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 32,
+      "id": "tail-n10-B4_FULL-LAN-b0-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 3,
+      "id": "tail-n4-B0_NATIVE-LAN-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 56,
+      "id": "tail-n16-B4_FULL-LAN-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 21,
+      "id": "tail-n7-B4_FULL-LAN-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 9,
+      "id": "tail-n4-B4_FULL-LAN-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 19,
+      "id": "tail-n7-B4_FULL-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 20,
+      "id": "tail-n7-B4_FULL-LAN-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 25,
+      "id": "tail-n10-B0_NATIVE-LAN-b0-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 54,
+      "id": "tail-n16-B0_NATIVE-WAN_EMULATED-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 55,
+      "id": "tail-n16-B4_FULL-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 10,
+      "id": "tail-n4-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 7,
+      "id": "tail-n4-B4_FULL-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 14,
+      "id": "tail-n7-B0_NATIVE-LAN-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 17,
+      "id": "tail-n7-B0_NATIVE-WAN_EMULATED-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 30,
+      "id": "tail-n10-B0_NATIVE-WAN_EMULATED-b0-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 47,
+      "id": "tail-n13-B4_FULL-WAN_EMULATED-b0-r02",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 24,
+      "id": "tail-n7-B4_FULL-WAN_EMULATED-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 15,
+      "id": "tail-n7-B0_NATIVE-LAN-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 12,
+      "id": "tail-n4-B4_FULL-WAN_EMULATED-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 45,
+      "id": "tail-n13-B4_FULL-LAN-b0-r03",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 13,
+      "id": "tail-n7-B0_NATIVE-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 26,
+      "id": "tail-n10-B0_NATIVE-LAN-b0-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 6,
+      "id": "tail-n4-B0_NATIVE-WAN_EMULATED-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 29,
+      "id": "tail-n10-B0_NATIVE-WAN_EMULATED-b0-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 60,
+      "id": "tail-n16-B4_FULL-WAN_EMULATED-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 50,
+      "id": "tail-n16-B0_NATIVE-LAN-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 58,
+      "id": "tail-n16-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 8,
+      "id": "tail-n4-B4_FULL-LAN-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 53,
+      "id": "tail-n16-B0_NATIVE-WAN_EMULATED-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 42,
+      "id": "tail-n13-B0_NATIVE-WAN_EMULATED-b0-r03",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 48,
+      "id": "tail-n13-B4_FULL-WAN_EMULATED-b0-r03",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 36,
+      "id": "tail-n10-B4_FULL-WAN_EMULATED-b0-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 2,
+      "id": "tail-n4-B0_NATIVE-LAN-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 28,
+      "id": "tail-n10-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 46,
+      "id": "tail-n13-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 59,
+      "id": "tail-n16-B4_FULL-WAN_EMULATED-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 5,
+      "id": "tail-n4-B0_NATIVE-WAN_EMULATED-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 40,
+      "id": "tail-n13-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 31,
+      "id": "tail-n10-B4_FULL-LAN-b0-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 49,
+      "id": "tail-n16-B0_NATIVE-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 52,
+      "id": "tail-n16-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 4,
+      "id": "tail-n4-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 44,
+      "id": "tail-n13-B4_FULL-LAN-b0-r02",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 22,
+      "id": "tail-n7-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 11,
+      "id": "tail-n4-B4_FULL-WAN_EMULATED-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 18,
+      "id": "tail-n7-B0_NATIVE-WAN_EMULATED-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 41,
+      "id": "tail-n13-B0_NATIVE-WAN_EMULATED-b0-r02",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 27,
+      "id": "tail-n10-B0_NATIVE-LAN-b0-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 35,
+      "id": "tail-n10-B4_FULL-WAN_EMULATED-b0-r02",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 43,
+      "id": "tail-n13-B4_FULL-LAN-b0-r01",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 1,
+      "id": "tail-n4-B0_NATIVE-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 33,
+      "id": "tail-n10-B4_FULL-LAN-b0-r03",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 57,
+      "id": "tail-n16-B4_FULL-LAN-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 51,
+      "id": "tail-n16-B0_NATIVE-LAN-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 38,
+      "id": "tail-n13-B0_NATIVE-LAN-b0-r02",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 37,
+      "id": "tail-n13-B0_NATIVE-LAN-b0-r01",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 39,
+      "id": "tail-n13-B0_NATIVE-LAN-b0-r03",
+      "n": 13,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 34,
+      "id": "tail-n10-B4_FULL-WAN_EMULATED-b0-r01",
+      "n": 10,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 23,
+      "id": "tail-n7-B4_FULL-WAN_EMULATED-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "tail",
+      "ordinal": 16,
+      "id": "tail-n7-B0_NATIVE-WAN_EMULATED-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 18,
+      "id": "curve-n7-B4_FULL-LAN-b32-r03",
+      "n": 7,
+      "prior_work": 51025,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 10,
+      "id": "curve-n7-B4_FULL-LAN-b8-r01",
+      "n": 7,
+      "prior_work": 6825,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 12,
+      "id": "curve-n7-B4_FULL-LAN-b8-r03",
+      "n": 7,
+      "prior_work": 12025,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 11,
+      "id": "curve-n7-B4_FULL-LAN-b8-r02",
+      "n": 7,
+      "prior_work": 9425,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 8,
+      "id": "curve-n7-B4_FULL-LAN-b4-r02",
+      "n": 7,
+      "prior_work": 4225,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 1,
+      "id": "curve-n7-B4_FULL-LAN-b1-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 6,
+      "id": "curve-n7-B4_FULL-LAN-b2-r03",
+      "n": 7,
+      "prior_work": 2275,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 13,
+      "id": "curve-n7-B4_FULL-LAN-b16-r01",
+      "n": 7,
+      "prior_work": 14625,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 15,
+      "id": "curve-n7-B4_FULL-LAN-b16-r03",
+      "n": 7,
+      "prior_work": 25025,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 17,
+      "id": "curve-n7-B4_FULL-LAN-b32-r02",
+      "n": 7,
+      "prior_work": 40625,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 9,
+      "id": "curve-n7-B4_FULL-LAN-b4-r03",
+      "n": 7,
+      "prior_work": 5525,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 16,
+      "id": "curve-n7-B4_FULL-LAN-b32-r01",
+      "n": 7,
+      "prior_work": 30225,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 3,
+      "id": "curve-n7-B4_FULL-LAN-b1-r03",
+      "n": 7,
+      "prior_work": 650,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 14,
+      "id": "curve-n7-B4_FULL-LAN-b16-r02",
+      "n": 7,
+      "prior_work": 19825,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 5,
+      "id": "curve-n7-B4_FULL-LAN-b2-r02",
+      "n": 7,
+      "prior_work": 1625,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 2,
+      "id": "curve-n7-B4_FULL-LAN-b1-r02",
+      "n": 7,
+      "prior_work": 325,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 4,
+      "id": "curve-n7-B4_FULL-LAN-b2-r01",
+      "n": 7,
+      "prior_work": 975,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "curve",
+      "ordinal": 7,
+      "id": "curve-n7-B4_FULL-LAN-b4-r01",
+      "n": 7,
+      "prior_work": 2925,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 6,
+      "id": "deeptail-n4-B4_FULL-LAN-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 3,
+      "id": "deeptail-n4-B0_NATIVE-LAN-b0-r03",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 5,
+      "id": "deeptail-n4-B4_FULL-LAN-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 15,
+      "id": "deeptail-n16-B0_NATIVE-LAN-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 7,
+      "id": "deeptail-n7-B0_NATIVE-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 14,
+      "id": "deeptail-n16-B0_NATIVE-LAN-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 17,
+      "id": "deeptail-n16-B4_FULL-LAN-b0-r02",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 9,
+      "id": "deeptail-n7-B0_NATIVE-LAN-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 16,
+      "id": "deeptail-n16-B4_FULL-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 10,
+      "id": "deeptail-n7-B4_FULL-LAN-b0-r01",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 8,
+      "id": "deeptail-n7-B0_NATIVE-LAN-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 4,
+      "id": "deeptail-n4-B4_FULL-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 1,
+      "id": "deeptail-n4-B0_NATIVE-LAN-b0-r01",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 2,
+      "id": "deeptail-n4-B0_NATIVE-LAN-b0-r02",
+      "n": 4,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 12,
+      "id": "deeptail-n7-B4_FULL-LAN-b0-r03",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 11,
+      "id": "deeptail-n7-B4_FULL-LAN-b0-r02",
+      "n": 7,
+      "prior_work": 0,
+      "arms": "new,old"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 18,
+      "id": "deeptail-n16-B4_FULL-LAN-b0-r03",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    },
+    {
+      "campaign": "deeptail",
+      "ordinal": 13,
+      "id": "deeptail-n16-B0_NATIVE-LAN-b0-r01",
+      "n": 16,
+      "prior_work": 0,
+      "arms": "old,new"
+    }
+  ]
+}

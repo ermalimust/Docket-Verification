@@ -1,0 +1,12 @@
+{"n":4,"case":"after-finalize","rep":1,"file":"4_after-finalize_1.json.gz","mode":"one-held","status":"ok","sha256":"e27094f2fe80a703329d506431716808ac2fe715003a4702c39e19791d50660f","seconds":12.219}
+{"n":7,"case":"after-finalize","rep":1,"file":"7_after-finalize_1.json.gz","mode":"one-held","status":"ok","sha256":"8028564a8be149e539b0f8cb86b67bb313f12033b50c253e64c77fb8ea23f947","seconds":13.141}
+{"n":4,"case":"after-finalize","rep":2,"file":"4_after-finalize_2.json.gz","mode":"one-held","status":"ok","sha256":"428c26555c4cf9125eac3e705da319929d5cd2ff7345e651259c46ac07ff688b","seconds":11.953}
+{"n":7,"case":"after-finalize","rep":2,"file":"7_after-finalize_2.json.gz","mode":"one-held","status":"ok","sha256":"0d3de57773c479e7bed10fa784aab9c9d82216d75750b3983cb651a3a395c395","seconds":12.734}
+{"n":4,"case":"after-finalize","rep":3,"file":"4_after-finalize_3.json.gz","mode":"one-held","status":"ok","sha256":"1f4e903f99d1c8d5a56c13ba9297280152268a997a6257333c95d2f2f9441459","seconds":12.078}
+{"n":7,"case":"after-finalize","rep":3,"file":"7_after-finalize_3.json.gz","mode":"one-held","status":"ok","sha256":"d646de5b9d1406b94d10929596cb3f9221874f76f81bb4faf18234072b709c25","seconds":13.344}
+{"n":4,"case":"after-finalize","rep":4,"file":"4_after-finalize_4.json.gz","mode":"one-held","status":"ok","sha256":"2138373bae3d41e649841f4231c0c4d11d325b7838cd7841f6e75fc6b42ed9ea","seconds":12.203}
+{"n":7,"case":"after-finalize","rep":4,"file":"7_after-finalize_4.json.gz","mode":"one-held","status":"ok","sha256":"3b27a6cc92309905bce39cf043a7407d0599a84ddb3aa345c3c5941c5fa5c29a","seconds":13.422}
+{"n":4,"case":"after-finalize","rep":5,"file":"4_after-finalize_5.json.gz","mode":"one-held","status":"ok","sha256":"bed55a52665e0d26a8624452c0de4ff657e8cf185d2577be874bff78bf74dcc3","seconds":12.187}
+{"n":7,"case":"after-finalize","rep":5,"file":"7_after-finalize_5.json.gz","mode":"one-held","status":"ok","sha256":"68642b5f3022cb24e889bbd3e2fe47924d35020b0f9c75a49b0b27b23cb0e863","seconds":13.766}
+{"n":4,"case":"after-finalize","rep":6,"file":"4_after-finalize_6.json.gz","mode":"one-held","status":"ok","sha256":"284662f37c2c12141aab4335b7dc2fff49dfe35e6fd0f5d1f64bdbd900ceae9c","seconds":12.422}
+{"n":7,"case":"after-finalize","rep":6,"file":"7_after-finalize_6.json.gz","mode":"one-held","status":"ok","sha256":"215d3ba938a0a801bd563d80aa6bc6e7bbfa39d8122f9590bba5188346d26c94","seconds":13.297}

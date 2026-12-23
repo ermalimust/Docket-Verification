@@ -1,0 +1,159 @@
+{
+  "visits": [
+    {
+      "rate": 0,
+      "arm": "A",
+      "repeats": 3,
+      "per_input": null,
+      "calls": 0,
+      "planned": 0,
+      "seen": 0
+    },
+    {
+      "rate": 0,
+      "arm": "D",
+      "repeats": 3,
+      "per_input": null,
+      "calls": 0,
+      "planned": 0,
+      "seen": 0
+    },
+    {
+      "rate": 0,
+      "arm": "T",
+      "repeats": 3,
+      "per_input": null,
+      "calls": 0,
+      "planned": 0,
+      "seen": 0
+    },
+    {
+      "rate": 8,
+      "arm": "A",
+      "repeats": 3,
+      "per_input": [
+        4.191406,
+        4.167969,
+        4.292969,
+        3
+      ],
+      "calls": 3239,
+      "planned": 192,
+      "seen": 192
+    },
+    {
+      "rate": 8,
+      "arm": "D",
+      "repeats": 3,
+      "per_input": [
+        4.257812,
+        4.179688,
+        4.273438,
+        3
+      ],
+      "calls": 3254,
+      "planned": 192,
+      "seen": 192
+    },
+    {
+      "rate": 8,
+      "arm": "T",
+      "repeats": 3,
+      "per_input": [
+        5.230469,
+        5.203125,
+        5.242188,
+        3
+      ],
+      "calls": 4013,
+      "planned": 192,
+      "seen": 192
+    },
+    {
+      "rate": 64,
+      "arm": "A",
+      "repeats": 3,
+      "per_input": [
+        4.204102,
+        4.193359,
+        4.254395,
+        3
+      ],
+      "calls": 25911,
+      "planned": 1536,
+      "seen": 1536
+    },
+    {
+      "rate": 64,
+      "arm": "D",
+      "repeats": 3,
+      "per_input": [
+        4.209473,
+        4.206055,
+        4.223145,
+        3
+      ],
+      "calls": 25884,
+      "planned": 1536,
+      "seen": 1536
+    },
+    {
+      "rate": 64,
+      "arm": "T",
+      "repeats": 3,
+      "per_input": [
+        5.274414,
+        5.245117,
+        5.289062,
+        3
+      ],
+      "calls": 32376,
+      "planned": 1536,
+      "seen": 1536
+    },
+    {
+      "rate": 256,
+      "arm": "A",
+      "repeats": 3,
+      "per_input": [
+        4.370605,
+        4.346802,
+        4.447021,
+        3
+      ],
+      "calls": 107843,
+      "planned": 6144,
+      "seen": 6144
+    },
+    {
+      "rate": 256,
+      "arm": "D",
+      "repeats": 3,
+      "per_input": [
+        4.399536,
+        4.369751,
+        4.445679,
+        3
+      ],
+      "calls": 108257,
+      "planned": 6144,
+      "seen": 6144
+    },
+    {
+      "rate": 256,
+      "arm": "T",
+      "repeats": 3,
+      "per_input": [
+        5.471191,
+        5.46582,
+        5.483643,
+        3
+      ],
+      "calls": 134518,
+      "planned": 6144,
+      "seen": 6144
+    }
+  ],
+  "networks": 36,
+  "rejected": 0
+}

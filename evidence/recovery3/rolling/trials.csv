@@ -1,0 +1,7 @@
+file,scenario,n,heights,peer_states,creation,decision,max_round,packet_bytes,charged_failures,votes,advances,alternative_subsets,claims,interrupted,lock_resumed,identical_repeat,quarantined
+4_rolling_1.json.gz,rolling,4,61,244,0,0,0,393,10,0,0,0,0,8,0,0,0
+7_rolling_1.json.gz,rolling,7,156,1092,0,0,0,393,16,0,0,0,0,14,0,0,0
+4_rolling_2.json.gz,rolling,4,63,252,0,0,0,393,11,0,0,0,0,8,0,0,0
+7_rolling_2.json.gz,rolling,7,159,1113,0,0,0,393,16,0,0,0,0,14,0,0,0
+4_rolling_3.json.gz,rolling,4,63,252,0,0,0,393,14,0,0,0,0,8,0,0,0
+7_rolling_3.json.gz,rolling,7,162,1134,0,0,0,393,17,0,0,0,0,14,0,0,0

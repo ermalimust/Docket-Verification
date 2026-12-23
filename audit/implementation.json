@@ -1,0 +1,57 @@
+{
+  "archive": "d0b6c86c6f9412195bd1c816fcbcb15dcd308ff083fb6f2bd15914abd76c3c1f",
+  "changed": [
+    "experiments/code/bft_prototype/checkpoint.mjs",
+    "experiments/code/bft_prototype/replica.mjs",
+    "experiments/runners/run_censorship_network.mjs",
+    "experiments/runners/run_network_extended.mjs",
+    "experiments/runners/run_network_smoke.mjs"
+  ],
+  "sha256": {
+    "experiments/code/bft_prototype/checkpoint.mjs": {
+      "old": null,
+      "revised": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b"
+    },
+    "experiments/code/bft_prototype/network_crypto.mjs": {
+      "old": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30",
+      "revised": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30"
+    },
+    "experiments/code/bft_prototype/replica.mjs": {
+      "old": "e50b97e3eeff4f59232bc9f798166d3c73de460717409fea47ed68a90379111a",
+      "revised": "b1270e0320ae08ba41786709d582a079f6b4a5d6b752dda9f9f66b14168ff0ef"
+    },
+    "experiments/code/common/canonical_json.mjs": {
+      "old": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0",
+      "revised": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0"
+    },
+    "experiments/code/reference_model/reference_model.mjs": {
+      "old": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749",
+      "revised": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749"
+    },
+    "experiments/runners/control_auth.mjs": {
+      "old": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+      "revised": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7"
+    },
+    "experiments/runners/run_censorship_network.mjs": {
+      "old": "d0190eea7361327e1c8b809b8a7437f0f6aa0edb90095112b7fa7af334d24c24",
+      "revised": "821deca928327888bc97f3e82b87c22efdaa925cb304dcb2944e956fed342c38"
+    },
+    "experiments/runners/run_network_extended.mjs": {
+      "old": "7ebfedcbe048d042bababc70c16ec5372ac385fb4053fa0e9b7fa86282f724b2",
+      "revised": "606307d16ab0f482fb6780cd5435bd88b19a96de5cb3525c7ebb37d08beb09c0"
+    },
+    "experiments/runners/run_network_smoke.mjs": {
+      "old": "1959a42faf4baca2e927432fa2d3734126a984d170552d37b2d86403827c7b29",
+      "revised": "aef93c62f1f7eec48d7a532acca6fe8856aa7921609c52899bad6967b2b1a38c"
+    },
+    "experiments/runners/run_policy_comparison.mjs": {
+      "old": "8c1df704b96bcf418245198d361735245ab783ad193a9598aeea31c2900af174",
+      "revised": "8c1df704b96bcf418245198d361735245ab783ad193a9598aeea31c2900af174"
+    },
+    "experiments/runners/run_restart_smoke.mjs": {
+      "old": "676243dfe6cdc6a9efafc04fe291fdf6f8952cacd062c4129a6749036e13dd56",
+      "revised": "676243dfe6cdc6a9efafc04fe291fdf6f8952cacd062c4129a6749036e13dd56"
+    }
+  },
+  "applied_exactly": true
+}

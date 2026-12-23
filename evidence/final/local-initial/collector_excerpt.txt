@@ -1,0 +1,4 @@
+collector stop v5 1 [('AUTO_DRIVE_ERROR', 'replica stopping', '', 1798019987065)] last event AUTO_DRIVE_ERROR 1798019987065
+FAILED 1 G ValueError replica reported storage or drive errors
+collector stop v7 1 [('AUTO_DRIVE_ERROR', 'replica stopping', '', 1798020462679)] last event AUTO_DRIVE_ERROR 1798020462679
+FAILED 3 G ValueError replica reported storage or drive errors

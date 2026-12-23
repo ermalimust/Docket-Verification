@@ -1,0 +1,73 @@
+diff --git a/experiments/code/bft_prototype/replica.mjs b/experiments/code/bft_prototype/replica.mjs
+--- a/experiments/code/bft_prototype/replica.mjs
++++ b/experiments/code/bft_prototype/replica.mjs
+@@ -112,18 +112,43 @@
+   if (storageError) throw new Error("replica requires checkpoint recovery");
+ }
+ 
++function quarantine(next, stage, err) {
++  storageError = { height: next.height, state_root: next.state_root, stage, code: err.code ?? "CHECKPOINT_ERROR" };
++  clearTimer();
++  try { event("PERSIST_FAILED", storageError); }
++  catch { process.stderr.write("Storage failure, recovery required\n"); }
++}
++
++// An append that throws can leave zero bytes, a full record, or a fragment.
++// Never infer which outcome occurred from the return code. Stop here and
++// let recovery verify the on-disk log before deciding whether to re-emit.
++function recordCommit(details) {
++  try {
++    event("COMMITTED", details);
++  } catch (err) {
++    quarantine(details, "commit_event", err);
++    throw err;
++  }
++}
++
+ function persistCandidate(next, proposal, votes) {
+   const tick = process.hrtime.bigint();
+   const details = { height: next.height, state_root: next.state_root };
+   try {
+     store.phase = "decision_event";
+-    event("DECIDED", { ...details, proposal_digest: proposal.digest });
++    try {
++      event("DECIDED", { ...details, proposal_digest: proposal.digest });
++    } catch (intentError) {
++      // A quorum already exists. An unavailable observation stream must not
++      // prevent the independent signed journal from recording the decision.
++      // Even a successful save on this path requires a checked restart.
++      store.save(state, next, proposal, votes);
++      store.phase = "decision_event";
++      throw intentError;
++    }
+     store.save(state, next, proposal, votes);
+   } catch (err) {
+-    storageError = { ...details, stage: store.phase, code: err.code ?? "CHECKPOINT_ERROR" };
+-    clearTimer();
+-    try { event("PERSIST_FAILED", storageError); }
+-    catch { process.stderr.write("Storage failure, recovery required\n"); }
++    quarantine(next, store.phase, err);
+     throw err;
+   } finally {
+     metrics.persist_ns = (BigInt(metrics.persist_ns) + process.hrtime.bigint() - tick).toString();
+@@ -153,9 +178,9 @@
+       headers: { "content-type": "application/json" },
+       body: encoded
+     });
+-    if (!response.ok) event("SEND_REJECTED", { url, status: response.status });
++    if (!storageError && !shuttingDown && !response.ok) event("SEND_REJECTED", { url, status: response.status });
+   } catch (error) {
+-    event("SEND_FAILED", { url, error: String(error.message ?? error) });
++    if (!storageError && !shuttingDown) event("SEND_FAILED", { url, error: String(error.message ?? error) });
+   }
+ }
+ 
+@@ -324,7 +349,7 @@
+   metrics.last_commit_at_ms = Date.now();
+   const started = heightStartedAt.get(proposal.body.height);
+   if (started !== undefined) metrics.commit_latencies_ms.push(Date.now() - started);
+-  event("COMMITTED", {
++  recordCommit({
+     height: state.height,
+     proposer: proposal.body.proposer,
+     round: proposal.body.round,

@@ -1,0 +1,129 @@
+# Docket verification data and code
+
+Docket schedules proposers from signed work records in a fixed consortium.
+This repository contains the test programs, public records and analysis
+for the recovery and load experiments. It includes no production configuration.
+The laboratory signers and deterministic fixtures are unsuitable for deployment.
+
+## Run the saved checks
+
+Extract the archive into a fresh directory, or clone the tagged source.
+Run from the directory containing `SHA256SUMS`. A short local path helps
+on Windows. Keep file contents and line endings intact.
+
+```text
+python -m pip install -r requirements.txt
+python -B -X utf8 tools/verify_saved.py --node
+```
+
+The first command installs the Python dependency. The second needs no network
+service. It reads the recorded inputs and verifies file checksums, signatures,
+application transitions, trial membership and reported metrics. It recomputes
+the 29 earlier tables and checks the final campaigns separately. Optional
+Node.js checks replay signed prototype records and perform a fresh local
+restart test at height 1,190. Omit `--node` to skip those checks.
+
+Recorded environment: Windows 11 x64, Python 3.12.14, cryptography 50.0.2,
+Node.js 24.13.1 and Go 1.26.5. The basic audit does not need Go.
+To reconstruct native block identifiers, verify signed CometBFT commits,
+repeat the creation-rule tests or launch fresh networks, follow
+[the build and replay instructions](code/final/README.md).
+The build needs Git and the pinned Go modules or a populated module cache.
+It does not require an old project directory or a historical ZIP.
+
+## Read the results
+
+```text
+python -B tools/key_results.py
+```
+
+This short reader needs only the Python standard library. It displays the
+recovery groups, load and coverage tables, and changes in matched pairs
+from the recorded counts. `ByEnd` excludes follow-up. `Total` includes it.
+`Pending` counts successful replies before the deadline still unseen at that
+deadline. The p99 covers only observed items. Use the verification command
+above for the underlying signatures and traces.
+
+To regenerate the three-panel figure, install NumPy and Matplotlib and run
+`python -B tools/final_fig.py --output load.pdf`. This uses the eight-second
+timing windows only.
+
+## Main results
+
+All 162 recovery networks used the same T validator build. They covered
+2,076 common heights. The controlled matrix had 51 recovered locks with
+matching signed prevotes. Twelve common outages, six rolling networks and
+twelve lag tests are counted separately from the 132 matrix networks.
+A shared outage was produced by stopping processes in sequence and leaving
+them down together. The storage device was kept intact.
+
+At 512 scheduled user claims/s and four validators, the following rates
+are medians across eight networks per arm in the short study and four in
+the longer repeat. Each rate uses distinct inputs read by the deadline.
+The p99 column gives the median of per-network quantiles from dispatch
+through first observation, including follow-up. It excludes unobserved
+items. The final column gives counts summed over the eight short runs.
+
+| Arm | Inclusions/s in 8 s | Inclusions/s in 24 s | p99 in 8 s study (ms) | Seen by 8 s / planned |
+|---|---:|---:|---:|---:|
+| P | 491.00 | 504.54 | 554 | 31,232 / 32,768 |
+| A | 398.50 | 395.52 | 1908 | 26,580 / 32,768 |
+| D | 408.06 | 402.50 | 1927 | 25,774 / 32,768 |
+| T | 378.06 | 338.52 | 3143 | 23,910 / 32,768 |
+
+In eight-second windows, the median paired change from P to T was
+-22.3%. The change from D to T was -8.1%, with T lower in 5 of eight pairs.
+These percentages summarize ratios within repetitions. At 2,048/s,
+both D and T received many negative replies. The peak observed rate
+in a short window does not establish sustained capacity.
+
+In the independent seven-replica prototype study the median height
+rates were 19.28/s in G and 8.50/s in L. These rates include empty
+blocks and are not throughputs of accepted claims. The observed difference
+does not isolate the cost of any individual write in T.
+
+## Find a result
+
+| Question | Records | What to check |
+|---|---|---|
+| Which version ran? | [Freeze](evidence/recovery3/freeze.json), [independent rebuild](evidence/recovery3/rebuilt.json) | Match the engine and application digests in each plan. |
+| What happened after a crash? | [Recovery results](evidence/recovery3/combined.json) | All 162 planned networks on the frozen build. Earlier attempts remain separate. |
+| Who created the block? | [Proposal checks](evidence/recovery3/origin.json), [Go test](code/final/origin_test.go) | Three saved conflicts, each with two positive and seven negative checks. |
+| What did the observer see? | [Eight-second windows](evidence/final/main/runs.csv), [24-second windows](evidence/final/long/runs.csv), [paired changes](evidence/final/comparisons.json) | Count distinct user inputs seen by the deadline. Follow-up observations and requests never sent have separate columns. |
+| Which long trials lacked records? | [First series](evidence/final/long-initial/tables.json), [diagnostic excerpts](evidence/final/long-initial/collector_excerpt.txt), [repeat](evidence/final/long/collection.ndjson) | The first series stopped after three reads failed once measurement had ended. The repeated series uses new keys. |
+| How often did the application check work? | [Call counts](evidence/final/count/runs.csv) | Independent instrumented networks. No timing estimate from these runs. |
+| How much did persisting unfinished votes cost in the signed prototype? | [G and L](evidence/final/local/runs.csv) | Compare changes in the minimum height over the observed span. The data include independent arrivals. |
+
+**P** uses unmodified CometBFT with an opaque-payload control.
+**A** keeps that engine and executes the claim application.
+**D** adds a round-zero scheduler with native later rounds.
+**T** uses certified round changes and durable records before signing.
+Comparing P and T measures their combined difference. D and T also differ in
+more than storage. **G** and **L** are separate signed prototypes.
+
+All new trials use one host. T requires equal native powers and a fixed
+validator set of 4, 7, 10, 13 or 16 members. Recovery tests use 4 and 7.
+Timing tests use 4. The transport for certificates is local. Results do not
+describe geographic performance, device power loss or unconditional progress.
+Neither individual client requests nor peer copies are independent networks.
+
+See the [earlier experiments](code/README.md) for the scheduler proofs'
+arithmetic checks, prior storage comparisons, archived regional summaries
+and additional run commands. Some older live re-executions require the
+original release separately. The saved checks use the supplied evidence.
+The full private archive, validator keys, unfiltered native logs and deployment
+credentials are excluded. Public test data and the checksum list document
+what was checked. They do not attest to the physical machine or its clock.
+
+## Scope of the software
+
+This is a research artifact. The pinned upstream CometBFT implementation
+is fetched separately by the build driver. Its source and license remain
+available in the [upstream v0.39.3 tree](https://github.com/cometbft/cometbft/tree/v0.39.3).
+The patch files include contextual source lines. The original
+[license](code/third_party/cometbft/LICENSE.txt) and
+[notice](code/third_party/cometbft/NOTICE.txt) are included for those
+upstream materials. Local changes are represented by the patch files
+for initial proposer selection, certified rotation and recovery.
+Consult [the frozen build inputs](code/comet/source.json) and each patch for
+the exact relationship to that version.

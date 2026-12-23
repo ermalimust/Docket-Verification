@@ -1,0 +1,19 @@
+order,profile,campaign,rep,rate,archive,command
+1,G,tdsc-g,1,10,tdsc-g-r01-lambda10.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 10
+2,G,tdsc-g,1,25,tdsc-g-r01-lambda25.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 25
+3,G,tdsc-g,1,50,tdsc-g-r01-lambda50.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 50
+4,G,tdsc-g,1,100,tdsc-g-r01-lambda100.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 100
+5,G,tdsc-g,1,200,tdsc-g-r01-lambda200.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 200
+6,G,tdsc-g,1,400,tdsc-g-r01-lambda400.json.gz,python3 -B role.py run --campaign tdsc-g --rep 1 --rate 400
+7,G,tdsc-g,2,400,tdsc-g-r02-lambda400.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 400
+8,G,tdsc-g,2,200,tdsc-g-r02-lambda200.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 200
+9,G,tdsc-g,2,100,tdsc-g-r02-lambda100.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 100
+10,G,tdsc-g,2,50,tdsc-g-r02-lambda50.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 50
+11,G,tdsc-g,2,25,tdsc-g-r02-lambda25.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 25
+12,G,tdsc-g,2,10,tdsc-g-r02-lambda10.json.gz,python3 -B role.py run --campaign tdsc-g --rep 2 --rate 10
+13,G,tdsc-g,3,50,tdsc-g-r03-lambda50.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 50
+14,G,tdsc-g,3,200,tdsc-g-r03-lambda200.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 200
+15,G,tdsc-g,3,10,tdsc-g-r03-lambda10.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 10
+16,G,tdsc-g,3,400,tdsc-g-r03-lambda400.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 400
+17,G,tdsc-g,3,25,tdsc-g-r03-lambda25.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 25
+18,G,tdsc-g,3,100,tdsc-g-r03-lambda100.json.gz,python3 -B role.py run --campaign tdsc-g --rep 3 --rate 100

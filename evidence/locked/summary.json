@@ -1,0 +1,1 @@
+{"trials":30,"sizes":{"4":15,"7":15},"cuts":{"prepare":6,"commit":6,"timeout":6,"prefix":6,"handoff":6},"restored":24,"locks":6,"handoffs":6,"journal_rows":330,"damaged_heads_rejected":30,"slot_fixtures":[{"n":4,"q":3,"rejections":8,"withheld":1,"commits":2,"timeouts":1,"can_advance":false},{"n":7,"q":5,"rejections":8,"withheld":2,"commits":3,"timeouts":2,"can_advance":false}]}

@@ -1,0 +1,19 @@
+{
+  "version": "go version go1.26.5 windows/amd64",
+  "tag": "v0.39.3",
+  "commit": "49b82838fcca442b2445f76605c101609ed04130",
+  "module_checksum": "h1:UegHXskZNomsijmm29nL5NkeXtnzkme6fg+q1hPQnEI=",
+  "app_source_sha256": "01fff5c206df6b0b3fba449347019726807cbbe591dc6004106b74b8b68c4202",
+  "binaries": {
+    "bin/accuchain-app.exe": "e8e1f44b0d25799b5846672266850ac0dc0a0678519ce25560f99b6ba7b58eb2",
+    "bin/control.exe": "f987ce4a8a51964dc6d27aef956c7cd057fcdefb6b0e6c8702b9159ce7215c8d",
+    "bin/native.exe": "edf80d9ef7ebf164bd7f77775b73f3e4b4baec0b8194d35b5d3ba80c9a9246b3",
+    "bin/policytool.exe": "7a94eec3479172d7579e266e268ac5f77fce72a03368628a5d6609be2b11e0a1",
+    "bin/revised.exe": "b22d507060d71c644754bd3e4a48b97d0f3919264d976bb02ac02f2063891f5d",
+    "diag-bin/accuchain-app.exe": "0fbc4b30247a02d26a036ce344aee928b35834cfb22b5646bcfe3993bede777a",
+    "diag-bin/control.exe": "f987ce4a8a51964dc6d27aef956c7cd057fcdefb6b0e6c8702b9159ce7215c8d",
+    "diag-bin/native.exe": "edf80d9ef7ebf164bd7f77775b73f3e4b4baec0b8194d35b5d3ba80c9a9246b3",
+    "diag-bin/policytool.exe": "7a94eec3479172d7579e266e268ac5f77fce72a03368628a5d6609be2b11e0a1",
+    "diag-bin/revised.exe": "b22d507060d71c644754bd3e4a48b97d0f3919264d976bb02ac02f2063891f5d"
+  }
+}

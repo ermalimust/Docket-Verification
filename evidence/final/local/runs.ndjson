@@ -1,0 +1,12 @@
+{"rep": 1, "arm": "G", "file": "G1.json.gz", "status": "ok", "sha256": "4c9d6a4b768e3f4b95d2d459fe886d6c68040f62981435ce4399b8d61065e582"}
+{"rep": 1, "arm": "L", "file": "L1.json.gz", "status": "ok", "sha256": "d6afb5d7a8218216c68437f5f9315b5a5d2e2858ebc470736090743cae4868e8"}
+{"rep": 2, "arm": "L", "file": "L2.json.gz", "status": "ok", "sha256": "04c5c61f62cdcec972cfdac0e457a3e0241a7d43872389198ac08ae8d15bd49a"}
+{"rep": 2, "arm": "G", "file": "G2.json.gz", "status": "ok", "sha256": "5144f81f118a545c70893f1f83dcfc711d1083455b04787a88a1b19d5b3c2ce8"}
+{"rep": 3, "arm": "L", "file": "L3.json.gz", "status": "ok", "sha256": "b9fbb7bb2f376e8932d3f0a441a0cec4fd740ef09c060e014feb8012b63e3867"}
+{"rep": 3, "arm": "G", "file": "G3.json.gz", "status": "ok", "sha256": "c46bb7b03aed4ce8ad2d3cc265f64c006d977454d62b041c950b988b628678d9"}
+{"rep": 4, "arm": "G", "file": "G4.json.gz", "status": "ok", "sha256": "63749e63f4bb67c8aa32e8c7bbddc98d36ba967f75e0ce1bdda1319a83827e9e"}
+{"rep": 4, "arm": "L", "file": "L4.json.gz", "status": "ok", "sha256": "7cef347741246a161847c82213a4d4f0df55001bffd1ff0407ccc237113fee50"}
+{"rep": 5, "arm": "G", "file": "G5.json.gz", "status": "ok", "sha256": "69ae6a0123b4e63f60b74d643484d957e3f2c9f668430c5ea55fd8db596758d4"}
+{"rep": 5, "arm": "L", "file": "L5.json.gz", "status": "ok", "sha256": "a79550e67f3155e85d6ee832111f3e6c88cf54c690682f18994205e80863c4c7"}
+{"rep": 6, "arm": "L", "file": "L6.json.gz", "status": "ok", "sha256": "56edd37ca18bde79d235eafdc9f1275dc510a94440a93480dd44f8802b4672aa"}
+{"rep": 6, "arm": "G", "file": "G6.json.gz", "status": "ok", "sha256": "87f7d44f3f5f64ff83ec11e209da42647f6f1ee9c4e1d02724970a13e3e5f56f"}

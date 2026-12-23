@@ -1,0 +1,341 @@
+{
+  "all_slots": {
+    "coalition_prefix_checks": 972000,
+    "traces": 27000
+  },
+  "arbitrary_start": {
+    "offset_example_tie_orders": 24,
+    "paths": 3000,
+    "prefixes": 120000,
+    "without_offset_violation": [
+      30,
+      15
+    ]
+  },
+  "carry": {
+    "commit_votes": 5400,
+    "control_first_author_prefix": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cycles": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "heights": 450,
+    "omissions": 360,
+    "replica_commits": 1800,
+    "request_rejections": {
+      "commit context mismatch": 1800,
+      "prepare context mismatch": 10,
+      "timeout vote body not locally valid": 1436
+    },
+    "runs": 30,
+    "weighted_prefix": [
+      1,
+      2,
+      3,
+      5,
+      9
+    ]
+  },
+  "checks_math": {
+    "cycle_constructions": 4914,
+    "fixed_checks": 78732,
+    "monotone_checks": 55566,
+    "selection_tightness": 36,
+    "two_level_profiles": 3600,
+    "varying_checks": 248832
+  },
+  "comparison": {
+    "A": {
+      "cache": {
+        "empty": 90,
+        "empty_hit": 0,
+        "post_8s": 14,
+        "saturated": 64,
+        "saturated_hit": 16,
+        "unequal": 171,
+        "unequal_hit": 50
+      },
+      "late": {
+        "8": 8,
+        "32": 44,
+        "64": 76
+      },
+      "p99_64_ms": [
+        564.96,
+        580.106,
+        690.813
+      ]
+    },
+    "D": {
+      "cache": {
+        "empty": 90,
+        "empty_hit": 90,
+        "post_8s": 15,
+        "saturated": 74,
+        "saturated_hit": 74,
+        "unequal": 173,
+        "unequal_hit": 173
+      },
+      "late": {
+        "8": 7,
+        "32": 30,
+        "64": 82
+      },
+      "p99_64_ms": [
+        485.05,
+        518.679,
+        614.846
+      ]
+    },
+    "P": {
+      "cache": {},
+      "late": {
+        "8": 8,
+        "32": 27,
+        "64": 60
+      },
+      "p99_64_ms": [
+        457.472,
+        553.746,
+        577.021
+      ]
+    }
+  },
+  "historical": {
+    "at400": {
+      "completed": 0,
+      "launched": 99,
+      "slots": 2870
+    },
+    "host_cpu": 34.5,
+    "loadgen_cpu": 38.7,
+    "mbit_per_s": 1.46,
+    "no_poll_minimum": {
+      "200_2": 1,
+      "400_1": 1,
+      "400_3": 2
+    },
+    "peak_pct": 21.4,
+    "process_cpu": 65.4
+  },
+  "queue": {
+    "clients": {
+      "nonempty": 10919,
+      "observations": 62800,
+      "partial_terminal_empty": 13,
+      "runs": 60
+    },
+    "extended": {
+      "nonempty": 8605,
+      "observations": 76800,
+      "partial_terminal_empty": 4,
+      "runs": 16
+    },
+    "triples": {
+      "nonempty": 19135,
+      "observations": 172800,
+      "partial_terminal_empty": 5,
+      "runs": 36
+    }
+  },
+  "rotation": {
+    "long_new": 32,
+    "long_old": 64,
+    "short_new": 184,
+    "short_old": 184
+  },
+  "schedule": {
+    "docket": {
+      "14": 12,
+      "15": 12
+    },
+    "lowcap": {
+      "10": 2,
+      "11": 10,
+      "12": 12
+    }
+  },
+  "seven_member": {
+    "assignments": 792,
+    "certificate_copies": 504,
+    "commit_votes": 29610,
+    "counts_by_omissions": {
+      "0": [
+        24,
+        44,
+        24,
+        44,
+        0
+      ],
+      "1": [
+        24,
+        44,
+        24,
+        40,
+        4
+      ],
+      "2": [
+        24,
+        44,
+        24,
+        36,
+        8
+      ]
+    },
+    "heights": 846,
+    "measured": 720,
+    "qc_events": 504,
+    "replica_decisions": 5922,
+    "request_rejections": {
+      "commit context mismatch": 11844,
+      "prepare context mismatch": 36,
+      "timeout vote body not locally valid": 1008
+    },
+    "runs": 18,
+    "timeouts": 72
+  },
+  "slots": {
+    "charged_and_committed": [
+      [
+        1,
+        0,
+        8,
+        20,
+        8,
+        20,
+        0
+      ],
+      [
+        1,
+        1,
+        10,
+        25,
+        10,
+        20,
+        5
+      ],
+      [
+        2,
+        1,
+        10,
+        25,
+        10,
+        20,
+        5
+      ],
+      [
+        2,
+        0,
+        8,
+        20,
+        8,
+        20,
+        0
+      ],
+      [
+        3,
+        1,
+        10,
+        25,
+        10,
+        20,
+        5
+      ],
+      [
+        3,
+        0,
+        8,
+        20,
+        8,
+        20,
+        0
+      ],
+      [
+        4,
+        0,
+        8,
+        20,
+        8,
+        20,
+        0
+      ],
+      [
+        4,
+        1,
+        10,
+        25,
+        10,
+        20,
+        5
+      ]
+    ],
+    "heights": 192,
+    "pairs": 4,
+    "request_rejections": {
+      "commit context mismatch": 768,
+      "prepare context mismatch": 5,
+      "timeout vote body not locally valid": 76
+    }
+  },
+  "success_checks": {
+    "disjoint_prefix_checks": 1944000,
+    "full_failure_cycles": 16712,
+    "no_success_yet": 44006,
+    "sharp_profiles": 4320,
+    "short_prefixes": 162000,
+    "stress_prefix_checks": 256000,
+    "total_increases": 34018,
+    "two_period_steps": 168240,
+    "weight_decreases": 37127,
+    "withheld": 24360
+  },
+  "two_tier_carry": 21600,
+  "visibility": {
+    "delay_all_others_one": {
+      "1_1": [
+        0,
+        2,
+        4
+      ],
+      "1_64": [
+        0,
+        32,
+        67
+      ],
+      "2_1": [
+        0,
+        2,
+        4
+      ],
+      "2_64": [
+        0,
+        33,
+        67
+      ],
+      "3_1": [
+        0,
+        2,
+        4
+      ],
+      "3_64": [
+        0,
+        32,
+        67
+      ]
+    },
+    "heights": 1386,
+    "request_rejections": {
+      "commit context mismatch": 5544,
+      "prepare context mismatch": 8
+    }
+  }
+}

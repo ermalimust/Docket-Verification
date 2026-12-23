@@ -1,0 +1,33 @@
+--- a/rolling.py
++++ b/rolling.py
+@@ -4,6 +4,7 @@
+ """
+ import argparse,tempfile,json,os,subprocess,time,base64,gzip,random,http.client
+ from pathlib import Path
++import run
+ from run import Trial,sha,need,enc,decode,endpoint,clock
+ def schedule(n,rep):
+     rng=random.Random(81719+rep*101+n)
+@@ -79,6 +80,7 @@
+         proof=json.loads(base64.b64decode(blocks[4]['block']['data']['txs'][0]))
+         self.note('target',creation=len(proof['Path']),decision=int(commits[4]['round']))
+         need(len(self.cuts)==2*self.n,'missing rotation')
++        self.note('rpc',calls=run.calls,created=run.opened,reconnections=run.retried)
+         data=dict(version='T-1',n=self.n,case=self.case,genesis=self.gen['validators'],rules=decode(self.home/'t/rules.json'),
+            target=self.target,cut=None,rolling=self.cuts,roots=roots,plans=self.plans,states=states,blocks=blocks,commits=commits,tips=tips,
+            actions=self.actions,events=[[e for e in self.events(i) if e["h"]<=self.limit] for i in range(self.n)])
+@@ -91,7 +93,7 @@
+     for f,w in m['binaries'].items():need(sha((root/'bin'/f).read_bytes())==w,'binary hash')
+     plan=[[n,'rolling',k] for k in range(1,a.repeat+1) for n in a.n]
+     scripts={f:sha(Path(__file__).with_name(f).read_bytes()) for f in ['run.py','rolling.py']}
+-    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile='T-2',build=m,runner=scripts['run.py'],scripts=scripts,
++    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile='T-2' if a.intermediate else 'T-3',build=m,runner=scripts['run.py'],scripts=scripts,
+         schedule=[schedule(n,k) for n,_,k in plan])))
+     failures=0
+     with (out/'runs.ndjson').open('xb',buffering=0) as log:
+@@ -117,4 +119,5 @@
+     p=argparse.ArgumentParser()
+     p.add_argument('build',type=Path);p.add_argument('output',type=Path)
+     p.add_argument('--repeat',type=int,default=3);p.add_argument('--n',nargs='+',type=int,choices=[4,7],default=[4,7])
++    p.add_argument('--intermediate',action='store_true')
+     main(p.parse_args())

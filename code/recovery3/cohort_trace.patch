@@ -1,0 +1,72 @@
+--- a/cohort.py
++++ b/cohort.py
+@@ -39,19 +39,40 @@
+             need(not (self.local(i)/'share-5-0.json').exists(),'premature share')
+             # Remove only external injection instructions. Durable consensus
+             # and signing state are never edited.
+-            (self.lab(i)/'plan.json').write_bytes(enc([]))
++            next_plan=[gates('proof-ready',5,1)] if self.pause_proof and i in self.live else []
++            (self.lab(i)/'plan.json').write_bytes(enc(next_plan))
+         for i in self.live:self.launch(i,True)
+         time.sleep(.30)
+         for i in self.live:self.launch(i)
+         self.note('reconnected',members=self.live)
++        skip=tuple(k+str(i)for i in self.S for k in ('app','val'))
++        def healthy():
++            for j in self.live:
++                for z in self.events(j):
++                    if z['event']=='intent-collision':
++                        raise RuntimeError('guard rejected different '+z['data'][0]['Kind']+' intent')
++        if self.pause_proof:
++            def arrived():
++                healthy()
++                return all(self.hit(j,'proof-ready') for j in self.live)
++            self.await_(arrived,18,skip=skip)
++            self.note('proof-held')
++            time.sleep(1.6)
++            healthy()
++            for j in self.live:self.release(j,'proof-ready')
++            self.note('proof-released')
+         def committed():
++            healthy()
+             try:return min(int(endpoint(self.ips[i],'status')['sync_info']['latest_block_height']) for i in self.live)>=5
+             except (OSError,http.client.HTTPException,RuntimeError):return False
+-        self.await_(committed,55,skip=tuple(k+str(i)for i in self.S for k in ('app','val')))
++        self.await_(committed,55,skip=skip)
+         self.note('decided-before-return',h=5,members=self.live)
+         for i in self.S:self.restart(i)
+     def report(self):
+-        return dict(actions=self.actions,held=[i for i in range(self.n) if self.hit(i,'before-publish')],
++        return dict(actions=self.actions,genesis=self.gen['validators'],rules=decode(self.home/'t/rules.json'),
++            collisions=[dict(i=i,row=e) for i in range(self.n) for e in self.events(i) if e['event']=='intent-collision'],
++            shares=[i for i in range(self.n) if (self.local(i)/'share-5-0.json').exists()],
++            held=[i for i in range(self.n) if self.hit(i,'before-publish')],
+             tails=[[[v['event'],v['h'],v['r']] for v in self.events(i)[-14:]]for i in range(self.n)])
+ def main(a):
+     out=a.output.resolve();root=a.build.resolve();out.mkdir(parents=True,exist_ok=False)
+@@ -60,7 +81,7 @@
+     for f,w in m['binaries'].items():need(sha((root/'bin'/f).read_bytes())==w,'binary hash')
+     plan=[[n,c,k] for k in range(1,a.repeat+1) for n in a.n for c in ['mixed-cohort']]
+     scripts={f:sha(Path(__file__).with_name(f).read_bytes()) for f in ['run.py','cohort.py']}
+-    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile='T-2',build=m,runner=scripts['run.py'],scripts=scripts)))
++    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile=a.tag,pause_proof=a.pause_proof,build=m,runner=scripts['run.py'],scripts=scripts)))
+     failures=0
+     with (out/'runs.ndjson').open('xb',buffering=0) as log:
+         for n,case,k in plan:
+@@ -68,6 +89,7 @@
+             row=dict(n=n,case=case,rep=k,file=f.name)
+             with tempfile.TemporaryDirectory(dir=scratch,prefix='cohort-') as tmp:
+                 t=Cohort(root/'bin',f,case,n,Path(tmp))
++                t.pause_proof=a.pause_proof
+                 t.ips=['127.0.7.'+str(i+1) for i in range(n)]
+                 try:
+                     t.setup();t.up();t.exercise();t.save()
+@@ -85,6 +107,8 @@
+ if __name__=='__main__':
+     p=argparse.ArgumentParser()
+     p.add_argument('build',type=Path);p.add_argument('output',type=Path)
++    p.add_argument('--pause-proof',action='store_true')
++    p.add_argument('--tag',default='T-3')
+     p.add_argument('--repeat',type=int,default=3)
+     p.add_argument('--n',nargs='+',type=int,choices=[4,7],default=[4,7])
+     main(p.parse_args())

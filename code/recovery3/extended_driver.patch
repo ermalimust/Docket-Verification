@@ -1,0 +1,17 @@
+--- a/extended.py
++++ b/extended.py
+@@ -40,7 +40,7 @@
+     for f,w in m['binaries'].items():need(sha((root/'bin'/f).read_bytes())==w,'binary hash')
+     plan=[[n,c,k] for k in range(1,a.repeat+1) for n in a.n for c in ((matrix[n] if not a.gaps else [])+list(gaps))]
+     scripts={f:sha(Path(__file__).with_name(f).read_bytes()) for f in ['run.py','matrix.py','extended.py']}
+-    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile='T-2',build=m,runner=scripts['run.py'],scripts=scripts)))
++    (out/'plan.json').write_bytes(enc(dict(matrix=plan,profile='T-2' if a.intermediate else 'T-3',build=m,runner=scripts['run.py'],scripts=scripts)))
+     failures=0
+     with (out/'runs.ndjson').open('xb',buffering=0) as log:
+         for n,case,k in plan:
+@@ -67,4 +67,5 @@
+     p.add_argument('build',type=Path);p.add_argument('output',type=Path)
+     p.add_argument('--repeat',type=int,default=3);p.add_argument('--gaps',action='store_true')
+     p.add_argument('--n',nargs='+',type=int,choices=[4,7],default=[4,7])
++    p.add_argument('--intermediate',action='store_true')
+     main(p.parse_args())

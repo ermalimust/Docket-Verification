@@ -1,0 +1,5 @@
+{
+  "note": "No network was launched. The generator reached its 100-s preparation timeout before producing the complete pilot input.",
+  "prior_to_formal": true,
+  "included_in_formal": false
+}

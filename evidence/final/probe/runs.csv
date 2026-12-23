@@ -1,0 +1,4 @@
+rep,rate,arm,planned,finalized,calls,per_input,new,recheck,prepare,process,finalize,rejections
+1,64,T,256,256,5382,5.255859,1024,774,512,2048,1024,0
+1,64,A,256,256,4281,4.180664,1024,697,512,1024,1024,0
+1,64,D,256,256,4311,4.209961,1024,727,512,1024,1024,0

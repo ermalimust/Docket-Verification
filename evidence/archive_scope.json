@@ -1,0 +1,373 @@
+{
+  "archive": "d0b6c86c6f9412195bd1c816fcbcb15dcd308ff083fb6f2bd15914abd76c3c1f",
+  "inputs": {
+    "experiments/runs/rc7/cometbft/cometbft-native-campaign/CAMPAIGN.json": "245c99da339b30ce2cef8062eabaa721d90e114078708124b5e3810500fab85c",
+    "experiments/runs/rc7/openloop-repeated-analysis-01/OPENLOOP_TELEMETRY_CELLS.csv": "6432475ccd5e804d64de53ecc27c7463bff0a64e7cb9a7a9e98f05f8540b69ab",
+    "experiments/analysis/analyze_openloop_telemetry.mjs": "3ab767c956281d2e733cc3e0978636342f7026070a1bf2572b94f1e975f51f1f",
+    "experiments/runners/run_openloop_loadgen.mjs": "45814e2ac1db91fed0a3f2f297cfa5d3b7e9e0b4a0118147088447b5e2f77aea",
+    "experiments/code/cometbft_integration/scripts/run-native-campaign.ps1": "956efdcfd1c9a372d31d8e4969a1b00e4f5ba7dc957fd8565e57d63f8f71a5bf",
+    "experiments/code/cometbft_integration/workpolicy/policy.go": "74b5c10704a947472f9f3f44481bfc09105ffbd6b1b599eacfa98b61228a1d30",
+    "experiments/code/cometbft_integration/app/application.go": "ab43d0d3627ffd69d84a9dcd86f2f39b2c287ca12062bca1eef3f5b1bdc5eff8"
+  },
+  "native_recovery": [
+    {
+      "run_id": "recovery-01",
+      "work_commit_height": 3,
+      "recovery_height": 4,
+      "recovery_round": 1,
+      "scheduled_round0_proposer": "C4AEB32FE045F3EA9E609F57670A7750311169A7",
+      "recovery_proposer": "BCCF05CCF54C4DE38B567AAB6D2501FF55F4770F",
+      "marker_app_hash": "E8384F4BBA42090E6FE01358E3B0A53991416F1CBF4D46A5786B27D9495B7A3C",
+      "event_app_hash": "E8384F4BBA42090E6FE01358E3B0A53991416F1CBF4D46A5786B27D9495B7A3C",
+      "full_restart_pre_height": 4,
+      "full_restart_post_height": 6,
+      "assertions": {
+        "pre_vote_commitment_matches_event": true,
+        "predicted_round0_proposer_stopped": true,
+        "native_round_change_recovered": true,
+        "stopped_node_restarted_and_caught_up": true,
+        "full_restart_preserved_one_chain": true,
+        "voting_power_unchanged": true,
+        "exact_replay_rejected_after_restart": true,
+        "policy_commitment_replay_rejected_after_restart": true,
+        "replay_rejection_preserved_sets": true
+      }
+    },
+    {
+      "run_id": "recovery-02",
+      "work_commit_height": 3,
+      "recovery_height": 4,
+      "recovery_round": 1,
+      "scheduled_round0_proposer": "89983E015AB8C9511DF561C5888A1713D6179E47",
+      "recovery_proposer": "A00A44A530AF06874B892932C6250AAE30D149FD",
+      "marker_app_hash": "5A32735F98454B2E43232AA26179AD6655D1B13F241BB42F597F37391C5FA8E5",
+      "event_app_hash": "5A32735F98454B2E43232AA26179AD6655D1B13F241BB42F597F37391C5FA8E5",
+      "full_restart_pre_height": 4,
+      "full_restart_post_height": 6,
+      "assertions": {
+        "pre_vote_commitment_matches_event": true,
+        "predicted_round0_proposer_stopped": true,
+        "native_round_change_recovered": true,
+        "stopped_node_restarted_and_caught_up": true,
+        "full_restart_preserved_one_chain": true,
+        "voting_power_unchanged": true,
+        "exact_replay_rejected_after_restart": true,
+        "policy_commitment_replay_rejected_after_restart": true,
+        "replay_rejection_preserved_sets": true
+      }
+    },
+    {
+      "run_id": "recovery-03",
+      "work_commit_height": 3,
+      "recovery_height": 4,
+      "recovery_round": 1,
+      "scheduled_round0_proposer": "3EB6A15B7576B8F1B1CA3DA9B4A142003F375B02",
+      "recovery_proposer": "A2945686163F5BAB79DC440AF9F702549E80C711",
+      "marker_app_hash": "09C2B833DFC9083BB20987D4087073809244A27D2B7AF87867C295857CD158F5",
+      "event_app_hash": "09C2B833DFC9083BB20987D4087073809244A27D2B7AF87867C295857CD158F5",
+      "full_restart_pre_height": 4,
+      "full_restart_post_height": 6,
+      "assertions": {
+        "pre_vote_commitment_matches_event": true,
+        "predicted_round0_proposer_stopped": true,
+        "native_round_change_recovered": true,
+        "stopped_node_restarted_and_caught_up": true,
+        "full_restart_preserved_one_chain": true,
+        "voting_power_unchanged": true,
+        "exact_replay_rejected_after_restart": true,
+        "policy_commitment_replay_rejected_after_restart": true,
+        "replay_rejection_preserved_sets": true
+      }
+    },
+    {
+      "run_id": "recovery-04",
+      "work_commit_height": 3,
+      "recovery_height": 4,
+      "recovery_round": 1,
+      "scheduled_round0_proposer": "CA0A1C94CAE92CBB9B6568A422B0A18A339374FC",
+      "recovery_proposer": "D3AD2C938860882815D46E9BF7AD4CCB03975B27",
+      "marker_app_hash": "D1CCD11238EBFDE4941DD1DC9739C1676D4B699C812BC3832BC060099E374B56",
+      "event_app_hash": "D1CCD11238EBFDE4941DD1DC9739C1676D4B699C812BC3832BC060099E374B56",
+      "full_restart_pre_height": 4,
+      "full_restart_post_height": 6,
+      "assertions": {
+        "pre_vote_commitment_matches_event": true,
+        "predicted_round0_proposer_stopped": true,
+        "native_round_change_recovered": true,
+        "stopped_node_restarted_and_caught_up": true,
+        "full_restart_preserved_one_chain": true,
+        "voting_power_unchanged": true,
+        "exact_replay_rejected_after_restart": true,
+        "policy_commitment_replay_rejected_after_restart": true,
+        "replay_rejection_preserved_sets": true
+      }
+    },
+    {
+      "run_id": "recovery-05",
+      "work_commit_height": 3,
+      "recovery_height": 4,
+      "recovery_round": 1,
+      "scheduled_round0_proposer": "051EF10A7C68815BFEE58CD8D528EC82FF92D7CE",
+      "recovery_proposer": "EC82EC6A460A942F41D7E59F9F0DDC4A0F9EB526",
+      "marker_app_hash": "C01F750BC527E5E7F7EFA844429D0FAD375E30067CE3F945E067A41C061E34E8",
+      "event_app_hash": "C01F750BC527E5E7F7EFA844429D0FAD375E30067CE3F945E067A41C061E34E8",
+      "full_restart_pre_height": 4,
+      "full_restart_post_height": 6,
+      "assertions": {
+        "pre_vote_commitment_matches_event": true,
+        "predicted_round0_proposer_stopped": true,
+        "native_round_change_recovered": true,
+        "stopped_node_restarted_and_caught_up": true,
+        "full_restart_preserved_one_chain": true,
+        "voting_power_unchanged": true,
+        "exact_replay_rejected_after_restart": true,
+        "policy_commitment_replay_rejected_after_restart": true,
+        "replay_rejection_preserved_sets": true
+      }
+    }
+  ],
+  "endurance_sample": [
+    {
+      "height": 10,
+      "marker_app_hash": "F5A2DD52C4004CCBB69396C1A3F014A9CDB56FC75A7A5D1C0512AC1C2BF11FA0",
+      "event_app_hash": "F5A2DD52C4004CCBB69396C1A3F014A9CDB56FC75A7A5D1C0512AC1C2BF11FA0",
+      "results_app_hash": "F5A2DD52C4004CCBB69396C1A3F014A9CDB56FC75A7A5D1C0512AC1C2BF11FA0",
+      "next_header_app_hash": "F5A2DD52C4004CCBB69396C1A3F014A9CDB56FC75A7A5D1C0512AC1C2BF11FA0",
+      "binding_pass": true
+    },
+    {
+      "height": 500,
+      "marker_app_hash": "F8EF00336F015F81A028988A387FF36476229592E6E20B84CE3C5D7BEEBB7587",
+      "event_app_hash": "F8EF00336F015F81A028988A387FF36476229592E6E20B84CE3C5D7BEEBB7587",
+      "results_app_hash": "F8EF00336F015F81A028988A387FF36476229592E6E20B84CE3C5D7BEEBB7587",
+      "next_header_app_hash": "F8EF00336F015F81A028988A387FF36476229592E6E20B84CE3C5D7BEEBB7587",
+      "binding_pass": true
+    },
+    {
+      "height": 1000,
+      "marker_app_hash": "8BCEB1274CD7FEB1D8D9C17F0B8C0EAE8BBA32F4EA635A4389DA23589385B4AC",
+      "event_app_hash": "8BCEB1274CD7FEB1D8D9C17F0B8C0EAE8BBA32F4EA635A4389DA23589385B4AC",
+      "results_app_hash": "8BCEB1274CD7FEB1D8D9C17F0B8C0EAE8BBA32F4EA635A4389DA23589385B4AC",
+      "next_header_app_hash": "8BCEB1274CD7FEB1D8D9C17F0B8C0EAE8BBA32F4EA635A4389DA23589385B4AC",
+      "binding_pass": true
+    }
+  ],
+  "legacy_network": [
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda10",
+      "target_rate": "10",
+      "replicate": "1",
+      "measurement_seconds": "60.122",
+      "validator_cpu_mean_pct": "14.287979703356752",
+      "validator_process_cpu_mean_pct": "26.446104605776735",
+      "validator_egress_mean_host_mbit_s": "1.0258540263953941",
+      "validator_egress_peak_host_mbit_s": "1.174921875",
+      "validator_egress_peak_cap_pct": "11.749218749999999",
+      "loadgen_cpu_mean_pct": "3.0798360655737698"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda10",
+      "target_rate": "10",
+      "replicate": "2",
+      "measurement_seconds": "60.14",
+      "validator_cpu_mean_pct": "14.158571428571426",
+      "validator_process_cpu_mean_pct": "26.075409836065575",
+      "validator_egress_mean_host_mbit_s": "1.0224623097189693",
+      "validator_egress_peak_host_mbit_s": "1.1765625",
+      "validator_egress_peak_cap_pct": "11.765624999999998",
+      "loadgen_cpu_mean_pct": "3.6221311475409834"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda10",
+      "target_rate": "10",
+      "replicate": "3",
+      "measurement_seconds": "60.175",
+      "validator_cpu_mean_pct": "14.749789227166277",
+      "validator_process_cpu_mean_pct": "27.149180327868855",
+      "validator_egress_mean_host_mbit_s": "1.0489335114168619",
+      "validator_egress_peak_host_mbit_s": "1.202265625",
+      "validator_egress_peak_cap_pct": "12.022656249999999",
+      "loadgen_cpu_mean_pct": "2.8727868852459015"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda25",
+      "target_rate": "25",
+      "replicate": "1",
+      "measurement_seconds": "60.133",
+      "validator_cpu_mean_pct": "18.188899297423884",
+      "validator_process_cpu_mean_pct": "33.999414519906324",
+      "validator_egress_mean_host_mbit_s": "0.9884195696721313",
+      "validator_egress_peak_host_mbit_s": "1.2659375",
+      "validator_egress_peak_cap_pct": "12.659375",
+      "loadgen_cpu_mean_pct": "4.252295081967214"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda25",
+      "target_rate": "25",
+      "replicate": "2",
+      "measurement_seconds": "60.187",
+      "validator_cpu_mean_pct": "17.91603686635945",
+      "validator_process_cpu_mean_pct": "33.447880184331794",
+      "validator_egress_mean_host_mbit_s": "0.9666006624423964",
+      "validator_egress_peak_host_mbit_s": "1.2071875",
+      "validator_egress_peak_cap_pct": "12.071875000000002",
+      "loadgen_cpu_mean_pct": "4.3816129032258075"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda25",
+      "target_rate": "25",
+      "replicate": "3",
+      "measurement_seconds": "60.197",
+      "validator_cpu_mean_pct": "17.844847775175644",
+      "validator_process_cpu_mean_pct": "33.32407494145199",
+      "validator_egress_mean_host_mbit_s": "0.9671386490046838",
+      "validator_egress_peak_host_mbit_s": "1.228359375",
+      "validator_egress_peak_cap_pct": "12.28359375",
+      "loadgen_cpu_mean_pct": "4.097377049180331"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda50",
+      "target_rate": "50",
+      "replicate": "1",
+      "measurement_seconds": "60.137",
+      "validator_cpu_mean_pct": "22.591124121779863",
+      "validator_process_cpu_mean_pct": "42.74362997658079",
+      "validator_egress_mean_host_mbit_s": "0.9233875512295082",
+      "validator_egress_peak_host_mbit_s": "1.329296875",
+      "validator_egress_peak_cap_pct": "13.29296875",
+      "loadgen_cpu_mean_pct": "4.908360655737704"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda50",
+      "target_rate": "50",
+      "replicate": "2",
+      "measurement_seconds": "60.156",
+      "validator_cpu_mean_pct": "23.553233801717408",
+      "validator_process_cpu_mean_pct": "43.80075292740047",
+      "validator_egress_mean_host_mbit_s": "0.9535438195257611",
+      "validator_egress_peak_host_mbit_s": "1.391953125",
+      "validator_egress_peak_cap_pct": "13.91953125",
+      "loadgen_cpu_mean_pct": "6.125573770491801"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda50",
+      "target_rate": "50",
+      "replicate": "3",
+      "measurement_seconds": "60.234",
+      "validator_cpu_mean_pct": "23.383536299765808",
+      "validator_process_cpu_mean_pct": "44.14063231850117",
+      "validator_egress_mean_host_mbit_s": "0.9329338041569085",
+      "validator_egress_peak_host_mbit_s": "1.357734375",
+      "validator_egress_peak_cap_pct": "13.577343749999999",
+      "loadgen_cpu_mean_pct": "5.82737704918033"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda100",
+      "target_rate": "100",
+      "replicate": "1",
+      "measurement_seconds": "60.309",
+      "validator_cpu_mean_pct": "30.190756213643578",
+      "validator_process_cpu_mean_pct": "57.41871647654302",
+      "validator_egress_mean_host_mbit_s": "1.085553379022815",
+      "validator_egress_peak_host_mbit_s": "1.79796875",
+      "validator_egress_peak_cap_pct": "17.9796875",
+      "loadgen_cpu_mean_pct": "17.6583870967742"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda100",
+      "target_rate": "100",
+      "replicate": "2",
+      "measurement_seconds": "60.451",
+      "validator_cpu_mean_pct": "30.469742388758785",
+      "validator_process_cpu_mean_pct": "57.794074941451996",
+      "validator_egress_mean_host_mbit_s": "1.0933698038641686",
+      "validator_egress_peak_host_mbit_s": "1.762890625",
+      "validator_egress_peak_cap_pct": "17.62890625",
+      "loadgen_cpu_mean_pct": "17.784262295081966"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda100",
+      "target_rate": "100",
+      "replicate": "3",
+      "measurement_seconds": "60.212",
+      "validator_cpu_mean_pct": "30.458056206088994",
+      "validator_process_cpu_mean_pct": "57.65976580796253",
+      "validator_egress_mean_host_mbit_s": "1.093569781908665",
+      "validator_egress_peak_host_mbit_s": "1.77140625",
+      "validator_egress_peak_cap_pct": "17.7140625",
+      "loadgen_cpu_mean_pct": "17.512295081967213"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda200",
+      "target_rate": "200",
+      "replicate": "1",
+      "measurement_seconds": "60.234",
+      "validator_cpu_mean_pct": "32.94517564402811",
+      "validator_process_cpu_mean_pct": "62.35374707259954",
+      "validator_egress_mean_host_mbit_s": "1.3498861973067915",
+      "validator_egress_peak_host_mbit_s": "1.97953125",
+      "validator_egress_peak_cap_pct": "19.7953125",
+      "loadgen_cpu_mean_pct": "30.67655737704918"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda200",
+      "target_rate": "200",
+      "replicate": "2",
+      "measurement_seconds": "60.244",
+      "validator_cpu_mean_pct": "32.92351288056206",
+      "validator_process_cpu_mean_pct": "62.36929742388759",
+      "validator_egress_mean_host_mbit_s": "1.3438317842505856",
+      "validator_egress_peak_host_mbit_s": "2.034375",
+      "validator_egress_peak_cap_pct": "20.34375",
+      "loadgen_cpu_mean_pct": "29.8611475409836"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda200",
+      "target_rate": "200",
+      "replicate": "3",
+      "measurement_seconds": "60.337",
+      "validator_cpu_mean_pct": "32.941733021077276",
+      "validator_process_cpu_mean_pct": "62.592576112412175",
+      "validator_egress_mean_host_mbit_s": "1.3239201551522248",
+      "validator_egress_peak_host_mbit_s": "1.962109375",
+      "validator_egress_peak_cap_pct": "19.62109375",
+      "loadgen_cpu_mean_pct": "30.57819672131147"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r01-lambda400",
+      "target_rate": "400",
+      "replicate": "1",
+      "measurement_seconds": "60.277",
+      "validator_cpu_mean_pct": "34.53719385057037",
+      "validator_process_cpu_mean_pct": "65.41334630203218",
+      "validator_egress_mean_host_mbit_s": "1.3966107548915916",
+      "validator_egress_peak_host_mbit_s": "2.0428125",
+      "validator_egress_peak_cap_pct": "20.428125",
+      "loadgen_cpu_mean_pct": "38.65887096774195"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r02-lambda400",
+      "target_rate": "400",
+      "replicate": "2",
+      "measurement_seconds": "60.293",
+      "validator_cpu_mean_pct": "34.650725995316165",
+      "validator_process_cpu_mean_pct": "65.64316159250585",
+      "validator_egress_mean_host_mbit_s": "1.3911855971896954",
+      "validator_egress_peak_host_mbit_s": "2.041171875",
+      "validator_egress_peak_cap_pct": "20.41171875",
+      "loadgen_cpu_mean_pct": "38.69557377049181"
+    },
+    {
+      "cell_id": "tdsc-multiregion-main-20260809-r03-lambda400",
+      "target_rate": "400",
+      "replicate": "3",
+      "measurement_seconds": "60.319",
+      "validator_cpu_mean_pct": "34.425831381733026",
+      "validator_process_cpu_mean_pct": "65.23259953161592",
+      "validator_egress_mean_host_mbit_s": "1.389908518735363",
+      "validator_egress_peak_host_mbit_s": "2.01875",
+      "validator_egress_peak_cap_pct": "20.187499999999996",
+      "loadgen_cpu_mean_pct": "38.59852459016393"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+file,scenario,n,heights,peer_states,creation,decision,max_round,packet_bytes,charged_failures,votes,advances,alternative_subsets,claims,interrupted,lock_resumed,identical_repeat,quarantined
+4_mixed-cohort_1.json.gz,mixed-cohort,4,9,36,0,1,1,393,0,76,3,0,0,4,2,0,0
+7_mixed-cohort_1.json.gz,mixed-cohort,7,9,63,0,1,1,393,0,122,5,0,0,7,3,0,0
+4_mixed-cohort_2.json.gz,mixed-cohort,4,9,36,0,1,1,393,1,84,8,0,0,4,2,0,0
+7_mixed-cohort_2.json.gz,mixed-cohort,7,9,63,0,1,1,393,0,126,6,0,0,7,3,0,0
+4_mixed-cohort_3.json.gz,mixed-cohort,4,9,36,0,1,1,393,0,77,4,0,0,4,2,0,0
+7_mixed-cohort_3.json.gz,mixed-cohort,7,9,63,0,1,1,393,0,126,6,0,0,7,3,0,0

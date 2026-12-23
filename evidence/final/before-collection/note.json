@@ -1,0 +1,5 @@
+{
+  "note": "The first nine trials were captured. Collection of block_results for height 17 failed in the T run at 1024/s. No result is available for that run. The driver halted, leaving six further trials unstarted. The subsequent collector waits for a common successor outside the timed window before looking up results.",
+  "prior_to_formal": true,
+  "included_in_formal": false
+}

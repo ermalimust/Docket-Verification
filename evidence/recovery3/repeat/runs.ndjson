@@ -1,0 +1,6 @@
+{"n":4,"case":"mixed-cohort","rep":1,"file":"4_mixed-cohort_1.json.gz","status":"ok","sha256":"7a18de96b7b5db2338e0775cb934426bf731e41cc966f8d6d0e7edbeda10a712","seconds":19.672}
+{"n":7,"case":"mixed-cohort","rep":1,"file":"7_mixed-cohort_1.json.gz","status":"ok","sha256":"a5234e2e05c4d31d2ece0e6724c23386ba255051466107d8ab66b6a1c46b8807","seconds":16.437}
+{"n":4,"case":"mixed-cohort","rep":2,"file":"4_mixed-cohort_2.json.gz","status":"ok","sha256":"df4d36b5ba5ae3a55ce1c587c16973352f41ed0112a81fd289aa9a121ea8913d","seconds":16.188}
+{"n":7,"case":"mixed-cohort","rep":2,"file":"7_mixed-cohort_2.json.gz","status":"ok","sha256":"eb4df5cdf14e84ff3794280c6883fb02b0bc2df0ccffb0aa09963de442314c9e","seconds":18.422}
+{"n":4,"case":"mixed-cohort","rep":3,"file":"4_mixed-cohort_3.json.gz","status":"ok","sha256":"41c8edffb177462bbd1fa749c2eb52839d3ce349a3946887729f2da116b6a171","seconds":15.031}
+{"n":7,"case":"mixed-cohort","rep":3,"file":"7_mixed-cohort_3.json.gz","status":"ok","sha256":"03e74141f106fdc2b52b15f83d657adf44808b91d42bcfdecc3f5831b29e255d","seconds":17.844}

@@ -1,0 +1,13 @@
+file,scenario,n,heights,peer_states,creation,decision,max_round,packet_bytes,charged_failures,votes,advances,alternative_subsets,claims,interrupted,lock_resumed,identical_repeat,quarantined
+4_after-finalize_1.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_7.json.gz,after-finalize,4,9,36,0,0,0,393,2,81,7,0,0,1,0,0,0
+4_after-finalize_2.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_8.json.gz,after-finalize,4,9,36,0,0,0,393,2,81,7,0,0,1,0,0,0
+4_after-finalize_3.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_9.json.gz,after-finalize,4,9,36,0,0,0,393,2,83,7,0,0,1,0,0,0
+4_after-finalize_4.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_10.json.gz,after-finalize,4,9,36,0,0,0,393,2,82,7,0,0,1,0,0,0
+4_after-finalize_5.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_11.json.gz,after-finalize,4,9,36,0,0,0,393,2,82,7,0,0,1,0,0,0
+4_after-finalize_6.json.gz,after-finalize,4,9,36,0,0,0,393,0,72,0,0,0,1,0,0,0
+4_after-finalize_12.json.gz,after-finalize,4,9,36,0,0,0,393,2,82,7,0,0,1,0,0,0

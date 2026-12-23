@@ -1,0 +1,25 @@
+{
+  "schema": "accuchain-cometbft-upstream-lock-2",
+  "project": "CometBFT",
+  "tag": "v0.39.3",
+  "commit": "49b82838fcca442b2445f76605c101609ed04130",
+  "release_url": "https://github.com/cometbft/cometbft/releases/tag/v0.39.3",
+  "archive_url": "https://github.com/cometbft/cometbft/archive/refs/tags/v0.39.3.tar.gz",
+  "archive_sha256": "F674A39CE3BDB3F62AC547A1C3296142EF1433F56FFF185055C50A38B3AFEEE8",
+  "patch": "patches/0001-committed-round0-scheduler.patch",
+  "patch_sha256": "4F5FEEE1F1458844A5F4938B12BDDF0987CFD50A51EA71F4BF70157FC33D2499",
+  "go": {
+    "version": "1.26.5",
+    "windows_amd64_url": "https://go.dev/dl/go1.26.5.windows-amd64.zip",
+    "windows_amd64_sha256": "97E6B2A833B6D89F9FF17D25419AC0A7E3B482A044E9AB18CDEF834BD834FD38"
+  },
+  "integration_scope": "a block-embedded pre-vote commitment and matching ABCI AppHash/event control only the next-height round-0 proposer priority and cached proposer",
+  "unchanged_native_fields": [
+    "validator membership",
+    "validator voting power",
+    "quorum calculation",
+    "locking",
+    "round change",
+    "commit certificate"
+  ]
+}

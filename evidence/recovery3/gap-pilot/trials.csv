@@ -1,0 +1,7 @@
+file,scenario,n,heights,peer_states,creation,decision,max_round,packet_bytes,charged_failures,votes,advances,alternative_subsets,claims,interrupted,lock_resumed,identical_repeat,quarantined
+4_gap-lock_1.json.gz,gap-lock,4,9,36,0,0,0,393,0,72,0,0,0,1,1,0,0
+4_gap-expiry_1.json.gz,gap-expiry,4,9,36,1,1,1,1459,1,80,4,1,0,1,0,0,0
+4_gap-path_1.json.gz,gap-path,4,9,36,1,1,1,1459,1,80,3,1,0,1,0,0,0
+7_gap-lock_1.json.gz,gap-lock,7,9,63,0,0,0,393,0,126,0,0,0,1,1,0,0
+7_gap-expiry_1.json.gz,gap-expiry,7,9,63,1,1,1,1773,1,140,7,1,0,1,0,0,0
+7_gap-path_1.json.gz,gap-path,7,9,63,1,1,1,1773,1,140,6,1,0,1,0,0,0

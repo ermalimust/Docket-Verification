@@ -1,0 +1,618 @@
+diff --git a/state/accuchain_scheduler.go b/state/accuchain_scheduler.go
+new file mode 100644
+index 0000000..6129cd4
+--- /dev/null
++++ b/state/accuchain_scheduler.go
+@@ -0,0 +1,285 @@
++package state
++
++import (
++	"bytes"
++	"crypto/sha256"
++	"encoding/base64"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"strings"
++
++	"github.com/cometbft/cometbft/abci/types"
++	cmtcrypto "github.com/cometbft/cometbft/crypto"
++	cmttypes "github.com/cometbft/cometbft/types"
++)
++
++const (
++	accuChainSchedulerEventType       = "accuchain.scheduler.v1"
++	accuChainSchedulerSchema          = "accuchain-cometbft-scheduler-state-1"
++	accuChainProposalCommitmentSchema = "accuchain-cometbft-proposal-commitment-1"
++	accuChainSchedulerStateKey        = "state_b64"
++	maxAccuChainSchedulerWeight       = int64(1 << 20)
++)
++
++type accuChainProposalCommitment struct {
++	Schema  string `json:"schema"`
++	Height  int64  `json:"height"`
++	AppHash string `json:"app_hash"`
++}
++
++type accuChainSchedulerValidator struct {
++	Address  string `json:"address"`
++	Work     int64  `json:"work"`
++	Weight   int64  `json:"weight"`
++	Priority int64  `json:"priority"`
++}
++
++// accuChainCommittedState is the canonical application state whose SHA-256
++// digest is returned as the ABCI AppHash. The adapter consumes only the
++// scheduler projection, while accepted IDs and semantic nullifiers remain
++// committed by the same root.
++type accuChainCommittedState struct {
++	Schema          string                        `json:"schema"`
++	Height          int64                         `json:"height"`
++	Baseline        int64                         `json:"baseline"`
++	Cap             int64                         `json:"cap"`
++	PolicyID        string                        `json:"policy_id"`
++	PolicyKey       string                        `json:"policy_key"`
++	ReplayDomain    string                        `json:"replay_domain"`
++	VerifierVersion string                        `json:"verifier_version"`
++	Proposer        string                        `json:"proposer"`
++	Validators      []accuChainSchedulerValidator `json:"validators"`
++	AcceptedIDs     []string                      `json:"accepted_ids"`
++	Nullifiers      []string                      `json:"nullifiers"`
++}
++
++func loadAccuChainCommittedState(
++	response *types.ResponseFinalizeBlock,
++	expectedHeight int64,
++	proposalAppHash []byte,
++) (*accuChainCommittedState, bool, error) {
++	if response == nil {
++		return nil, false, errors.New("nil FinalizeBlock response")
++	}
++
++	var encoded string
++	found := false
++	for _, event := range response.Events {
++		if event.Type != accuChainSchedulerEventType {
++			continue
++		}
++		if found {
++			return nil, false, errors.New("multiple AccuChain scheduler events")
++		}
++		found = true
++		if len(event.Attributes) != 1 || event.Attributes[0].Key != accuChainSchedulerStateKey {
++			return nil, false, errors.New("scheduler event must contain exactly one state_b64 attribute")
++		}
++		encoded = event.Attributes[0].Value
++	}
++	if !found {
++		if len(proposalAppHash) > 0 {
++			return nil, false, errors.New("pre-vote scheduler commitment has no FinalizeBlock scheduler event")
++		}
++		return nil, false, nil
++	}
++	if len(proposalAppHash) != sha256.Size {
++		return nil, false, errors.New("FinalizeBlock scheduler event has no valid pre-vote commitment")
++	}
++
++	raw, err := base64.StdEncoding.Strict().DecodeString(encoded)
++	if err != nil {
++		return nil, false, fmt.Errorf("decode scheduler state: %w", err)
++	}
++	digest := sha256.Sum256(raw)
++	if !bytes.Equal(digest[:], response.AppHash) {
++		return nil, false, errors.New("scheduler state digest does not equal ABCI AppHash")
++	}
++	if !bytes.Equal(digest[:], proposalAppHash) {
++		return nil, false, errors.New("scheduler state digest does not equal pre-vote proposal commitment")
++	}
++
++	decoder := json.NewDecoder(bytes.NewReader(raw))
++	decoder.DisallowUnknownFields()
++	var committed accuChainCommittedState
++	if err := decoder.Decode(&committed); err != nil {
++		return nil, false, fmt.Errorf("decode committed scheduler state: %w", err)
++	}
++	if err := ensureAccuChainJSONEOF(decoder); err != nil {
++		return nil, false, err
++	}
++	if committed.Schema != accuChainSchedulerSchema {
++		return nil, false, fmt.Errorf("unsupported scheduler schema %q", committed.Schema)
++	}
++	if committed.Height != expectedHeight {
++		return nil, false, fmt.Errorf("scheduler height %d does not match finalized height %d", committed.Height, expectedHeight)
++	}
++	if len(committed.Validators) == 0 {
++		return nil, false, errors.New("scheduler validator list is empty")
++	}
++	if committed.Baseline <= 0 || committed.Cap < 0 || committed.Baseline+committed.Cap > maxAccuChainSchedulerWeight {
++		return nil, false, errors.New("scheduler baseline/cap is out of range")
++	}
++	if committed.PolicyID == "" || committed.ReplayDomain == "" || committed.VerifierVersion == "" {
++		return nil, false, errors.New("scheduler policy context is incomplete")
++	}
++	if !isCanonicalAccuChainHex(committed.PolicyKey, 32) {
++		return nil, false, errors.New("scheduler policy key is not canonical Ed25519 hex")
++	}
++	if err := validateAccuChainDigestList("accepted ID", committed.AcceptedIDs); err != nil {
++		return nil, false, err
++	}
++	if err := validateAccuChainDigestList("nullifier", committed.Nullifiers); err != nil {
++		return nil, false, err
++	}
++
++	previous := ""
++	seen := make(map[string]struct{}, len(committed.Validators))
++	for index, validator := range committed.Validators {
++		if !isCanonicalAccuChainHex(validator.Address, cmtcrypto.AddressSize) {
++			return nil, false, fmt.Errorf("validator %d address is not canonical uppercase hex", index)
++		}
++		if index > 0 && previous >= validator.Address {
++			return nil, false, errors.New("scheduler validators are not strictly address-sorted")
++		}
++		if validator.Weight <= 0 || validator.Weight > maxAccuChainSchedulerWeight {
++			return nil, false, fmt.Errorf("validator %s has out-of-range scheduler weight", validator.Address)
++		}
++		if validator.Work < 0 || validator.Weight != committed.Baseline+min(validator.Work, committed.Cap) {
++			return nil, false, fmt.Errorf("validator %s weight is inconsistent with committed work", validator.Address)
++		}
++		if _, duplicate := seen[validator.Address]; duplicate {
++			return nil, false, fmt.Errorf("duplicate scheduler validator %s", validator.Address)
++		}
++		seen[validator.Address] = struct{}{}
++		previous = validator.Address
++	}
++	proposer, err := hex.DecodeString(committed.Proposer)
++	if err != nil || len(proposer) != cmtcrypto.AddressSize {
++		return nil, false, errors.New("scheduler proposer is malformed")
++	}
++	if _, ok := seen[committed.Proposer]; !ok {
++		return nil, false, errors.New("scheduler proposer is not in validator list")
++	}
++
++	return &committed, true, nil
++}
++
++func loadAccuChainProposalCommitment(
++	txs cmttypes.Txs,
++	expectedHeight int64,
++) ([]byte, bool, error) {
++	var found *accuChainProposalCommitment
++	for index, tx := range txs {
++		var envelope struct {
++			Schema string `json:"schema"`
++		}
++		if err := json.Unmarshal(tx, &envelope); err != nil || envelope.Schema != accuChainProposalCommitmentSchema {
++			continue
++		}
++		if found != nil {
++			return nil, false, errors.New("multiple pre-vote scheduler commitments")
++		}
++		if index != len(txs)-1 {
++			return nil, false, errors.New("pre-vote scheduler commitment must be the final transaction")
++		}
++		decoder := json.NewDecoder(bytes.NewReader(tx))
++		decoder.DisallowUnknownFields()
++		var commitment accuChainProposalCommitment
++		if err := decoder.Decode(&commitment); err != nil {
++			return nil, false, fmt.Errorf("decode pre-vote scheduler commitment: %w", err)
++		}
++		if err := ensureAccuChainJSONEOF(decoder); err != nil {
++			return nil, false, err
++		}
++		canonical, err := json.Marshal(commitment)
++		if err != nil || !bytes.Equal(canonical, tx) {
++			return nil, false, errors.New("pre-vote scheduler commitment is not canonical JSON")
++		}
++		found = &commitment
++	}
++	if found == nil {
++		return nil, false, nil
++	}
++	if found.Height != expectedHeight {
++		return nil, false, fmt.Errorf("pre-vote scheduler commitment height %d does not match block height %d", found.Height, expectedHeight)
++	}
++	if !isCanonicalAccuChainHex(found.AppHash, sha256.Size) {
++		return nil, false, errors.New("pre-vote scheduler commitment AppHash is not canonical SHA-256 hex")
++	}
++	digest, _ := hex.DecodeString(found.AppHash)
++	return digest, true, nil
++}
++
++func isCanonicalAccuChainHex(value string, byteLength int) bool {
++	if value != strings.ToUpper(value) || len(value) != byteLength*2 {
++		return false
++	}
++	decoded, err := hex.DecodeString(value)
++	return err == nil && len(decoded) == byteLength
++}
++
++func validateAccuChainDigestList(label string, values []string) error {
++	previous := ""
++	for index, value := range values {
++		if !isCanonicalAccuChainHex(value, sha256.Size) {
++			return fmt.Errorf("%s %d is not canonical SHA-256 hex", label, index)
++		}
++		if index > 0 && previous >= value {
++			return fmt.Errorf("%s list is not strictly sorted", label)
++		}
++		previous = value
++	}
++	return nil
++}
++
++func ensureAccuChainJSONEOF(decoder *json.Decoder) error {
++	var trailing any
++	if err := decoder.Decode(&trailing); err == io.EOF {
++		return nil
++	} else if err != nil {
++		return fmt.Errorf("decode trailing scheduler state: %w", err)
++	}
++	return errors.New("scheduler state contains multiple JSON values")
++}
++
++func applyAccuChainCommittedScheduler(
++	validators *cmttypes.ValidatorSet,
++	committed *accuChainCommittedState,
++) error {
++	if validators == nil || validators.IsNilOrEmpty() {
++		return errors.New("cannot apply scheduler state to an empty validator set")
++	}
++	if len(committed.Validators) != validators.Size() {
++		return fmt.Errorf("scheduler validator count %d does not match native set size %d",
++			len(committed.Validators), validators.Size())
++	}
++
++	nativePower := make(map[string]int64, validators.Size())
++	for _, validator := range validators.Validators {
++		nativePower[strings.ToUpper(hex.EncodeToString(validator.Address))] = validator.VotingPower
++	}
++	for _, schedulerValidator := range committed.Validators {
++		power, ok := nativePower[schedulerValidator.Address]
++		if !ok {
++			return fmt.Errorf("scheduler address %s is not a native validator", schedulerValidator.Address)
++		}
++		address, _ := hex.DecodeString(schedulerValidator.Address)
++		_, validator := validators.GetByAddressMut(address)
++		validator.ProposerPriority = schedulerValidator.Priority
++		if validator.VotingPower != power {
++			return fmt.Errorf("native voting power changed while applying scheduler state for %s", schedulerValidator.Address)
++		}
++	}
++
++	proposerAddress, _ := hex.DecodeString(committed.Proposer)
++	_, proposer := validators.GetByAddressMut(proposerAddress)
++	if proposer == nil {
++		return errors.New("committed proposer is not a native validator")
++	}
++	validators.Proposer = proposer.Copy()
++	return nil
++}
+diff --git a/state/accuchain_scheduler_test.go b/state/accuchain_scheduler_test.go
+new file mode 100644
+index 0000000..530fb64
+--- /dev/null
++++ b/state/accuchain_scheduler_test.go
+@@ -0,0 +1,230 @@
++package state
++
++import (
++	"crypto/sha256"
++	"encoding/base64"
++	"encoding/hex"
++	"encoding/json"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	abci "github.com/cometbft/cometbft/abci/types"
++	cmttypes "github.com/cometbft/cometbft/types"
++)
++
++func TestAccuChainCommittedSchedulerSeparatesVotingAndSchedulingPower(t *testing.T) {
++	validatorSet, _ := cmttypes.RandValidatorSet(4, 10)
++	beforeValidatorHash := validatorSet.Hash()
++	beforeTotalVotingPower := validatorSet.TotalVotingPower()
++
++	committed := accuChainCommittedState{
++		Schema:          accuChainSchedulerSchema,
++		Height:          7,
++		Baseline:        1,
++		Cap:             64,
++		PolicyID:        "artifact-integrity-v1",
++		PolicyKey:       strings.Repeat("A", 64),
++		ReplayDomain:    "release-artifact",
++		VerifierVersion: "sha256-merkle-v1",
++		AcceptedIDs:     []string{strings.Repeat("1", 64)},
++		Nullifiers:      []string{strings.Repeat("2", 64)},
++	}
++	for index, validator := range validatorSet.Validators {
++		weight := int64(1)
++		priority := int64(1)
++		if index == 0 {
++			weight = 9
++			priority = -3
++			committed.Proposer = strings.ToUpper(hex.EncodeToString(validator.Address))
++		}
++		committed.Validators = append(committed.Validators, accuChainSchedulerValidator{
++			Address:  strings.ToUpper(hex.EncodeToString(validator.Address)),
++			Work:     weight - 1,
++			Weight:   weight,
++			Priority: priority,
++		})
++	}
++
++	raw, err := json.Marshal(committed)
++	require.NoError(t, err)
++	digest := sha256.Sum256(raw)
++	response := &abci.ResponseFinalizeBlock{
++		AppHash: digest[:],
++		Events: []abci.Event{{
++			Type: accuChainSchedulerEventType,
++			Attributes: []abci.EventAttribute{{
++				Key:   accuChainSchedulerStateKey,
++				Value: base64.StdEncoding.EncodeToString(raw),
++			}},
++		}},
++	}
++
++	proposalTx, err := json.Marshal(accuChainProposalCommitment{
++		Schema:  accuChainProposalCommitmentSchema,
++		Height:  7,
++		AppHash: strings.ToUpper(hex.EncodeToString(digest[:])),
++	})
++	require.NoError(t, err)
++	proposalAppHash, proposalFound, err := loadAccuChainProposalCommitment(cmttypes.Txs{[]byte(`{"schema":"ordinary"}`), proposalTx}, 7)
++	require.NoError(t, err)
++	require.True(t, proposalFound)
++
++	parsed, found, err := loadAccuChainCommittedState(response, 7, proposalAppHash)
++	require.NoError(t, err)
++	require.True(t, found)
++	require.NoError(t, applyAccuChainCommittedScheduler(validatorSet, parsed))
++
++	require.Equal(t, committed.Proposer, strings.ToUpper(hex.EncodeToString(validatorSet.GetProposer().Address)))
++	require.Equal(t, beforeTotalVotingPower, validatorSet.TotalVotingPower())
++	require.Equal(t, beforeValidatorHash, validatorSet.Hash())
++	for _, validator := range validatorSet.Validators {
++		require.Equal(t, int64(10), validator.VotingPower)
++	}
++}
++
++func TestAccuChainCommittedSchedulerRejectsUncommittedEvent(t *testing.T) {
++	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
++	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
++	committed := accuChainCommittedState{
++		Schema:          accuChainSchedulerSchema,
++		Height:          3,
++		Baseline:        1,
++		Cap:             64,
++		PolicyID:        "artifact-integrity-v1",
++		PolicyKey:       strings.Repeat("A", 64),
++		ReplayDomain:    "release-artifact",
++		VerifierVersion: "sha256-merkle-v1",
++		Proposer:        address,
++		Validators: []accuChainSchedulerValidator{{
++			Address: address,
++			Work:    0,
++			Weight:  1,
++		}},
++		AcceptedIDs: []string{},
++		Nullifiers:  []string{},
++	}
++	raw, err := json.Marshal(committed)
++	require.NoError(t, err)
++	response := &abci.ResponseFinalizeBlock{
++		AppHash: make([]byte, sha256.Size),
++		Events: []abci.Event{{
++			Type: accuChainSchedulerEventType,
++			Attributes: []abci.EventAttribute{{
++				Key:   accuChainSchedulerStateKey,
++				Value: base64.StdEncoding.EncodeToString(raw),
++			}},
++		}},
++	}
++
++	committedDigest := sha256.Sum256(raw)
++	_, _, err = loadAccuChainCommittedState(response, 3, committedDigest[:])
++	require.ErrorContains(t, err, "does not equal ABCI AppHash")
++}
++
++func TestAccuChainCommittedSchedulerRejectsInconsistentWeightAndIdentifiers(t *testing.T) {
++	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
++	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
++	committed := accuChainCommittedState{
++		Schema:          accuChainSchedulerSchema,
++		Height:          4,
++		Baseline:        1,
++		Cap:             64,
++		PolicyID:        "artifact-integrity-v1",
++		PolicyKey:       strings.Repeat("A", 64),
++		ReplayDomain:    "release-artifact",
++		VerifierVersion: "sha256-merkle-v1",
++		Proposer:        address,
++		Validators: []accuChainSchedulerValidator{{
++			Address: address,
++			Work:    4,
++			Weight:  6,
++		}},
++		AcceptedIDs: []string{strings.Repeat("1", 64), strings.Repeat("1", 64)},
++		Nullifiers:  []string{},
++	}
++	raw, err := json.Marshal(committed)
++	require.NoError(t, err)
++	digest := sha256.Sum256(raw)
++	response := &abci.ResponseFinalizeBlock{
++		AppHash: digest[:],
++		Events: []abci.Event{{
++			Type: accuChainSchedulerEventType,
++			Attributes: []abci.EventAttribute{{
++				Key:   accuChainSchedulerStateKey,
++				Value: base64.StdEncoding.EncodeToString(raw),
++			}},
++		}},
++	}
++
++	_, _, err = loadAccuChainCommittedState(response, 4, digest[:])
++	require.ErrorContains(t, err, "accepted ID list is not strictly sorted")
++	committed.AcceptedIDs = []string{}
++	raw, err = json.Marshal(committed)
++	require.NoError(t, err)
++	digest = sha256.Sum256(raw)
++	response.AppHash = digest[:]
++	response.Events[0].Attributes[0].Value = base64.StdEncoding.EncodeToString(raw)
++	_, _, err = loadAccuChainCommittedState(response, 4, digest[:])
++	require.ErrorContains(t, err, "weight is inconsistent with committed work")
++}
++
++func TestAccuChainCommittedSchedulerRequiresPreVoteCommitment(t *testing.T) {
++	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
++	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
++	committed := accuChainCommittedState{
++		Schema:          accuChainSchedulerSchema,
++		Height:          9,
++		Baseline:        1,
++		Cap:             64,
++		PolicyID:        "artifact-integrity-v1",
++		PolicyKey:       strings.Repeat("A", 64),
++		ReplayDomain:    "release-artifact",
++		VerifierVersion: "sha256-merkle-v1",
++		Proposer:        address,
++		Validators: []accuChainSchedulerValidator{{
++			Address: address,
++			Weight:  1,
++		}},
++		AcceptedIDs: []string{},
++		Nullifiers:  []string{},
++	}
++	raw, err := json.Marshal(committed)
++	require.NoError(t, err)
++	digest := sha256.Sum256(raw)
++	response := &abci.ResponseFinalizeBlock{
++		AppHash: digest[:],
++		Events: []abci.Event{{
++			Type: accuChainSchedulerEventType,
++			Attributes: []abci.EventAttribute{{
++				Key:   accuChainSchedulerStateKey,
++				Value: base64.StdEncoding.EncodeToString(raw),
++			}},
++		}},
++	}
++
++	_, _, err = loadAccuChainCommittedState(response, 9, nil)
++	require.ErrorContains(t, err, "no valid pre-vote commitment")
++	wrong := append([]byte{}, digest[:]...)
++	wrong[0] ^= 0xFF
++	_, _, err = loadAccuChainCommittedState(response, 9, wrong)
++	require.ErrorContains(t, err, "does not equal pre-vote proposal commitment")
++
++	marker, err := json.Marshal(accuChainProposalCommitment{
++		Schema:  accuChainProposalCommitmentSchema,
++		Height:  9,
++		AppHash: strings.ToUpper(hex.EncodeToString(digest[:])),
++	})
++	require.NoError(t, err)
++	parsed, found, err := loadAccuChainProposalCommitment(cmttypes.Txs{marker}, 9)
++	require.NoError(t, err)
++	require.True(t, found)
++	require.Equal(t, digest[:], parsed)
++
++	_, _, err = loadAccuChainProposalCommitment(cmttypes.Txs{marker, []byte(`{"schema":"ordinary"}`)}, 9)
++	require.ErrorContains(t, err, "final transaction")
++	nonCanonical := append([]byte(" "), marker...)
++	_, _, err = loadAccuChainProposalCommitment(cmttypes.Txs{nonCanonical}, 9)
++	require.ErrorContains(t, err, "not canonical JSON")
++}
+diff --git a/state/execution.go b/state/execution.go
+index 229c7c2..0ce4a6c 100644
+--- a/state/execution.go
++++ b/state/execution.go
+@@ -3,6 +3,7 @@ package state
+ import (
+ 	"bytes"
+ 	"context"
++	"errors"
+ 	"fmt"
+ 	"sync/atomic"
+ 	"time"
+@@ -338,7 +339,7 @@ func (blockExec *BlockExecutor) applyBlock(state State, blockID types.BlockID, b
+ 	}
+ 
+ 	// Update the state with the block and responses.
+-	state, err = updateState(state, blockID, &block.Header, abciResponse, validatorUpdates)
++	state, err = updateState(state, blockID, &block.Header, block.Data.Txs, abciResponse, validatorUpdates)
+ 	if err != nil {
+ 		return state, fmt.Errorf("commit failed for application: %v", err)
+ 	}
+@@ -695,9 +696,25 @@ func updateState(
+ 	state State,
+ 	blockID types.BlockID,
+ 	header *types.Header,
++	txs types.Txs,
+ 	abciResponse *abci.ResponseFinalizeBlock,
+ 	validatorUpdates []*types.Validator,
+ ) (State, error) {
++	proposalAppHash, hasProposalCommitment, err := loadAccuChainProposalCommitment(txs, header.Height)
++	if err != nil {
++		return state, fmt.Errorf("validating pre-vote proposer scheduler commitment: %w", err)
++	}
++	committedScheduler, hasCommittedScheduler, err := loadAccuChainCommittedState(abciResponse, header.Height, proposalAppHash)
++	if err != nil {
++		return state, fmt.Errorf("validating committed proposer scheduler: %w", err)
++	}
++	if hasProposalCommitment != hasCommittedScheduler {
++		return state, errors.New("pre-vote scheduler commitment and FinalizeBlock scheduler event must appear together")
++	}
++	if hasCommittedScheduler && len(validatorUpdates) > 0 {
++		return state, errors.New("AccuChain scheduler events and native validator updates cannot share a fixed-epoch block")
++	}
++
+ 	// Copy the valset so we can apply changes from EndBlock
+ 	// and update s.LastValidators and s.Validators.
+ 	nValSet := state.NextValidators.Copy()
+@@ -713,8 +730,19 @@ func updateState(
+ 		lastHeightValsChanged = header.Height + 1 + 1
+ 	}
+ 
+-	// Update validator proposer priority and set state variables.
+-	nValSet.IncrementProposerPriority(1)
++	// Update validator proposer priority and set state variables. A valid
++	// AccuChain event is bound both by the pre-vote block commitment and by
++	// AppHash. It controls proposer priority only; native membership and voting
++	// power remain unchanged.
++	currentValSet := state.NextValidators.Copy()
++	if hasCommittedScheduler {
++		if err := applyAccuChainCommittedScheduler(currentValSet, committedScheduler); err != nil {
++			return state, fmt.Errorf("applying committed proposer scheduler: %w", err)
++		}
++		nValSet = currentValSet.Copy()
++	} else {
++		nValSet.IncrementProposerPriority(1)
++	}
+ 
+ 	// Update the params with the latest abciResponse.
+ 	nextParams := state.ConsensusParams
+@@ -750,7 +778,7 @@ func updateState(
+ 		LastBlockID:                      blockID,
+ 		LastBlockTime:                    header.Time,
+ 		NextValidators:                   nValSet,
+-		Validators:                       state.NextValidators.Copy(),
++		Validators:                       currentValSet,
+ 		LastValidators:                   state.Validators.Copy(),
+ 		LastHeightValidatorsChanged:      lastHeightValsChanged,
+ 		ConsensusParams:                  nextParams,
+diff --git a/state/export_test.go b/state/export_test.go
+index 62d51e1..4976deb 100644
+--- a/state/export_test.go
++++ b/state/export_test.go
+@@ -29,7 +29,7 @@ func UpdateState(
+ 	resp *abci.ResponseFinalizeBlock,
+ 	validatorUpdates []*types.Validator,
+ ) (State, error) {
+-	return updateState(state, blockID, header, resp, validatorUpdates)
++	return updateState(state, blockID, header, nil, resp, validatorUpdates)
+ }
+ 
+ // ValidateValidatorUpdates is an alias for validateValidatorUpdates exported

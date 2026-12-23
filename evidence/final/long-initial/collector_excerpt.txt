@@ -1,0 +1,12 @@
+diagnostic A first 12 observer 94 processes [None, None, None, None, None, None, None, None]
+FAILED 1 512 A ConnectionAbortedError [WinError 10053] An established connection was aborted by the software in your host machine
+block=p.fetch('block',args)['block_id']['hash']
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+diagnostic A first 13 observer 97 processes [None, None, None, None, None, None, None, None]
+FAILED 2 512 A ConnectionAbortedError [WinError 10053] An established connection was aborted by the software in your host machine
+block=p.fetch('block',args)['block_id']['hash']
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+diagnostic A first 15 observer 99 processes [None, None, None, None, None, None, None, None]
+FAILED 3 512 A ConnectionAbortedError [WinError 10053] An established connection was aborted by the software in your host machine
+block=p.fetch('block',args)['block_id']['hash']
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine

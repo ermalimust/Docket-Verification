@@ -1,0 +1,11 @@
+﻿scenario,rule,first_round,median_ms,p99_ms,v1_first_half,v2_second_half,longest_run
+uniform,RR,96,28.0863,92.4292,12,12,1
+uniform,history,96,28.1241,88.7546,16,6,1
+uniform,oracle,96,25.6727,94.8951,40,15,12
+uniform,docket,96,27.9693,95.704,40,15,12
+uniform,lowcap,96,27.4551,95.2969,21,16,1
+asymmetric,RR,90,71.2565,354.8705,10,13,1
+asymmetric,history,82,74.8756,372.9709,12,12,2
+asymmetric,oracle,82,75.9427,363.5051,36,15,4
+asymmetric,docket,82,78.5203,362.2491,36,15,4
+asymmetric,lowcap,84,74.2629,360.3221,19,19,2

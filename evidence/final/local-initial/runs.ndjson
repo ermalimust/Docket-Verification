@@ -1,0 +1,6 @@
+{"rep": 1, "arm": "G", "file": "G1.json.gz", "status": "failed", "reason": "ValueError"}
+{"rep": 1, "arm": "L", "file": "L1.json.gz", "status": "ok", "sha256": "4d2b37c47c00db4f125e01ed7ff32d99ae646819355700a2af88d7db7e17d26d"}
+{"rep": 2, "arm": "L", "file": "L2.json.gz", "status": "ok", "sha256": "1a15c16c183de154e56cbab932ac75f0a7a3187c699c7a39d2032341c9dd3909"}
+{"rep": 2, "arm": "G", "file": "G2.json.gz", "status": "ok", "sha256": "ac07d3b81f42716a3d31e9e9b045b97269867575a0019e360b84041784f8f4a0"}
+{"rep": 3, "arm": "L", "file": "L3.json.gz", "status": "ok", "sha256": "7934ed75b2c6060a371f8ff7a92a6924f1b0f4f9b0eb7a8c70ca04de64ec832e"}
+{"rep": 3, "arm": "G", "file": "G3.json.gz", "status": "failed", "reason": "ValueError"}

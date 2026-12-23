@@ -1,0 +1,86 @@
+=== RUN   TestAccuChainCommittedSchedulerSeparatesVotingAndSchedulingPower
+--- PASS: TestAccuChainCommittedSchedulerSeparatesVotingAndSchedulingPower (0.00s)
+=== RUN   TestAccuChainCommittedSchedulerRejectsUncommittedEvent
+--- PASS: TestAccuChainCommittedSchedulerRejectsUncommittedEvent (0.00s)
+=== RUN   TestAccuChainCommittedSchedulerRejectsInconsistentWeightAndIdentifiers
+--- PASS: TestAccuChainCommittedSchedulerRejectsInconsistentWeightAndIdentifiers (0.00s)
+=== RUN   TestAccuChainCommittedSchedulerRequiresPreVoteCommitment
+--- PASS: TestAccuChainCommittedSchedulerRequiresPreVoteCommitment (0.00s)
+PASS
+ok  	github.com/cometbft/cometbft/state	0.417s
+=== RUN   TestApplicationCommitsWorkWeightedProposerWithoutValidatorUpdates
+=== PAUSE TestApplicationCommitsWorkWeightedProposerWithoutValidatorUpdates
+=== RUN   TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment
+=== PAUSE TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment
+=== RUN   TestInitChainRejectsEmptyValidatorSet
+=== PAUSE TestInitChainRejectsEmptyValidatorSet
+=== CONT  TestApplicationCommitsWorkWeightedProposerWithoutValidatorUpdates
+=== CONT  TestInitChainRejectsEmptyValidatorSet
+=== CONT  TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment
+--- PASS: TestInitChainRejectsEmptyValidatorSet (0.00s)
+=== RUN   TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/missing
+=== RUN   TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/commitment_not_last
+=== RUN   TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/claim_changed_after_commitment
+=== RUN   TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/mutated_commitment
+--- PASS: TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment (0.02s)
+    --- PASS: TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/missing (0.00s)
+    --- PASS: TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/commitment_not_last (0.00s)
+    --- PASS: TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/claim_changed_after_commitment (0.00s)
+    --- PASS: TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment/mutated_commitment (0.00s)
+--- PASS: TestApplicationCommitsWorkWeightedProposerWithoutValidatorUpdates (0.04s)
+PASS
+ok  	accuchain/tdsc/cometbft/app	0.591s
+=== RUN   TestArtifactClaimVerificationAndReplayIdentifiers
+=== PAUSE TestArtifactClaimVerificationAndReplayIdentifiers
+=== RUN   TestArtifactClaimRejectsTamperingExpiryAndUnknownFields
+=== PAUSE TestArtifactClaimRejectsTamperingExpiryAndUnknownFields
+=== RUN   TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth
+=== PAUSE TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth
+=== RUN   TestDuplicateKeyCheckIsScopedPerObject
+=== PAUSE TestDuplicateKeyCheckIsScopedPerObject
+=== RUN   TestIssueClaimRejectsWrongPrivateKey
+=== PAUSE TestIssueClaimRejectsWrongPrivateKey
+=== RUN   TestPolicyContextIdentifiersAreDelimiterSafe
+=== PAUSE TestPolicyContextIdentifiersAreDelimiterSafe
+=== CONT  TestArtifactClaimVerificationAndReplayIdentifiers
+=== CONT  TestPolicyContextIdentifiersAreDelimiterSafe
+=== CONT  TestDuplicateKeyCheckIsScopedPerObject
+=== CONT  TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth
+=== RUN   TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/top-level
+=== CONT  TestIssueClaimRejectsWrongPrivateKey
+=== PAUSE TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/top-level
+--- PASS: TestDuplicateKeyCheckIsScopedPerObject (0.00s)
+=== RUN   TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/nested
+=== PAUSE TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/nested
+=== RUN   TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/escaped-equivalent
+=== PAUSE TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/escaped-equivalent
+=== RUN   TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/array-object
+=== PAUSE TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/array-object
+=== CONT  TestArtifactClaimRejectsTamperingExpiryAndUnknownFields
+--- PASS: TestPolicyContextIdentifiersAreDelimiterSafe (0.00s)
+=== CONT  TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/top-level
+=== CONT  TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/escaped-equivalent
+=== CONT  TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/array-object
+=== CONT  TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/nested
+--- PASS: TestIssueClaimRejectsWrongPrivateKey (0.00s)
+--- PASS: TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth (0.00s)
+    --- PASS: TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/top-level (0.00s)
+    --- PASS: TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/escaped-equivalent (0.00s)
+    --- PASS: TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/array-object (0.00s)
+    --- PASS: TestDecodeClaimRejectsDuplicateKeysAtEveryObjectDepth/nested (0.00s)
+--- PASS: TestArtifactClaimVerificationAndReplayIdentifiers (0.02s)
+--- PASS: TestArtifactClaimRejectsTamperingExpiryAndUnknownFields (0.02s)
+PASS
+ok  	accuchain/tdsc/cometbft/workpolicy	1.296s
+{
+  "cometbft": "0.39.0+49b82838fcca442b2445f76605c101609ed04130",
+  "abci": "2.0.0",
+  "block_protocol": 11,
+  "p2p_protocol": 8
+}
+{
+  "cometbft": "0.39.0+49b82838fcca442b2445f76605c101609ed04130",
+  "abci": "2.0.0",
+  "block_protocol": 11,
+  "p2p_protocol": 8
+}

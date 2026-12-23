@@ -1,0 +1,15 @@
+{"test":"activation","pass":true,"credit":4,"before":1,"after":5}
+{"test":"format_retains_id","pass":true}
+{"test":"signed_nonce","pass":true}
+{"test":"same_block_atomic_rejection","pass":true}
+{"test":"exact_only","pass":true,"credit":8,"weight":9}
+{"test":"subject_first_valid_wins","pass":true}
+{"test":"inactive_epoch","pass":true}
+{"test":"distinct_job_keys_same_payload","pass":true,"credit":8,"keys":2}
+{"test":"distinct_work_shared_key","pass":true}
+{"test":"reference_separate_namespaces","pass":true,"credit":8}
+{"test":"inclusive_interval_retains_credit","pass":true}
+{"test":"no_marginal_weight","pass":true,"credit":[4,8],"weights":[5,5]}
+{"test":"five_fresh_records","pass":true,"credit":80,"weight":65}
+{"test":"signer_sets","pass":true,"n":4,"q":3,"quorums":4,"unique":{"digest":4,"certificate":1,"next_prefix":1,"proposer":1,"root":1,"auth":1}}
+{"test":"signer_sets","pass":true,"n":7,"q":5,"quorums":21,"unique":{"digest":21,"certificate":1,"next_prefix":1,"proposer":1,"root":1,"auth":1}}

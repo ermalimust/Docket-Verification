@@ -1,0 +1,114 @@
+{
+  "recovery": {
+    "prior_failed": 9,
+    "faults": 21,
+    "persistent": 9,
+    "transient": 6,
+    "storage_tests": 11,
+    "withheld": 8,
+    "terminals": 4,
+    "longrun": 40000,
+    "semantics": 13,
+    "medians": {
+      "old_s": 29.323,
+      "new_s": 37.263999999999996,
+      "delta_s": 8.3505,
+      "percent": 28.979396513516484,
+      "old_blocks_s": 68.20644564983928,
+      "new_blocks_s": 53.67413389329582,
+      "old_v1_p99": 22.5,
+      "new_v1_p99": 28.0,
+      "log_bytes": 3876738.0
+    }
+  },
+  "engine": {
+    "P": {
+      "sent": 2496,
+      "observed": 2496,
+      "by_deadline": 2401,
+      "round0_comparisons": 0,
+      "round0_matches": 0
+    },
+    "A": {
+      "sent": 2496,
+      "observed": 2496,
+      "by_deadline": 2368,
+      "round0_comparisons": 325,
+      "round0_matches": 66
+    },
+    "D": {
+      "sent": 2496,
+      "observed": 2496,
+      "by_deadline": 2377,
+      "round0_comparisons": 337,
+      "round0_matches": 337
+    },
+    "microseconds": [
+      40.196,
+      41.595,
+      44.784
+    ]
+  },
+  "comparison": {
+    "runs": 30,
+    "heights": 2880,
+    "direct_matches": 576
+  },
+  "verification": {
+    "A": {
+      "sent": 2496,
+      "observed": 2496,
+      "by_deadline": 2375,
+      "round0_comparisons": 326,
+      "round0_matches": 63
+    },
+    "D": {
+      "sent": 2496,
+      "observed": 2496,
+      "by_deadline": 2399,
+      "round0_comparisons": 328,
+      "round0_matches": 328
+    }
+  },
+  "interruption": {
+    "trials": 21,
+    "local_only": 18,
+    "rejected": 6
+  },
+  "quorums": {
+    "pairs": 114,
+    "differ": 96,
+    "by_arm": {
+      "old": {
+        "REQUEST_REJECTED commit context past": 3112,
+        "SEND_REJECTED 400": 4708,
+        "REQUEST_REJECTED timeout context past round": 1556,
+        "REQUEST_REJECTED prepare context past": 40
+      },
+      "new": {
+        "REQUEST_REJECTED commit context past": 3112,
+        "SEND_REJECTED 400": 4684,
+        "REQUEST_REJECTED timeout context past round": 1556,
+        "REQUEST_REJECTED prepare context past": 16
+      }
+    }
+  },
+  "delivery": {
+    "pairs": 12,
+    "differ": 0,
+    "by_arm": {
+      "old": {
+        "REQUEST_REJECTED commit context past": 43120,
+        "SEND_REJECTED 400": 46323,
+        "REQUEST_REJECTED prepare context future": 6,
+        "REQUEST_REJECTED prepare context past": 3197
+      },
+      "new": {
+        "REQUEST_REJECTED commit context past": 43120,
+        "SEND_REJECTED 400": 46609,
+        "REQUEST_REJECTED prepare context past": 3487,
+        "REQUEST_REJECTED prepare context future": 2
+      }
+    }
+  }
+}

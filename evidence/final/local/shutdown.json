@@ -1,0 +1,69 @@
+{
+  "series": [
+    {
+      "rep": 1,
+      "arm": "G",
+      "terminal_events": 0
+    },
+    {
+      "rep": 1,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 2,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 2,
+      "arm": "G",
+      "terminal_events": 1
+    },
+    {
+      "rep": 3,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 3,
+      "arm": "G",
+      "terminal_events": 1
+    },
+    {
+      "rep": 4,
+      "arm": "G",
+      "terminal_events": 1
+    },
+    {
+      "rep": 4,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 5,
+      "arm": "G",
+      "terminal_events": 1
+    },
+    {
+      "rep": 5,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 6,
+      "arm": "L",
+      "terminal_events": 0
+    },
+    {
+      "rep": 6,
+      "arm": "G",
+      "terminal_events": 1
+    }
+  ],
+  "terminal_events": 5,
+  "by_profile": {
+    "G": 5,
+    "L": 0
+  }
+}

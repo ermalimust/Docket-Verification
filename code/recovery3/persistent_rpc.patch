@@ -1,0 +1,65 @@
+--- a/run.py
++++ b/run.py
+@@ -10,18 +10,34 @@
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def enc(x):return json.dumps(x,separators=(',',':')).encode()
+ def decode(p):return json.loads(p.read_bytes())
++# One HTTP connection per observed peer. Never resubmit a transaction on
++# transport failure. A read-only query may reconnect once after process loss.
++pool={};calls=0;opened=0;retried=0
++def detach(ip=None):
++    for k in list(pool):
++        if ip is None or k==ip:pool.pop(k).close()
+ def endpoint(ip,name,**params):
+-    c=http.client.HTTPConnection(ip,26657,timeout=1.5)
+-    try:
+-        c.request('POST','/',enc(dict(jsonrpc='2.0',id=1,method=name,params=params)),{'Content-Type':'application/json'})
+-        r=c.getresponse();data=json.loads(r.read())
+-        if 'result' not in data:raise RuntimeError('RPC '+name+' '+str(data.get('error'))[:150])
+-        return data['result']
+-    finally:c.close()
++    global calls,opened,retried
++    payload=enc(dict(jsonrpc='2.0',id=1,method=name,params=params))
++    calls+=1
++    for turn in range(2):
++        if ip not in pool:pool[ip]=http.client.HTTPConnection(ip,26657,timeout=2);opened+=1
++        c=pool[ip]
++        try:
++            c.request('POST','/',payload,{'Content-Type':'application/json','Connection':'keep-alive'})
++            r=c.getresponse();data=json.loads(r.read())
++            if 'result' not in data:raise RuntimeError('RPC '+name+' '+str(data.get('error'))[:150])
++            return data['result']
++        except (OSError,http.client.HTTPException):
++            detach(ip)
++            if turn or name not in ['status','block','commit','block_results']:raise
++            retried+=1;time.sleep(.06)
+ def gates(point,h=5,r=0,action='pause',ID=None):
+     return dict(Point=point,Action=action,ID=ID or point,Height=h,Round=r)
+ class Trial:
+     def __init__(self,bins,out,case,n,home):
++        global calls,opened,retried
++        detach();calls=opened=retried=0
+         self.bin=bins;self.out=out;self.case=case;self.n=n;self.home=home
+         self.ips=['127.0.1.'+str(i+1) for i in range(n)]
+         self.base={k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','TEMP','TMP','COMSPEC','PATHEXT','USERPROFILE','LOCALAPPDATA','PATH'}}
+@@ -84,10 +100,12 @@
+         for i in range(self.n):self.launch(i)
+         self.note('started')
+     def stop(self,i,app=False):
++        if not app:detach(self.ips[i])
+         k=('app' if app else 'val')+str(i);p=self.handles[k]
+         need(p.poll() is None,'already offline '+k);p.kill();p.wait(timeout=10)
+         self.note('terminate',key=k)
+     def close(self):
++        detach()
+         for p in reversed(list(self.handles.values())):
+             if p.poll() is None:p.kill()
+         for p in self.handles.values():p.wait(timeout=10)
+@@ -265,6 +283,7 @@
+             roots.append(chain)
+         proof=json.loads(base64.b64decode(blocks[4]['block']['data']['txs'][0]))
+         self.note('target',creation=len(proof['Path']),decision=int(commits[4]['round']))
++        self.note('rpc',calls=calls,created=opened,reconnections=retried)
+         # Pausing every voter before its first vote can delay proposal gossip.
+         # For that cut, verify the exact resumed prevote and record the actual
+         # commit round. No lock or fixed round of decision is assumed.

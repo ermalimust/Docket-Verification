@@ -1,0 +1,19 @@
+{
+  "coalition_prefixes": 252,
+  "trials": 2,
+  "heights": 18,
+  "charged": 20,
+  "outer": 2,
+  "carried": 2,
+  "different_signer": 2,
+  "control_bytes": {
+    "4-round-0": [
+      2,
+      393,
+      393
+    ]
+  },
+  "mixed_votes": [],
+  "tail": {},
+  "gap_creation": {}
+}

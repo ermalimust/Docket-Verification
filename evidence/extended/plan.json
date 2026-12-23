@@ -1,0 +1,76 @@
+{
+  "seconds": 32,
+  "allowance": 45,
+  "replicas": 7,
+  "batch": 16,
+  "arms": [
+    "old",
+    "new"
+  ],
+  "jobs": [
+    {
+      "id": "long100_r1",
+      "rate": 100,
+      "rep": 1,
+      "arms": "old,new"
+    },
+    {
+      "id": "long200_r1",
+      "rate": 200,
+      "rep": 1,
+      "arms": "new,old"
+    },
+    {
+      "id": "long200_r2",
+      "rate": 200,
+      "rep": 2,
+      "arms": "old,new"
+    },
+    {
+      "id": "long100_r2",
+      "rate": 100,
+      "rep": 2,
+      "arms": "new,old"
+    },
+    {
+      "id": "long200_r3",
+      "rate": 200,
+      "rep": 3,
+      "arms": "new,old"
+    },
+    {
+      "id": "long100_r3",
+      "rate": 100,
+      "rep": 3,
+      "arms": "old,new"
+    },
+    {
+      "id": "long100_r4",
+      "rate": 100,
+      "rep": 4,
+      "arms": "new,old"
+    },
+    {
+      "id": "long200_r4",
+      "rate": 200,
+      "rep": 4,
+      "arms": "old,new"
+    }
+  ],
+  "source": {
+    "code/bft_prototype/old.mjs": "827abda48208acfe99928f7239cfe051f4fa72be2b8fc8e1a16d9890e8991488",
+    "code/bft_prototype/new.mjs": "c8ee2b4e5b4b7cbdb2f1e4748b3540c766ea232ca3a7c769135d40d00454698c",
+    "runners/control_auth.mjs": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+    "configs/experiments/SUSTAINED_SPEC.json": "5ace1062214b0173980aeb88d89e211782c67315dfffaf913cd1171b55c45905",
+    "runners/client.mjs": "ef6ddb0d05e1cfa0b6d2cd17ce38247890c0b4c24c780aaad698a3b1245ecdd6"
+  },
+  "driver": "9df69e89c3fa93c5ef2cd73e9dfa59207b9fe17421a0393fffbea5d54fe4ca90",
+  "sampler": "7773c4fe6c02934c0ba716c65fd59bbb16b24e854e6e434a4d8d4d4f3cdbf6e1",
+  "scripts": {
+    "clients.mjs": "41a0e779675b521d6a55797a9497f4102d5a29c1c8c55339f539742171d1bc18",
+    "matrix.mjs": "75b449e3f45f7579efe501b4a33dd0b3cd84abcdace414490119d1b611842c8e",
+    "matrix.py": "70d02e47cee44bbd681d86a016040abe2777f19624a92ea7b8786db2ecf0be93",
+    "experiments/code/bft_prototype/checkpoint.mjs": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b",
+    "experiments/code/bft_prototype/replica.mjs": "b1270e0320ae08ba41786709d582a079f6b4a5d6b752dda9f9f66b14168ff0ef"
+  }
+}

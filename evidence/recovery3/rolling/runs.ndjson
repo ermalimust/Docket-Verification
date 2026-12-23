@@ -1,0 +1,6 @@
+{"n":4,"case":"rolling","rep":1,"file":"4_rolling_1.json.gz","status":"ok","sha256":"73e3a9cb38b69b1f8a29ac4ef11b81a7016043d218c9854111d683db78a085a7","seconds":52.987}
+{"n":7,"case":"rolling","rep":1,"file":"7_rolling_1.json.gz","status":"ok","sha256":"6955a7c683b2297cc220f751cf27c50584dbffb1d044bee5b25f88889d6d3231","seconds":114.555}
+{"n":4,"case":"rolling","rep":2,"file":"4_rolling_2.json.gz","status":"ok","sha256":"dba900cacdaa7ba719357e767abdc67381b812cf0742e0c879c228b7ffcaccb3","seconds":56.682}
+{"n":7,"case":"rolling","rep":2,"file":"7_rolling_2.json.gz","status":"ok","sha256":"d728a2a04abe016062380c186c9328dbd40f1842244b5d07cb396965902406fa","seconds":113.882}
+{"n":4,"case":"rolling","rep":3,"file":"4_rolling_3.json.gz","status":"ok","sha256":"3a8964437d0bdbbeeca8169a82ad2d45fff1a09b52f99c0f566ab85ca2aeb037","seconds":60.125}
+{"n":7,"case":"rolling","rep":3,"file":"7_rolling_3.json.gz","status":"ok","sha256":"72683423e7547875fbed578da37fd81b55be0df59a4d84d78c6a7e6dff5d8b23","seconds":116.142}

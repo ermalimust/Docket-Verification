@@ -1,0 +1,86 @@
+{
+  "arms": [
+    [
+      1,
+      "G"
+    ],
+    [
+      1,
+      "L"
+    ],
+    [
+      2,
+      "L"
+    ],
+    [
+      2,
+      "G"
+    ],
+    [
+      3,
+      "L"
+    ],
+    [
+      3,
+      "G"
+    ],
+    [
+      4,
+      "G"
+    ],
+    [
+      4,
+      "L"
+    ],
+    [
+      5,
+      "G"
+    ],
+    [
+      5,
+      "L"
+    ],
+    [
+      6,
+      "L"
+    ],
+    [
+      6,
+      "G"
+    ]
+  ],
+  "n": 7,
+  "rate": 10,
+  "warmup": 20,
+  "seconds": 60,
+  "local": true,
+  "files": {
+    "final/gl.py": "850aaf35b909b641e2a1715adacb55534cb8914d13dbd986470f4a3672d19571",
+    "region/campaign.py": "32e70682c4b14c4489eef8f86d6db28238e0c7424faaa2b2bf7f81743a2a76f8",
+    "region/compact.py": "07e43a42897c9e679147be9be7401ca7ad08226a8b90760e2a9b480d892253c4",
+    "region/kit.py": "7d4a6dce77515897076dadd28e71875dd31613ab639d42105c2326002c0e2b52",
+    "region/role.py": "5f307425a7367f54be0c3da764db480b3d6396fa883e601d9521b5d960ebd2d7",
+    "region/runners/gen_distributed_configs.mjs": "f3e49ef27c8daf4305e9d1678471a5b29ba3b593c52aa7e478596199e599e26f",
+    "region/runners/run_openloop_loadgen.mjs": "87516966f90291df4663a57db1428df4e73fed2477c74d60e9b76d20c6867965",
+    "region/test_staging.py": "eef711dd0930b6945a20ad25b9655d8c13b7199a0464cdf35c00908f864f1399",
+    "region/verify_cell.mjs": "52e7ba8c0ced30248d993419ff8085476eb4279d7b6d0cb73466017b71c33b34",
+    "locked/experiments/code/bft_prototype/checkpoint.mjs": "e0713f0029a305767a3a3fe445085f2c5e0b82445b3db4c48b3df114882bfc7f",
+    "locked/experiments/code/bft_prototype/flight.mjs": "6edd55fc9fff2d04058a09c573b7930cf3cf6c07fdadddacc9f22803f93ecb1e",
+    "locked/experiments/code/bft_prototype/network_crypto.mjs": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30",
+    "locked/experiments/code/bft_prototype/replica.mjs": "4adf04069ec0c8c7a403d50de3eec2745178f22835ac2318a60a0db464203d3a",
+    "locked/experiments/code/common/canonical_json.mjs": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0",
+    "locked/experiments/code/reference_model/reference_model.mjs": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749",
+    "locked/experiments/runners/control_auth.mjs": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+    "guarded/experiments/code/bft_prototype/checkpoint.mjs": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b",
+    "guarded/experiments/code/bft_prototype/network_crypto.mjs": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30",
+    "guarded/experiments/code/bft_prototype/replica.mjs": "3149a1142d714a2d48691ba5ab78bc8695a692a6f8e5411fce99db497d58234a",
+    "guarded/experiments/code/common/canonical_json.mjs": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0",
+    "guarded/experiments/code/reference_model/reference_model.mjs": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749",
+    "guarded/experiments/runners/control_auth.mjs": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+    "guarded/experiments/runners/run_censorship_network.mjs": "821deca928327888bc97f3e82b87c22efdaa925cb304dcb2944e956fed342c38",
+    "guarded/experiments/runners/run_network_extended.mjs": "606307d16ab0f482fb6780cd5435bd88b19a96de5cb3525c7ebb37d08beb09c0",
+    "guarded/experiments/runners/run_network_smoke.mjs": "aef93c62f1f7eec48d7a532acca6fe8856aa7921609c52899bad6967b2b1a38c",
+    "guarded/experiments/runners/run_policy_comparison.mjs": "8c1df704b96bcf418245198d361735245ab783ad193a9598aeea31c2900af174",
+    "guarded/experiments/runners/run_restart_smoke.mjs": "676243dfe6cdc6a9efafc04fe291fdf6f8952cacd062c4129a6749036e13dd56"
+  }
+}

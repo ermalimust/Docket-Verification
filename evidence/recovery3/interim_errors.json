@@ -1,0 +1,15 @@
+{
+  "matrixT4": [
+    "FAILED weighted 7 3 OSError [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted",
+    "FAILED no-quorum 7 3 OSError [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted"
+  ],
+  "rollingT4": [
+    "FAILED rolling 7 3 OSError [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted"
+  ],
+  "cohortT4": [
+    "FAILED mixed-cohort 7 2 RuntimeError condition expired, mixed-cohort",
+    "val6 E[2026-12-23|10:59:16.287] CONSENSUS FAILURE!!!                         module=consensus err=\"different intent in a used slot\"",
+    "FAILED mixed-cohort 7 3 RuntimeError condition expired, mixed-cohort",
+    "val3 E[2026-12-23|11:00:32.719] CONSENSUS FAILURE!!!                         module=consensus err=\"different intent in a used slot\""
+  ]
+}

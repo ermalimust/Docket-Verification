@@ -1,0 +1,15 @@
+﻿version,probe,n,ready_before,blocked_drive,installed_1190,stale,refused_restart,restarted_1190,one_receipt,regenerated,finished_1191
+measured,control,3,3,0,3,0,0,3,3,0,3
+measured,intent,3,0,3,0,0,3,0,0,0,0
+measured,installed,3,0,3,3,0,0,3,3,3,3
+measured,receipt,3,3,0,3,0,0,3,3,3,3
+measured,after,3,3,0,3,0,0,3,3,0,3
+measured,partial,3,3,0,3,0,3,0,0,0,0
+measured,event_outage,3,0,3,0,3,0,0,0,0,0
+guarded,control,3,3,0,3,0,0,3,3,0,3
+guarded,intent,3,0,3,3,0,0,3,3,3,3
+guarded,installed,3,0,3,3,0,0,3,3,3,3
+guarded,receipt,3,0,3,3,0,0,3,3,3,3
+guarded,after,3,0,3,3,0,0,3,3,0,3
+guarded,partial,3,0,3,3,0,3,0,0,0,0
+guarded,event_outage,3,0,3,3,0,0,3,3,3,3

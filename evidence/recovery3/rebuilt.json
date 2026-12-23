@@ -1,0 +1,10 @@
+{
+  "toolchain": "go version go1.26.5 windows/amd64",
+  "pinned_sources_match": true,
+  "base_binaries_match": true,
+  "T_binaries_match": true,
+  "sender": "8f17e9262459a1da5e525d396e31478a29e73ff6b5d65741d4a52999b3af8645",
+  "blocks": "a575ab045c64aecd57149d0c6ed62cf898eeb78b0643aaa128fa2d8e09a71e08",
+  "tests": true,
+  "meter": "cfa084a06dbacdfb194cb5901d72a3e2182789f1642a9b5aefe5581de3210545"
+}

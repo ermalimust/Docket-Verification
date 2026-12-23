@@ -1,0 +1,200 @@
+{
+  "seconds": 8,
+  "allowance": 30,
+  "replicas": 7,
+  "batch": 16,
+  "arms": [
+    "old",
+    "new"
+  ],
+  "jobs": [
+    {
+      "id": "c100_r1",
+      "rep": 1,
+      "rate": 100,
+      "arms": "new,old"
+    },
+    {
+      "id": "c10_r1",
+      "rep": 1,
+      "rate": 10,
+      "arms": "old,new"
+    },
+    {
+      "id": "c50_r1",
+      "rep": 1,
+      "rate": 50,
+      "arms": "old,new"
+    },
+    {
+      "id": "c400_r1",
+      "rep": 1,
+      "rate": 400,
+      "arms": "new,old"
+    },
+    {
+      "id": "c200_r1",
+      "rep": 1,
+      "rate": 200,
+      "arms": "old,new"
+    },
+    {
+      "id": "c25_r1",
+      "rep": 1,
+      "rate": 25,
+      "arms": "new,old"
+    },
+    {
+      "id": "c10_r2",
+      "rep": 2,
+      "rate": 10,
+      "arms": "new,old"
+    },
+    {
+      "id": "c100_r2",
+      "rep": 2,
+      "rate": 100,
+      "arms": "old,new"
+    },
+    {
+      "id": "c400_r2",
+      "rep": 2,
+      "rate": 400,
+      "arms": "old,new"
+    },
+    {
+      "id": "c200_r2",
+      "rep": 2,
+      "rate": 200,
+      "arms": "new,old"
+    },
+    {
+      "id": "c50_r2",
+      "rep": 2,
+      "rate": 50,
+      "arms": "new,old"
+    },
+    {
+      "id": "c25_r2",
+      "rep": 2,
+      "rate": 25,
+      "arms": "old,new"
+    },
+    {
+      "id": "c200_r3",
+      "rep": 3,
+      "rate": 200,
+      "arms": "old,new"
+    },
+    {
+      "id": "c25_r3",
+      "rep": 3,
+      "rate": 25,
+      "arms": "new,old"
+    },
+    {
+      "id": "c100_r3",
+      "rep": 3,
+      "rate": 100,
+      "arms": "new,old"
+    },
+    {
+      "id": "c400_r3",
+      "rep": 3,
+      "rate": 400,
+      "arms": "new,old"
+    },
+    {
+      "id": "c50_r3",
+      "rep": 3,
+      "rate": 50,
+      "arms": "old,new"
+    },
+    {
+      "id": "c10_r3",
+      "rep": 3,
+      "rate": 10,
+      "arms": "old,new"
+    },
+    {
+      "id": "c25_r4",
+      "rep": 4,
+      "rate": 25,
+      "arms": "old,new"
+    },
+    {
+      "id": "c10_r4",
+      "rep": 4,
+      "rate": 10,
+      "arms": "new,old"
+    },
+    {
+      "id": "c200_r4",
+      "rep": 4,
+      "rate": 200,
+      "arms": "new,old"
+    },
+    {
+      "id": "c100_r4",
+      "rep": 4,
+      "rate": 100,
+      "arms": "old,new"
+    },
+    {
+      "id": "c400_r4",
+      "rep": 4,
+      "rate": 400,
+      "arms": "old,new"
+    },
+    {
+      "id": "c50_r4",
+      "rep": 4,
+      "rate": 50,
+      "arms": "new,old"
+    },
+    {
+      "id": "c50_r5",
+      "rep": 5,
+      "rate": 50,
+      "arms": "old,new"
+    },
+    {
+      "id": "c10_r5",
+      "rep": 5,
+      "rate": 10,
+      "arms": "old,new"
+    },
+    {
+      "id": "c25_r5",
+      "rep": 5,
+      "rate": 25,
+      "arms": "new,old"
+    },
+    {
+      "id": "c200_r5",
+      "rep": 5,
+      "rate": 200,
+      "arms": "old,new"
+    },
+    {
+      "id": "c100_r5",
+      "rep": 5,
+      "rate": 100,
+      "arms": "new,old"
+    },
+    {
+      "id": "c400_r5",
+      "rep": 5,
+      "rate": 400,
+      "arms": "new,old"
+    }
+  ],
+  "source": {
+    "code/bft_prototype/old.mjs": "827abda48208acfe99928f7239cfe051f4fa72be2b8fc8e1a16d9890e8991488",
+    "code/bft_prototype/new.mjs": "c8ee2b4e5b4b7cbdb2f1e4748b3540c766ea232ca3a7c769135d40d00454698c",
+    "runners/control_auth.mjs": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+    "configs/experiments/SUSTAINED_SPEC.json": "5ace1062214b0173980aeb88d89e211782c67315dfffaf913cd1171b55c45905",
+    "runners/client.mjs": "ef6ddb0d05e1cfa0b6d2cd17ce38247890c0b4c24c780aaad698a3b1245ecdd6"
+  },
+  "driver": "7773c4fe6c02934c0ba716c65fd59bbb16b24e854e6e434a4d8d4d4f3cdbf6e1"
+}

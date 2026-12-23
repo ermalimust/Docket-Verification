@@ -1,0 +1,179 @@
+{
+ "planned": 48,
+ "attempts": 30,
+ "complete": 27,
+ "failed": [
+  [
+   1,
+   512,
+   "A",
+   "ConnectionAbortedError"
+  ],
+  [
+   2,
+   512,
+   "A",
+   "ConnectionAbortedError"
+  ],
+  [
+   3,
+   512,
+   "A",
+   "ConnectionAbortedError"
+  ]
+ ],
+ "unstarted": 18,
+ "summaries": [
+  {
+   "rate": 64,
+   "arm": "P",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 3034,
+   "observed_s": [
+    63.208333,
+    63.208333,
+    63.208333,
+    2
+   ]
+  },
+  {
+   "rate": 64,
+   "arm": "A",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 3014,
+   "observed_s": [
+    62.791667,
+    62.375,
+    63.208333,
+    2
+   ]
+  },
+  {
+   "rate": 64,
+   "arm": "D",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 3030,
+   "observed_s": [
+    63.125,
+    62.833333,
+    63.416667,
+    2
+   ]
+  },
+  {
+   "rate": 64,
+   "arm": "T",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 2901,
+   "observed_s": [
+    60.4375,
+    58.583333,
+    62.291667,
+    2
+   ]
+  },
+  {
+   "rate": 256,
+   "arm": "P",
+   "attempts": 3,
+   "complete": 3,
+   "observations": 18195,
+   "observed_s": [
+    252.625,
+    251.583333,
+    253.916667,
+    3
+   ]
+  },
+  {
+   "rate": 256,
+   "arm": "A",
+   "attempts": 3,
+   "complete": 3,
+   "observations": 17900,
+   "observed_s": [
+    250.166667,
+    245.083333,
+    250.583333,
+    3
+   ]
+  },
+  {
+   "rate": 256,
+   "arm": "D",
+   "attempts": 3,
+   "complete": 3,
+   "observations": 17798,
+   "observed_s": [
+    246.5,
+    246.291667,
+    248.791667,
+    3
+   ]
+  },
+  {
+   "rate": 256,
+   "arm": "T",
+   "attempts": 3,
+   "complete": 3,
+   "observations": 17304,
+   "observed_s": [
+    238.75,
+    237.708333,
+    244.541667,
+    3
+   ]
+  },
+  {
+   "rate": 512,
+   "arm": "P",
+   "attempts": 3,
+   "complete": 3,
+   "observations": 36397,
+   "observed_s": [
+    505.583333,
+    504.5,
+    506.458333,
+    3
+   ]
+  },
+  {
+   "rate": 512,
+   "arm": "A",
+   "attempts": 3,
+   "complete": 0,
+   "observations": 0,
+   "observed_s": null
+  },
+  {
+   "rate": 512,
+   "arm": "D",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 17244,
+   "observed_s": [
+    359.25,
+    325.791667,
+    392.708333,
+    2
+   ]
+  },
+  {
+   "rate": 512,
+   "arm": "T",
+   "attempts": 2,
+   "complete": 2,
+   "observations": 15619,
+   "observed_s": [
+    325.395833,
+    300.791667,
+    350.0,
+    2
+   ]
+  }
+ ]
+}

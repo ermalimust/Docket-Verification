@@ -1,0 +1,99 @@
+{
+  "coalition_prefixes": 65016,
+  "trials": 132,
+  "heights": 1188,
+  "charged": 1346,
+  "outer": 12,
+  "carried": 9,
+  "different_signer": 9,
+  "locks_with_prevotes": 51,
+  "late_both_quorums": 3,
+  "control_bytes": {
+    "4-round-0": [
+      48,
+      393,
+      393
+    ],
+    "4-round-1": [
+      27,
+      1459,
+      1459
+    ],
+    "4-round-4": [
+      3,
+      4660,
+      4660
+    ],
+    "4-round-5": [
+      3,
+      5727,
+      5727
+    ],
+    "4-round-8": [
+      3,
+      8928,
+      8928
+    ],
+    "7-round-0": [
+      15,
+      393,
+      393
+    ],
+    "7-round-1": [
+      27,
+      1773,
+      1773
+    ],
+    "7-round-7": [
+      3,
+      10059,
+      10059
+    ],
+    "7-round-8": [
+      3,
+      11440,
+      11440
+    ]
+  },
+  "mixed_votes": [
+    [
+      3,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4
+    ],
+    [
+      3,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4
+    ],
+    [
+      3,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4
+    ]
+  ],
+  "tail": {
+    "vote2": 6,
+    "vote3": 6,
+    "timeout0": 6,
+    "advance0": 6
+  },
+  "gap_creation": {
+    "gap-prevote-created-1": 6,
+    "gap-lock-created-0": 6,
+    "gap-expiry-created-1": 6,
+    "gap-path-created-1": 6
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "changed": [
+    "experiments/code/bft_prototype/replica.mjs"
+  ],
+  "sha256": {
+    "experiments/code/bft_prototype/checkpoint.mjs": {
+      "measured": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b",
+      "guarded": "2c292f12e09e8066e2bb9a7b83d45f2ea36ab6ec7e4132254024a1309e54fa0b"
+    },
+    "experiments/code/bft_prototype/network_crypto.mjs": {
+      "measured": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30",
+      "guarded": "199d3e5aa4f3f6f5adee73d912043093783ae38ddc842639ade1427f1d8dad30"
+    },
+    "experiments/code/bft_prototype/replica.mjs": {
+      "measured": "b1270e0320ae08ba41786709d582a079f6b4a5d6b752dda9f9f66b14168ff0ef",
+      "guarded": "3149a1142d714a2d48691ba5ab78bc8695a692a6f8e5411fce99db497d58234a"
+    },
+    "experiments/code/common/canonical_json.mjs": {
+      "measured": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0",
+      "guarded": "680226c1b40d2d5477d15ad53f43c0a25f667fff3691984fe83d5d2bd557bdf0"
+    },
+    "experiments/code/reference_model/reference_model.mjs": {
+      "measured": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749",
+      "guarded": "c3612ad7826a317508151ba2548f4a7448777fed7b408d19bc97be0083ada749"
+    },
+    "experiments/runners/control_auth.mjs": {
+      "measured": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7",
+      "guarded": "f16419c7c646cd0a52beac9f44409687c6c5b0351aa8dd6915e8cb494f7d2da7"
+    },
+    "experiments/runners/run_censorship_network.mjs": {
+      "measured": "821deca928327888bc97f3e82b87c22efdaa925cb304dcb2944e956fed342c38",
+      "guarded": "821deca928327888bc97f3e82b87c22efdaa925cb304dcb2944e956fed342c38"
+    },
+    "experiments/runners/run_network_extended.mjs": {
+      "measured": "606307d16ab0f482fb6780cd5435bd88b19a96de5cb3525c7ebb37d08beb09c0",
+      "guarded": "606307d16ab0f482fb6780cd5435bd88b19a96de5cb3525c7ebb37d08beb09c0"
+    },
+    "experiments/runners/run_network_smoke.mjs": {
+      "measured": "aef93c62f1f7eec48d7a532acca6fe8856aa7921609c52899bad6967b2b1a38c",
+      "guarded": "aef93c62f1f7eec48d7a532acca6fe8856aa7921609c52899bad6967b2b1a38c"
+    },
+    "experiments/runners/run_policy_comparison.mjs": {
+      "measured": "8c1df704b96bcf418245198d361735245ab783ad193a9598aeea31c2900af174",
+      "guarded": "8c1df704b96bcf418245198d361735245ab783ad193a9598aeea31c2900af174"
+    },
+    "experiments/runners/run_restart_smoke.mjs": {
+      "measured": "676243dfe6cdc6a9efafc04fe291fdf6f8952cacd062c4129a6749036e13dd56",
+      "guarded": "676243dfe6cdc6a9efafc04fe291fdf6f8952cacd062c4129a6749036e13dd56"
+    }
+  },
+  "applied_exactly": true
+}

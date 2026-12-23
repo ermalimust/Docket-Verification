@@ -1,0 +1,50 @@
+{
+  "test_sha256": "a78a6bf712758e6e5e162d6f6fcc19af2719cfbd6975d3ba808431049328912e",
+  "traces": [
+    {
+      "name": "4_lock-conflict_1.json.gz",
+      "sha256": "7b716fb054c2c0afe126324de1043614d0e3fdf6da14704e653a85ae12ad2365",
+      "passed": [
+        "different-proposer-rejected",
+        "original-fresh-admitted",
+        "short-prefix-same-author-rejected",
+        "short-prefix-new-author-rejected",
+        "signed-relay-without-prevotes-rejected",
+        "signed-relay-below-quorum-rejected",
+        "signed-relay-exact-quorum-admitted",
+        "wrong-proof-round-rejected",
+        "different-id-same-prefix-rejected"
+      ]
+    },
+    {
+      "name": "4_lock-conflict_2.json.gz",
+      "sha256": "bfbd03526c5f1b7aea0fbf2a76a716010aedd22aa6612612426175cde388a72e",
+      "passed": [
+        "different-proposer-rejected",
+        "original-fresh-admitted",
+        "short-prefix-same-author-rejected",
+        "short-prefix-new-author-rejected",
+        "signed-relay-without-prevotes-rejected",
+        "signed-relay-below-quorum-rejected",
+        "signed-relay-exact-quorum-admitted",
+        "wrong-proof-round-rejected",
+        "different-id-same-prefix-rejected"
+      ]
+    },
+    {
+      "name": "4_lock-conflict_3.json.gz",
+      "sha256": "452d477046b1d7c37a392c6f423cf0ec6921a1d674e5c4831f48de58c2c87917",
+      "passed": [
+        "different-proposer-rejected",
+        "original-fresh-admitted",
+        "short-prefix-same-author-rejected",
+        "short-prefix-new-author-rejected",
+        "signed-relay-without-prevotes-rejected",
+        "signed-relay-below-quorum-rejected",
+        "signed-relay-exact-quorum-admitted",
+        "wrong-proof-round-rejected",
+        "different-id-same-prefix-rejected"
+      ]
+    }
+  ]
+}

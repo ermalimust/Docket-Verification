@@ -1,0 +1,18 @@
+{
+ "planned": 12,
+ "attempted": 6,
+ "unstarted": 6,
+ "failed": [
+  [
+   1,
+   "G"
+  ],
+  [
+   3,
+   "G"
+  ]
+ ],
+ "completed": 4,
+ "entries": 27398,
+ "signatures": 136990
+}

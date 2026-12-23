@@ -1,0 +1,48 @@
+{
+  "visits": [
+    {
+      "rate": 64,
+      "arm": "A",
+      "repeats": 1,
+      "per_input": [
+        4.180664,
+        4.180664,
+        4.180664,
+        1
+      ],
+      "calls": 4281,
+      "planned": 256,
+      "seen": 256
+    },
+    {
+      "rate": 64,
+      "arm": "D",
+      "repeats": 1,
+      "per_input": [
+        4.209961,
+        4.209961,
+        4.209961,
+        1
+      ],
+      "calls": 4311,
+      "planned": 256,
+      "seen": 256
+    },
+    {
+      "rate": 64,
+      "arm": "T",
+      "repeats": 1,
+      "per_input": [
+        5.255859,
+        5.255859,
+        5.255859,
+        1
+      ],
+      "calls": 5382,
+      "planned": 256,
+      "seen": 256
+    }
+  ],
+  "networks": 3,
+  "rejected": 0
+}
