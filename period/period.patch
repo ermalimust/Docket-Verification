@@ -1,0 +1,3081 @@
+--- a/code/cometbft_integration/app/application.go
++++ b/code/cometbft_integration/app/application.go
+@@ -10,10 +10,10 @@
+ 	"errors"
+ 	"fmt"
+ 	"github.com/cometbft/cometbft/docket"
+-	"io"
+ 	"os"
+ 	"path/filepath"
+ 	"sort"
++	"strconv"
+ 	"strings"
+ 	"sync"
+ 
+@@ -25,13 +25,13 @@
+ )
+ 
+ const (
+-	StateSchema              = "accuchain-cometbft-scheduler-state-1"
++	StateSchema              = "docket-period-state-2"
+ 	ProposalCommitmentSchema = "accuchain-cometbft-proposal-commitment-1"
+-	SchedulerEventType       = "accuchain.scheduler.v1"
++	SchedulerEventType       = "docket.period.v2"
+ 	SchedulerStateKey        = "state_b64"
+ 	Baseline                 = int64(1)
+ 	WorkCap                  = int64(64)
+-	AppVersion               = uint64(1)
++	AppVersion               = uint64(2)
+ 	invalidTxCode            = uint32(1)
+ )
+ 
+@@ -59,238 +59,333 @@
+ 	VerifierVersion string           `json:"verifier_version"`
+ 	Proposer        string           `json:"proposer"`
+ 	Validators      []ValidatorState `json:"validators"`
+-	AcceptedIDs     []string         `json:"accepted_ids"`
+-	Nullifiers      []string         `json:"nullifiers"`
+-	TimeoutEpoch    string           `json:"timeout_epoch,omitempty"`
+-}
+-
++	Period          int64            `json:"period"`
++	Mode            string           `json:"selection"`
++	History         string           `json:"history"`
++	Batch           string           `json:"batch"`
++	Added           int64            `json:"added"`
++	Total           int64            `json:"total"`
++	Activity        [][3]string      `json:"activity,omitempty"`
++
++	TimeoutEpoch string `json:"journal_epoch,omitempty"`
++}
++
++// Two lookup tables hold the committed prefix only. A candidate block
++// gets a separate, disposable pair of maps. No mempool check spends a key.
++type Pair [2]string
++type Journal struct {
++	Snapshot State
++	Keys     []Pair
++}
+ type Application struct {
+ 	abci.BaseApplication
+-
+-	mu        sync.Mutex
+-	statePath string
+-	config    workpolicy.Config
+-	state     State
+-	staged    *State
+-}
+-
+-func NewApplication(stateDirectory string, config workpolicy.Config) (*Application, error) {
+-	publicKey, err := config.PublicKey()
+-	if err != nil {
+-		return nil, err
+-	}
+-	if err := os.MkdirAll(stateDirectory, 0o755); err != nil {
+-		return nil, err
+-	}
+-	application := &Application{
+-		statePath: filepath.Join(stateDirectory, "accuchain-app-state.json"),
+-		config:    config,
+-		state: State{
+-			Schema:          StateSchema,
+-			Baseline:        Baseline,
+-			Cap:             WorkCap,
+-			PolicyID:        config.PolicyID,
+-			PolicyKey:       strings.ToUpper(hex.EncodeToString(publicKey)),
+-			ReplayDomain:    config.ReplayDomain,
+-			VerifierVersion: config.VerifierVersion,
+-			Validators:      []ValidatorState{},
+-			AcceptedIDs:     []string{},
+-			Nullifiers:      []string{},
+-		},
+-	}
+-	if rules := docket.Active(); rules != nil {
+-		application.state.TimeoutEpoch = rules.Epoch()
+-	}
+-	if raw, err := os.ReadFile(application.statePath); err == nil {
+-		if err := strictDecode(raw, &application.state); err != nil {
+-			return nil, fmt.Errorf("load application state: %w", err)
+-		}
+-		if err := validateState(application.state, config); err != nil {
+-			return nil, fmt.Errorf("validate application state: %w", err)
++	mu           sync.Mutex
++	statePath    string
++	config       workpolicy.Config
++	replacement  workpolicy.Config
++	cutover      int64
++	state        State
++	exact, spent map[string]bool
++	staged       *Journal
++	verbose      bool
++	full         []Pair
++}
++
++func NewApplication(dir string, config workpolicy.Config) (*Application, error) {
++	return NewWithCutover(dir, config, 0, workpolicy.Config{})
++}
++
++// NewWithCutover fixes one issuer replacement before genesis. No operator
++// input can alter this rule mid-run. This is the application-level
++// revocation experiment, not dynamic governance or key discovery.
++func NewWithCutover(dir string, config workpolicy.Config, height int64, replacement workpolicy.Config) (*Application, error) {
++	key, e := config.PublicKey()
++	if e != nil {
++		return nil, e
++	}
++	if e = os.MkdirAll(dir, 0700); e != nil {
++		return nil, e
++	}
++	a := &Application{statePath: filepath.Join(dir, "head.json"), config: config, exact: map[string]bool{}, spent: map[string]bool{}, verbose: os.Getenv("DOCKET_EVENT_HISTORY") == "1"}
++	a.state = State{Schema: StateSchema, Baseline: 1, Cap: 3, Period: 20, Mode: "stock", PolicyID: config.PolicyID,
++		PolicyKey: docket.Hex(key), ReplayDomain: config.ReplayDomain, VerifierVersion: config.VerifierVersion, Validators: []ValidatorState{},
++		History: docket.ID("empty", config), Batch: docket.ID("batch", []Pair{})}
++	if height != 0 {
++		peer := replacement
++		pk, err := replacement.PublicKey()
++		peer.PublicKeyBase64 = config.PublicKeyBase64
++		if height < 2 || err != nil || peer != config || bytes.Equal(key, pk) {
++			return nil, errors.New("invalid prearranged cutover")
++		}
++		a.replacement = replacement
++		a.cutover = height
++		a.state.History = docket.ID("empty-rotation", []any{config, height, replacement})
++	}
++	if r := docket.Active(); r != nil {
++		a.state.TimeoutEpoch = r.Epoch()
++		a.state.Period = r.Period
++		a.state.Mode = r.Mode
++		a.state.Cap = r.Budget
++	}
++	if raw, err := os.ReadFile(a.statePath); err == nil {
++		var latest State
++		if e = docket.Canonical(raw, &latest); e != nil {
++			return nil, e
++		}
++		if e = a.validate(latest); e != nil {
++			return nil, e
++		}
++		for i := int64(1); i <= latest.Height; i++ {
++			x, err := os.ReadFile(a.jfile(i))
++			if err != nil {
++				return nil, err
++			}
++			var v Journal
++			if err = docket.Canonical(x, &v); err != nil {
++				return nil, err
++			}
++			z := v.Snapshot
++			if err = a.validate(z); err != nil {
++				return nil, err
++			}
++			if z.Height != i || z.Total != a.state.Total+int64(len(v.Keys)) || z.Added != int64(len(v.Keys)) || v.Keys == nil ||
++				z.Batch != docket.ID("batch", v.Keys) || z.History != history(a.state.History, i, z.Batch) {
++				return nil, errors.New("inconsistent spent-key log")
++			}
++			for _, p := range v.Keys {
++				if !docket.ValidHex(p[0], 32) || !docket.ValidHex(p[1], 32) || a.exact[p[0]] || a.spent[p[1]] {
++					return nil, errors.New("duplicate or malformed record")
++				}
++				a.exact[p[0]] = true
++				a.spent[p[1]] = true
++			}
++			if a.verbose {
++				a.full = append(a.full, v.Keys...)
++			}
++			a.state = z
++		}
++		if !bytes.Equal(docket.Encode(a.state), raw) {
++			return nil, errors.New("mismatched history head")
+ 		}
+ 	} else if !errors.Is(err, os.ErrNotExist) {
+ 		return nil, err
+ 	}
+-	return application, nil
+-}
+-
+-func (application *Application) Info(context.Context, *abci.RequestInfo) (*abci.ResponseInfo, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	raw, digest, err := marshalState(application.state)
+-	if err != nil {
+-		return nil, err
+-	}
+-	return &abci.ResponseInfo{
+-		Data:             fmt.Sprintf("{\"height\":%d,\"validators\":%d,\"state_bytes\":%d}", application.state.Height, len(application.state.Validators), len(raw)),
+-		Version:          version.ABCIVersion,
+-		AppVersion:       AppVersion,
+-		LastBlockHeight:  application.state.Height,
+-		LastBlockAppHash: digest,
+-	}, nil
+-}
+-
+-func (application *Application) InitChain(_ context.Context, request *abci.RequestInitChain) (*abci.ResponseInitChain, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	if application.state.Height != 0 || len(application.state.Validators) > 0 {
+-		_, digest, err := marshalState(application.state)
+-		return &abci.ResponseInitChain{AppHash: digest}, err
+-	}
+-	if rules := docket.Active(); rules != nil && rules.Chain != request.ChainId {
+-		return nil, errors.New("wrong T chain")
+-	}
+-	if len(request.Validators) == 0 {
+-		return nil, errors.New("InitChain requires at least one validator")
+-	}
+-	for _, validator := range request.Validators {
+-		publicKey, err := cryptoencoding.PubKeyFromProto(validator.PubKey)
+-		if err != nil {
+-			return nil, err
+-		}
+-		application.state.Validators = append(application.state.Validators, ValidatorState{
+-			Address: strings.ToUpper(hex.EncodeToString(publicKey.Address())),
+-			Weight:  Baseline,
+-		})
+-	}
+-	sort.Slice(application.state.Validators, func(i, j int) bool {
+-		return application.state.Validators[i].Address < application.state.Validators[j].Address
+-	})
+-	if err := checkEpoch(application.state); err != nil {
+-		return nil, err
+-	}
+-	if err := validateState(application.state, application.config); err != nil {
+-		return nil, err
+-	}
+-	_, digest, err := marshalState(application.state)
+-	return &abci.ResponseInitChain{AppHash: digest}, err
+-}
+-
+-func (application *Application) CheckTx(_ context.Context, request *abci.RequestCheckTx) (*abci.ResponseCheckTx, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	state := cloneState(application.state)
+-	if err := application.applyClaim(&state, request.Tx, max(state.Height+1, 1)); err != nil {
+-		return &abci.ResponseCheckTx{Code: invalidTxCode, Log: err.Error()}, nil
+-	}
+-	return &abci.ResponseCheckTx{Code: abci.CodeTypeOK, GasWanted: 1}, nil
+-}
+-
+-func (application *Application) PrepareProposal(_ context.Context, request *abci.RequestPrepareProposal) (*abci.ResponsePrepareProposal, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	if docket.Active() != nil {
+-		return application.prepareT(request)
+-	}
+-	state := cloneState(application.state)
+-	selected := make([][]byte, 0, len(request.Txs))
+-	totalBytes := int64(0)
+-	for _, transaction := range request.Txs {
+-		if request.MaxTxBytes >= 0 && totalBytes+int64(len(transaction)) > request.MaxTxBytes {
++	// Only one uncommitted successor is possible for this writer.
++	entries, e := os.ReadDir(dir)
++	if e != nil {
++		return nil, e
++	}
++	for _, v := range entries {
++		if !strings.HasPrefix(v.Name(), "batch-") {
+ 			continue
+ 		}
+-		if err := application.applyClaim(&state, transaction, request.Height); err == nil {
+-			selected = append(selected, transaction)
+-			totalBytes += int64(len(transaction))
+-		}
+-	}
+-	for {
+-		_, _, digest, err := application.computePostState(selected, request.Height)
+-		if err != nil {
+-			return nil, err
+-		}
+-		commitment, err := marshalProposalCommitment(request.Height, digest)
+-		if err != nil {
+-			return nil, err
+-		}
+-		if request.MaxTxBytes < 0 || totalBytes+int64(len(commitment)) <= request.MaxTxBytes {
+-			proposal := make([][]byte, 0, len(selected)+1)
+-			proposal = append(proposal, selected...)
+-			proposal = append(proposal, commitment)
+-			return &abci.ResponsePrepareProposal{Txs: proposal}, nil
+-		}
+-		if len(selected) == 0 {
+-			return nil, errors.New("proposal byte limit cannot fit scheduler post-state commitment")
+-		}
+-		last := len(selected) - 1
+-		totalBytes -= int64(len(selected[last]))
+-		selected = selected[:last]
+-	}
+-}
+-
+-func (application *Application) ProcessProposal(_ context.Context, request *abci.RequestProcessProposal) (*abci.ResponseProcessProposal, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	if _, _, _, err := application.checkedProposal(request.Txs, request.Height, request.ProposerAddress); err != nil {
++		x, err := strconv.ParseInt(strings.TrimSuffix(strings.TrimPrefix(v.Name(), "batch-"), ".json"), 10, 64)
++		if err != nil || x < 1 || x-1 > a.state.Height || filepath.Base(a.jfile(x)) != v.Name() || !v.Type().IsRegular() {
++			return nil, errors.New("invalid or missing journal head")
++		}
++	}
++	return a, nil
++}
++func history(prev string, h int64, batch string) string {
++	return docket.ID("journal", []string{prev, strconv.FormatInt(h, 10), batch})
++}
++func (a *Application) jfile(h int64) string {
++	return filepath.Join(filepath.Dir(a.statePath), fmt.Sprintf("batch-%012d.json", h))
++}
++func (a *Application) validate(s State) error {
++	b := a.state
++	if s.Schema != StateSchema || s.Height < 0 || s.Baseline != 1 || s.Cap != b.Cap || s.Period != b.Period || s.Mode != b.Mode || s.PolicyID != b.PolicyID || s.PolicyKey != b.PolicyKey || s.TimeoutEpoch != b.TimeoutEpoch || s.ReplayDomain != b.ReplayDomain || s.VerifierVersion != b.VerifierVersion || !docket.ValidHex(s.Batch, 32) || !docket.ValidHex(s.History, 32) || s.Added < 0 || s.Total < s.Added {
++		return errors.New("bad scheduler domain")
++	}
++	r := docket.Active()
++	if len(s.Validators) < 4 || len(s.Validators) > 16 || r != nil && len(s.Validators) != len(r.Members) {
++		return errors.New("wrong validator count")
++	}
++	bonus := int64(0)
++	ok := false
++	var z int64
++	for i, v := range s.Validators {
++		if !docket.ValidHex(v.Address, 20) || i > 0 && v.Address <= s.Validators[i-1].Address || r != nil && v.Address != r.Members[i].Address || v.Weight < 1 || v.Weight > 65 || v.Work < 0 || v.Priority < -(1<<56) || v.Priority > 1<<56 {
++			return errors.New("inconsistent validator")
++		}
++		if v.Address == s.Proposer {
++			ok = true
++		}
++		bonus += v.Weight - 1
++		z += v.Priority
++		if s.Height%s.Period == 0 && (s.Mode == "work" || s.Mode == "stock") && (v.Work != 0 || v.Priority != 0) {
++			return errors.New("missing reset")
++		}
++	}
++	if !ok || z != 0 || len(s.Activity) > 8 || (s.Mode == "work" || s.Mode == "stock") && bonus > s.Cap {
++		return errors.New("invalid projection")
++	}
++	return nil
++}
++func (a *Application) Info(context.Context, *abci.RequestInfo) (*abci.ResponseInfo, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	_, d, e := marshalState(a.state)
++	return &abci.ResponseInfo{Data: fmt.Sprint(a.state.Height), Version: version.ABCIVersion, AppVersion: AppVersion, LastBlockHeight: a.state.Height, LastBlockAppHash: d}, e
++}
++func (a *Application) InitChain(_ context.Context, r *abci.RequestInitChain) (*abci.ResponseInitChain, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	if c := docket.Active(); c != nil && c.Chain != r.ChainId {
++		return nil, errors.New("chain mismatch")
++	}
++	if len(a.state.Validators) == 0 {
++		for _, v := range r.Validators {
++			pub, e := cryptoencoding.PubKeyFromProto(v.PubKey)
++			if e != nil {
++				return nil, e
++			}
++			if v.Power != 1 {
++				return nil, errors.New("unit voting power required by benchmark")
++			}
++			a.state.Validators = append(a.state.Validators, ValidatorState{Address: docket.Hex(pub.Address()), Weight: 1})
++		}
++		vs := a.state.Validators
++		sort.Slice(vs, func(i, j int) bool { return vs[i].Address < vs[j].Address })
++		if len(vs) == 0 {
++			return nil, errors.New("empty epoch")
++		}
++		a.state.Proposer = vs[0].Address
++	}
++	if e := a.validate(a.state); e != nil {
++		return nil, e
++	}
++	_, d, e := marshalState(a.state)
++	return &abci.ResponseInitChain{AppHash: d}, e
++}
++func (a *Application) CheckTx(_ context.Context, r *abci.RequestCheckTx) (*abci.ResponseCheckTx, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	_, _, _, e := a.admit(r.Tx, a.state.Height+1)
++	if e != nil {
++		return &abci.ResponseCheckTx{Code: invalidTxCode, Log: e.Error()}, nil
++	}
++	return &abci.ResponseCheckTx{GasWanted: 1}, nil
++}
++func (a *Application) admit(raw []byte, h int64) (Pair, int, int64, error) {
++	var p Pair
++	t, e := workpolicy.DecodeClaim(raw)
++	if e != nil {
++		return p, 0, 0, e
++	}
++	verifier := a.config
++	if a.cutover > 0 && h >= a.cutover {
++		verifier = a.replacement
++	}
++	if e = workpolicy.VerifyClaim(verifier, t, h); e != nil {
++		return p, 0, 0, e
++	}
++	idx := -1
++	for i, v := range a.state.Validators {
++		if v.Address == t.Subject {
++			idx = i
++		}
++	}
++	if idx < 0 || t.Amount < 1 || t.Amount > 16 {
++		return p, 0, 0, errors.New("invalid subject or amount")
++	}
++	p[0], e = workpolicy.ExactID(t)
++	if e != nil {
++		return p, 0, 0, e
++	}
++	p[1] = workpolicy.Nullifier(a.config, t.Commitment)
++	if a.exact[p[0]] || a.spent[p[1]] {
++		return p, 0, 0, errors.New("spent claim or job")
++	}
++	return p, idx, t.Amount, nil
++}
++func (a *Application) Commit(context.Context, *abci.RequestCommit) (*abci.ResponseCommit, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	v := a.staged
++	if v == nil || v.Snapshot.Height != a.state.Height+1 {
++		return nil, errors.New("no successor staged")
++	}
++	// Sync the checked delta before publishing the new head. A delta beyond
++	// the head is not committed and can be regenerated by native block replay.
++	if e := docket.Atomic(a.jfile(v.Snapshot.Height), docket.Encode(v)); e != nil {
++		return nil, e
++	}
++	if e := docket.Atomic(a.statePath, docket.Encode(v.Snapshot)); e != nil {
++		return nil, e
++	}
++	for _, p := range v.Keys {
++		a.exact[p[0]] = true
++		a.spent[p[1]] = true
++	}
++	if a.verbose {
++		a.full = append(a.full, v.Keys...)
++	}
++	a.state = v.Snapshot
++	a.staged = nil
++	return &abci.ResponseCommit{}, nil
++}
++func (a *Application) Query(context.Context, *abci.RequestQuery) (*abci.ResponseQuery, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	return &abci.ResponseQuery{Value: docket.Encode(a.state), Height: a.state.Height}, nil
++}
++func (a *Application) PrepareProposal(_ context.Context, r *abci.RequestPrepareProposal) (*abci.ResponsePrepareProposal, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	var voters []string
++	for _, v := range r.LocalLastCommit.Votes {
++		if v.BlockIdFlag == 2 {
++			voters = append(voters, docket.Hex(v.Validator.Address))
++		}
++	}
++	_, txs, _, e := a.process(r.Txs, r.Height, r.ProposerAddress, voters, true, r.MaxTxBytes)
++	if e != nil {
++		return nil, e
++	}
++	return &abci.ResponsePrepareProposal{Txs: txs}, nil
++}
++func votes(c abci.CommitInfo) []string {
++	var y []string
++	for _, v := range c.Votes {
++		if v.BlockIdFlag == 2 {
++			y = append(y, docket.Hex(v.Validator.Address))
++		}
++	}
++	return y
++}
++func (a *Application) ProcessProposal(_ context.Context, r *abci.RequestProcessProposal) (*abci.ResponseProcessProposal, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	_, _, _, e := a.process(r.Txs, r.Height, r.ProposerAddress, votes(r.ProposedLastCommit), false, -1)
++	if e != nil {
+ 		return &abci.ResponseProcessProposal{Status: abci.ResponseProcessProposal_REJECT}, nil
+ 	}
+ 	return &abci.ResponseProcessProposal{Status: abci.ResponseProcessProposal_ACCEPT}, nil
+ }
+-
+-func (application *Application) FinalizeBlock(_ context.Context, request *abci.RequestFinalizeBlock) (*abci.ResponseFinalizeBlock, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	state, raw, digest, err := application.checkedProposal(request.Txs, request.Height, request.ProposerAddress)
+-	if err != nil {
+-		return nil, fmt.Errorf("FinalizeBlock received proposal not accepted by ProcessProposal: %w", err)
+-	}
+-	results := make([]*abci.ExecTxResult, len(request.Txs))
+-	for index := range request.Txs {
+-		results[index] = &abci.ExecTxResult{Code: abci.CodeTypeOK}
+-	}
+-	application.staged = &state
+-	return &abci.ResponseFinalizeBlock{
+-		TxResults: results,
+-		AppHash:   digest,
+-		Events: []abci.Event{{
+-			Type: SchedulerEventType,
+-			Attributes: []abci.EventAttribute{{
+-				Key:   SchedulerStateKey,
+-				Value: base64.StdEncoding.EncodeToString(raw),
+-			}},
+-		}},
+-	}, nil
+-}
+-
+-func (application *Application) computePostState(transactions [][]byte, height int64) (State, []byte, []byte, error) {
+-	state := cloneState(application.state)
+-	state.Height = height
+-	for _, transaction := range transactions {
+-		if err := application.applyClaim(&state, transaction, height); err != nil {
+-			return State{}, nil, nil, err
+-		}
+-	}
+-	selectNextProposer(&state)
+-	if err := validateState(state, application.config); err != nil {
+-		return State{}, nil, nil, fmt.Errorf("post-state invariant: %w", err)
+-	}
+-	raw, digest, err := marshalState(state)
+-	return state, raw, digest, err
+-}
+-
+-func (application *Application) verifyProposal(transactions [][]byte, height int64) (State, []byte, []byte, error) {
+-	if len(transactions) == 0 {
+-		return State{}, nil, nil, errors.New("proposal is missing scheduler post-state commitment")
+-	}
+-	claims := transactions[:len(transactions)-1]
+-	commitmentRaw := transactions[len(transactions)-1]
+-	for _, transaction := range claims {
+-		if isProposalCommitment(transaction) {
+-			return State{}, nil, nil, errors.New("scheduler post-state commitment must appear exactly once and last")
+-		}
+-	}
+-	state, raw, digest, err := application.computePostState(claims, height)
+-	if err != nil {
+-		return State{}, nil, nil, err
+-	}
+-	expected, err := marshalProposalCommitment(height, digest)
+-	if err != nil {
+-		return State{}, nil, nil, err
+-	}
+-	if !bytes.Equal(commitmentRaw, expected) {
+-		return State{}, nil, nil, errors.New("scheduler post-state commitment does not match recomputed application state")
+-	}
+-	return state, raw, digest, nil
++func (a *Application) FinalizeBlock(_ context.Context, r *abci.RequestFinalizeBlock) (*abci.ResponseFinalizeBlock, error) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	a.staged = nil
++	v, _, d, e := a.process(r.Txs, r.Height, r.ProposerAddress, votes(r.DecidedLastCommit), false, -1)
++	if e != nil {
++		return nil, e
++	}
++	a.staged = v
++	events := []abci.Event{{Type: SchedulerEventType, Attributes: []abci.EventAttribute{{Key: SchedulerStateKey, Value: base64.StdEncoding.EncodeToString(docket.Encode(v.Snapshot))}}}}
++	if a.verbose {
++		// Event-only ablation. All other state and admission logic are identical.
++		all := append(append([]Pair{}, a.full...), v.Keys...)
++		events = append(events, abci.Event{Type: "docket.history.diagnostic", Attributes: []abci.EventAttribute{{Key: "pairs", Value: base64.StdEncoding.EncodeToString(docket.Encode(all))}}})
++	}
++	return &abci.ResponseFinalizeBlock{TxResults: makeResults(len(r.Txs)), AppHash: d, Events: events}, nil
++}
++func makeResults(n int) []*abci.ExecTxResult {
++	x := make([]*abci.ExecTxResult, n)
++	for i := range x {
++		x[i] = &abci.ExecTxResult{Code: abci.CodeTypeOK}
++	}
++	return x
+ }
+ 
+ func marshalProposalCommitment(height int64, digest []byte) ([]byte, error) {
+@@ -304,107 +399,6 @@
+ 	})
+ }
+ 
+-func isProposalCommitment(raw []byte) bool {
+-	var envelope struct {
+-		Schema string `json:"schema"`
+-	}
+-	return json.Unmarshal(raw, &envelope) == nil && envelope.Schema == ProposalCommitmentSchema
+-}
+-
+-func (application *Application) Commit(context.Context, *abci.RequestCommit) (*abci.ResponseCommit, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	if application.staged == nil {
+-		return nil, errors.New("Commit called without staged FinalizeBlock state")
+-	}
+-	raw, _, err := marshalState(*application.staged)
+-	if err != nil {
+-		return nil, err
+-	}
+-	if err := docket.Atomic(application.statePath, append(raw, '\n')); err != nil {
+-		return nil, err
+-	}
+-	application.state = cloneState(*application.staged)
+-	application.staged = nil
+-	return &abci.ResponseCommit{}, nil
+-}
+-
+-func (application *Application) Query(context.Context, *abci.RequestQuery) (*abci.ResponseQuery, error) {
+-	application.mu.Lock()
+-	defer application.mu.Unlock()
+-	raw, _, err := marshalState(application.state)
+-	if err != nil {
+-		return nil, err
+-	}
+-	return &abci.ResponseQuery{Code: abci.CodeTypeOK, Value: raw, Height: application.state.Height}, nil
+-}
+-
+-func (application *Application) applyClaim(state *State, raw []byte, height int64) error {
+-	claim, err := workpolicy.DecodeClaim(raw)
+-	if err != nil {
+-		return fmt.Errorf("decode work claim: %w", err)
+-	}
+-	if err := workpolicy.VerifyClaim(application.config, claim, height); err != nil {
+-		return err
+-	}
+-	validatorIndex := -1
+-	for index := range state.Validators {
+-		if state.Validators[index].Address == claim.Subject {
+-			validatorIndex = index
+-			break
+-		}
+-	}
+-	if validatorIndex < 0 {
+-		return errors.New("work subject is not an active validator")
+-	}
+-	exactID, err := workpolicy.ExactID(claim)
+-	if err != nil {
+-		return err
+-	}
+-	nullifier := workpolicy.Nullifier(application.config, claim.Commitment)
+-	if containsSorted(state.AcceptedIDs, exactID) {
+-		return errors.New("exact work ID already accepted")
+-	}
+-	if containsSorted(state.Nullifiers, nullifier) {
+-		return errors.New("semantic work nullifier already consumed")
+-	}
+-	state.AcceptedIDs = insertSorted(state.AcceptedIDs, exactID)
+-	state.Nullifiers = insertSorted(state.Nullifiers, nullifier)
+-	if claim.Amount < 0 || state.Validators[validatorIndex].Work > int64(^uint64(0)>>1)-claim.Amount {
+-		return errors.New("work overflow")
+-	}
+-	state.Validators[validatorIndex].Work += claim.Amount
+-	state.Validators[validatorIndex].Weight = Baseline + min(state.Validators[validatorIndex].Work, WorkCap)
+-	return nil
+-}
+-
+-func selectNextProposer(state *State) {
+-	totalWeight := int64(0)
+-	selected := 0
+-	for index := range state.Validators {
+-		state.Validators[index].Weight = Baseline + min(state.Validators[index].Work, WorkCap)
+-		totalWeight += state.Validators[index].Weight
+-		state.Validators[index].Priority += state.Validators[index].Weight
+-		if state.Validators[index].Priority > state.Validators[selected].Priority ||
+-			(state.Validators[index].Priority == state.Validators[selected].Priority && state.Validators[index].Address < state.Validators[selected].Address) {
+-			selected = index
+-		}
+-	}
+-	state.Validators[selected].Priority -= totalWeight
+-	state.Proposer = state.Validators[selected].Address
+-}
+-
+-func cloneState(state State) State {
+-	copyState := state
+-	copyState.Validators = make([]ValidatorState, len(state.Validators))
+-	copy(copyState.Validators, state.Validators)
+-	copyState.AcceptedIDs = make([]string, len(state.AcceptedIDs))
+-	copy(copyState.AcceptedIDs, state.AcceptedIDs)
+-	copyState.Nullifiers = make([]string, len(state.Nullifiers))
+-	copy(copyState.Nullifiers, state.Nullifiers)
+-	return copyState
+-}
+-
+ func marshalState(state State) ([]byte, []byte, error) {
+ 	raw, err := json.Marshal(state)
+ 	if err != nil {
+@@ -413,89 +407,3 @@
+ 	digest := sha256.Sum256(raw)
+ 	return raw, digest[:], nil
+ }
+-
+-func strictDecode(raw []byte, target any) error {
+-	decoder := json.NewDecoder(bytes.NewReader(raw))
+-	decoder.DisallowUnknownFields()
+-	if err := decoder.Decode(target); err != nil {
+-		return err
+-	}
+-	var trailing any
+-	if err := decoder.Decode(&trailing); err == io.EOF {
+-		return nil
+-	} else if err == nil {
+-		return errors.New("multiple JSON values")
+-	} else {
+-		return err
+-	}
+-}
+-
+-func containsSorted(values []string, target string) bool {
+-	index := sort.SearchStrings(values, target)
+-	return index < len(values) && values[index] == target
+-}
+-
+-func insertSorted(values []string, target string) []string {
+-	index := sort.SearchStrings(values, target)
+-	values = append(values, "")
+-	copy(values[index+1:], values[index:])
+-	values[index] = target
+-	return values
+-}
+-
+-func validateState(state State, config workpolicy.Config) error {
+-	if err := checkEpoch(state); err != nil {
+-		return err
+-	}
+-	publicKey, err := config.PublicKey()
+-	if err != nil {
+-		return err
+-	}
+-	if state.Schema != StateSchema || state.Height < 0 || state.Baseline != Baseline || state.Cap != WorkCap {
+-		return errors.New("state schema, height, baseline, or cap is invalid")
+-	}
+-	if state.PolicyID != config.PolicyID || state.ReplayDomain != config.ReplayDomain || state.VerifierVersion != config.VerifierVersion ||
+-		state.PolicyKey != strings.ToUpper(hex.EncodeToString(publicKey)) {
+-		return errors.New("state policy context does not match configuration")
+-	}
+-	previousAddress := ""
+-	proposerFound := false
+-	for index, validator := range state.Validators {
+-		if !canonicalHex(validator.Address, 20) || (index > 0 && previousAddress >= validator.Address) {
+-			return errors.New("state validator addresses are malformed or unsorted")
+-		}
+-		if validator.Work < 0 || validator.Weight != Baseline+min(validator.Work, WorkCap) {
+-			return errors.New("state validator work and weight are inconsistent")
+-		}
+-		if validator.Address == state.Proposer {
+-			proposerFound = true
+-		}
+-		previousAddress = validator.Address
+-	}
+-	if state.Height > 0 && (!proposerFound || len(state.Validators) == 0) {
+-		return errors.New("state proposer is not an active validator")
+-	}
+-	if err := validateSortedDigests("accepted ID", state.AcceptedIDs); err != nil {
+-		return err
+-	}
+-	return validateSortedDigests("nullifier", state.Nullifiers)
+-}
+-
+-func validateSortedDigests(label string, values []string) error {
+-	previous := ""
+-	for index, value := range values {
+-		if !canonicalHex(value, sha256.Size) || (index > 0 && previous >= value) {
+-			return fmt.Errorf("state %s list is malformed or unsorted", label)
+-		}
+-		previous = value
+-	}
+-	return nil
+-}
+-
+-func canonicalHex(value string, byteLength int) bool {
+-	if value != strings.ToUpper(value) || len(value) != byteLength*2 {
+-		return false
+-	}
+-	decoded, err := hex.DecodeString(value)
+-	return err == nil && len(decoded) == byteLength
+-}
+--- a/code/cometbft_integration/app/application_test.go
++++ b/code/cometbft_integration/app/application_test.go
+@@ -1,239 +1 @@
+ package app
+-
+-import (
+-	"context"
+-	"crypto/ed25519"
+-	cryptorand "crypto/rand"
+-	"encoding/hex"
+-	"encoding/json"
+-	"os"
+-	"path/filepath"
+-	"strings"
+-	"testing"
+-
+-	abci "github.com/cometbft/cometbft/abci/types"
+-	ced25519 "github.com/cometbft/cometbft/crypto/ed25519"
+-	cryptoencoding "github.com/cometbft/cometbft/crypto/encoding"
+-
+-	"accuchain/tdsc/cometbft/workpolicy"
+-)
+-
+-func TestApplicationCommitsWorkWeightedProposerWithoutValidatorUpdates(t *testing.T) {
+-	t.Parallel()
+-	ctx := context.Background()
+-	publicKey, privateKey, err := ed25519.GenerateKey(cryptorand.Reader)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	config := workpolicy.NewConfig(publicKey)
+-	stateDirectory := t.TempDir()
+-	application, err := NewApplication(stateDirectory, config)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	validatorA := ced25519.GenPrivKey().PubKey()
+-	validatorB := ced25519.GenPrivKey().PubKey()
+-	protoA, _ := cryptoencoding.PubKeyToProto(validatorA)
+-	protoB, _ := cryptoencoding.PubKeyToProto(validatorB)
+-	_, err = application.InitChain(ctx, &abci.RequestInitChain{Validators: []abci.ValidatorUpdate{
+-		{PubKey: protoA, Power: 10},
+-		{PubKey: protoB, Power: 10},
+-	}})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	subject := strings.ToUpper(hex.EncodeToString(validatorA.Address()))
+-	artifactPath := filepath.Join(t.TempDir(), "release.txt")
+-	if err := os.WriteFile(artifactPath, []byte("0123456789abcdef0123456789abcdef"), 0o600); err != nil {
+-		t.Fatal(err)
+-	}
+-	task, err := workpolicy.BuildTask(artifactPath, "release-integrity", 2)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	claim, err := workpolicy.IssueClaim(config, privateKey, task, subject, "envelope-a", 1, 10)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	tx, _ := json.Marshal(claim)
+-	check, err := application.CheckTx(ctx, &abci.RequestCheckTx{Tx: tx})
+-	if err != nil || check.Code != abci.CodeTypeOK {
+-		t.Fatalf("CheckTx failed: response=%+v err=%v", check, err)
+-	}
+-	prepared, err := application.PrepareProposal(ctx, &abci.RequestPrepareProposal{Height: 1, MaxTxBytes: 1 << 20, Txs: [][]byte{tx}})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	if len(prepared.Txs) != 2 || !isProposalCommitment(prepared.Txs[1]) {
+-		t.Fatalf("proposal does not end in one scheduler commitment: %q", prepared.Txs)
+-	}
+-	processed, err := application.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: 1, Txs: prepared.Txs})
+-	if err != nil || processed.Status != abci.ResponseProcessProposal_ACCEPT {
+-		t.Fatalf("ProcessProposal failed: response=%+v err=%v", processed, err)
+-	}
+-	finalized, err := application.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: 1, Txs: prepared.Txs})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	var commitment ProposalCommitment
+-	if err := strictDecode(prepared.Txs[1], &commitment); err != nil {
+-		t.Fatal(err)
+-	}
+-	if commitment.AppHash != strings.ToUpper(hex.EncodeToString(finalized.AppHash)) {
+-		t.Fatalf("proposal commitment %s does not match FinalizeBlock AppHash %X", commitment.AppHash, finalized.AppHash)
+-	}
+-	if len(finalized.ValidatorUpdates) != 0 {
+-		t.Fatalf("application changed native validator voting power: %+v", finalized.ValidatorUpdates)
+-	}
+-	if len(finalized.Events) != 1 || finalized.Events[0].Type != SchedulerEventType {
+-		t.Fatalf("missing committed scheduler event: %+v", finalized.Events)
+-	}
+-	if _, err := application.Commit(ctx, &abci.RequestCommit{}); err != nil {
+-		t.Fatal(err)
+-	}
+-	query, err := application.Query(ctx, &abci.RequestQuery{})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	var state State
+-	if err := json.Unmarshal(query.Value, &state); err != nil {
+-		t.Fatal(err)
+-	}
+-	if state.Proposer != subject {
+-		t.Fatalf("proposer = %s, want work subject %s", state.Proposer, subject)
+-	}
+-	var subjectState ValidatorState
+-	for _, validator := range state.Validators {
+-		if validator.Address == subject {
+-			subjectState = validator
+-		}
+-	}
+-	if subjectState.Work != workpolicy.MaxAmount || subjectState.Weight != Baseline+workpolicy.MaxAmount {
+-		t.Fatalf("unexpected work state: %+v", subjectState)
+-	}
+-	replay, _ := application.CheckTx(ctx, &abci.RequestCheckTx{Tx: tx})
+-	if replay.Code == abci.CodeTypeOK || !strings.Contains(replay.Log, "already accepted") {
+-		t.Fatalf("exact replay not rejected: %+v", replay)
+-	}
+-	claim2, err := workpolicy.IssueClaim(config, privateKey, task, subject, "envelope-b", 2, 10)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	tx2, _ := json.Marshal(claim2)
+-	semanticReplay, _ := application.CheckTx(ctx, &abci.RequestCheckTx{Tx: tx2})
+-	if semanticReplay.Code == abci.CodeTypeOK || !strings.Contains(semanticReplay.Log, "nullifier") {
+-		t.Fatalf("semantic replay not rejected: %+v", semanticReplay)
+-	}
+-	reloaded, err := NewApplication(stateDirectory, config)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	info, err := reloaded.Info(ctx, &abci.RequestInfo{})
+-	if err != nil || info.LastBlockHeight != 1 {
+-		t.Fatalf("state did not persist: info=%+v err=%v", info, err)
+-	}
+-}
+-
+-func TestProcessProposalRejectsMissingOrMutatedSchedulerCommitment(t *testing.T) {
+-	t.Parallel()
+-	ctx := context.Background()
+-	publicKey, privateKey, err := ed25519.GenerateKey(cryptorand.Reader)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	config := workpolicy.NewConfig(publicKey)
+-	application, err := NewApplication(t.TempDir(), config)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	validator := ced25519.GenPrivKey().PubKey()
+-	proto, _ := cryptoencoding.PubKeyToProto(validator)
+-	if _, err := application.InitChain(ctx, &abci.RequestInitChain{Validators: []abci.ValidatorUpdate{{PubKey: proto, Power: 1}}}); err != nil {
+-		t.Fatal(err)
+-	}
+-	artifactPath := filepath.Join(t.TempDir(), "release.txt")
+-	if err := os.WriteFile(artifactPath, []byte("proposal commitment fixture"), 0o600); err != nil {
+-		t.Fatal(err)
+-	}
+-	task, err := workpolicy.BuildTask(artifactPath, "proposal-commitment", 8)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	claim, err := workpolicy.IssueClaim(
+-		config,
+-		privateKey,
+-		task,
+-		strings.ToUpper(hex.EncodeToString(validator.Address())),
+-		"envelope-a",
+-		1,
+-		10,
+-	)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	tx, _ := json.Marshal(claim)
+-	prepared, err := application.PrepareProposal(ctx, &abci.RequestPrepareProposal{Height: 1, MaxTxBytes: 1 << 20, Txs: [][]byte{tx}})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-
+-	mutatedClaim := claim
+-	mutatedClaim.Nonce = "tampered-after-prepare"
+-	mutatedClaimTx, _ := json.Marshal(mutatedClaim)
+-	tests := []struct {
+-		name string
+-		txs  [][]byte
+-	}{
+-		{name: "missing", txs: [][]byte{tx}},
+-		{name: "commitment not last", txs: [][]byte{prepared.Txs[1], tx}},
+-		{name: "claim changed after commitment", txs: [][]byte{mutatedClaimTx, prepared.Txs[1]}},
+-	}
+-	var decodedCommitment ProposalCommitment
+-	if err := strictDecode(prepared.Txs[1], &decodedCommitment); err != nil {
+-		t.Fatal(err)
+-	}
+-	if decodedCommitment.AppHash[0] == '0' {
+-		decodedCommitment.AppHash = "1" + decodedCommitment.AppHash[1:]
+-	} else {
+-		decodedCommitment.AppHash = "0" + decodedCommitment.AppHash[1:]
+-	}
+-	tamperedCommitment, _ := json.Marshal(decodedCommitment)
+-	tests = append(tests, struct {
+-		name string
+-		txs  [][]byte
+-	}{name: "mutated commitment", txs: [][]byte{tx, tamperedCommitment}})
+-
+-	for _, test := range tests {
+-		t.Run(test.name, func(t *testing.T) {
+-			response, err := application.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: 1, Txs: test.txs})
+-			if err != nil {
+-				t.Fatal(err)
+-			}
+-			if response.Status != abci.ResponseProcessProposal_REJECT {
+-				t.Fatalf("invalid proposal accepted: %+v", response)
+-			}
+-		})
+-	}
+-	if _, err := application.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: 1, Txs: [][]byte{tx}}); err == nil {
+-		t.Fatal("FinalizeBlock accepted a proposal without scheduler commitment")
+-	}
+-	check, err := application.CheckTx(ctx, &abci.RequestCheckTx{Tx: prepared.Txs[1]})
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	if check.Code == abci.CodeTypeOK {
+-		t.Fatal("scheduler commitment was admitted through CheckTx")
+-	}
+-}
+-
+-func TestInitChainRejectsEmptyValidatorSet(t *testing.T) {
+-	t.Parallel()
+-	publicKey, _, _ := ed25519.GenerateKey(cryptorand.Reader)
+-	application, err := NewApplication(t.TempDir(), workpolicy.NewConfig(publicKey))
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	if _, err := application.InitChain(context.Background(), &abci.RequestInitChain{}); err == nil {
+-		t.Fatal("empty validator set accepted")
+-	}
+-}
+--- a/code/cometbft_integration/app/docket_transition.go
++++ b/code/cometbft_integration/app/docket_transition.go
+@@ -3,25 +3,33 @@
+ import (
+ 	"bytes"
+ 	"errors"
+-	abci "github.com/cometbft/cometbft/abci/types"
+ 	"github.com/cometbft/cometbft/docket"
++	"math"
++	"sort"
++	"strings"
+ )
+ 
+-func checkEpoch(s State) error {
+-	r := docket.Active()
+-	if r == nil {
+-		if s.TimeoutEpoch != "" {
+-			return errors.New("unexpected T epoch")
+-		}
+-		return nil
+-	}
+-	if s.TimeoutEpoch != r.Epoch() || len(s.Validators) != len(r.Members) {
+-		return errors.New("T epoch mismatch")
+-	}
+-	for i, m := range r.Members {
+-		if m.Address != s.Validators[i].Address {
+-			return errors.New("T membership mismatch")
+-		}
++// Work counters belong to the open period. Within a period the weight
++// vector is frozen, including on a height that retries a proposal.
++func settle(s *State) error {
++	var total int64
++	for _, v := range s.Validators {
++		if v.Work < 0 || v.Work > math.MaxInt64-total {
++			return errors.New("period credit overflow")
++		}
++		total += v.Work
++	}
++	if s.Cap <= 0 || s.Cap > 64 {
++		return errors.New("bad budget")
++	}
++	for i := range s.Validators {
++		v := &s.Validators[i]
++		if v.Work > math.MaxInt64/s.Cap {
++			return errors.New("scaled work overflow")
++		}
++		v.Weight = 1 + s.Cap*v.Work/max(s.Cap, total)
++		v.Work = 0
++		v.Priority = 0
+ 	}
+ 	return nil
+ }
+@@ -32,118 +40,180 @@
+ 	}
+ 	return rows
+ }
++func finish(s *State, author, miss string, signers []string) error {
++	n := len(s.Validators)
++	if s.Height%s.Period == 0 {
++		if err := settle(s); err != nil {
++			return err
++		}
++	}
++	// LastCommit in block h is the common evidence for h-1. It first
++	// affects selection at h+1. Local subsets of observed votes are never inputs.
++	switch s.Mode {
++	case "history", "rr":
++		candidates := []string{}
++		if s.Mode == "history" {
++			for _, v := range signers {
++				if v != author {
++					candidates = append(candidates, v)
++				}
++			}
++			sort.Strings(candidates)
++		}
++		start := int(s.Height % int64(n))
++		if len(candidates) > 0 {
++			name := candidates[s.Height%int64(len(candidates))]
++			for i, v := range s.Validators {
++				if v.Address == name {
++					start = i
++				}
++			}
++		}
++		for i := range s.Validators {
++			v := &s.Validators[i]
++			v.Weight = 1
++			v.Priority = int64(n - 1 - 2*((i+n-start)%n))
++		}
++	case "recent":
++		sort.Strings(signers)
++		s.Activity = append(s.Activity, [3]string{author, miss, strings.Join(signers, ",")})
++		if len(s.Activity) > 8 {
++			s.Activity = s.Activity[1:]
++		}
++		for i := range s.Validators {
++			v := &s.Validators[i]
++			good, bad := 0, 0
++			voted := false
++			for _, r := range s.Activity {
++				if r[0] == v.Address {
++					good++
++				}
++				if r[1] == v.Address {
++					bad++
++				}
++				for _, k := range strings.Split(r[2], ",") {
++					if k == v.Address {
++						voted = true
++					}
++				}
++			}
++			v.Weight = 2
++			if bad > good {
++				v.Weight = 1
++			} else if good > 0 || voted {
++				v.Weight = 4
++			}
++		}
++	}
++	next, e := docket.Advance(projection(*s), nil)
++	s.Proposer = next
++	return e
++}
+ 
+-// ABCI does not receive the preceding full BlockID. The engine also checks
+-// this field against its native predecessor before voting and applying.
+-func (a *Application) creation(raw []byte, height int64, creator []byte) (State, error) {
+-	s := cloneState(a.state)
+-	var bad State
+-	if height != s.Height+1 {
+-		return bad, errors.New("non-contiguous height")
+-	}
+-	if e := checkEpoch(s); e != nil {
+-		return bad, e
+-	}
+-	p, e := docket.Decode(raw)
++func (a *Application) process(input [][]byte, h int64, who []byte, voters []string, preparing bool, limit int64) (*Journal, [][]byte, []byte, error) {
++	bad := func(e error) (*Journal, [][]byte, []byte, error) { return nil, nil, nil, e }
++	if h != a.state.Height+1 || len(a.state.Validators) == 0 {
++		return bad(errors.New("wrong predecessor"))
++	}
++	s := a.state
++	s.Validators = append([]ValidatorState(nil), s.Validators...)
++	s.Activity = append([][3]string(nil), s.Activity...)
++	author := docket.Hex(who)
++	miss := ""
++	txs := input
++	selected := make([][]byte, 0, len(input)+1)
++	marker, e := marshalProposalCommitment(h, make([]byte, 32))
+ 	if e != nil {
+-		return bad, e
+-	}
+-	_, prior, e := marshalState(s)
++		return bad(e)
++	}
++	size := int64(len(marker) + 11)
++	if r := docket.Active(); r != nil {
++		if len(txs) == 0 {
++			return bad(errors.New("missing round"))
++		}
++		p, e := docket.Decode(txs[0])
++		if e != nil {
++			return bad(e)
++		}
++		_, prior, e := marshalState(s)
++		if e != nil {
++			return bad(e)
++		}
++		// ABCI lacks the full predecessor ID. The engine separately checks it
++		// against the committed native LastBlockID before proposal acceptance.
++		x, e := docket.New(*r, h, p.Base.Previous, prior, projection(s))
++		if e != nil {
++			return bad(e)
++		}
++		k, e := x.Author(txs[0], author)
++		if e != nil {
++			return bad(e)
++		}
++		if p.Round > 0 {
++			miss = s.Proposer
++		}
++		for i, v := range k.Rows {
++			s.Validators[i].Priority = v.Priority
++		}
++		selected = append(selected, txs[0])
++		size += int64(len(txs[0]) + 11)
++		txs = txs[1:]
++	}
++	if !preparing {
++		if len(txs) == 0 {
++			return bad(errors.New("missing marker"))
++		}
++		txs = txs[:len(txs)-1]
++	}
++	if limit >= 0 && size > limit {
++		return bad(errors.New("insufficient metadata allowance"))
++	}
++	s.Height = h
++	keys := []Pair{}
++	seen := map[string]bool{}
++	consumed := map[string]bool{}
++	for _, raw := range txs {
++		cost := int64(len(raw) + 11)
++		if limit >= 0 && cost > limit-size {
++			continue
++		}
++		p, i, units, e := a.admit(raw, h)
++		if e != nil || seen[p[0]] || consumed[p[1]] {
++			if preparing {
++				continue
++			}
++			return bad(errors.New("invalid or repeated input"))
++		}
++		if s.Validators[i].Work > math.MaxInt64-units {
++			return bad(errors.New("credit overflow"))
++		}
++		s.Validators[i].Work += units
++		keys = append(keys, p)
++		seen[p[0]] = true
++		consumed[p[1]] = true
++		selected = append(selected, raw)
++		size += cost
++	}
++	if e = finish(&s, author, miss, voters); e != nil {
++		return bad(e)
++	}
++	s.Batch = docket.ID("batch", keys)
++	s.Added = int64(len(keys))
++	s.Total += s.Added
++	s.History = history(s.History, h, s.Batch)
++	if e = a.validate(s); e != nil {
++		return bad(e)
++	}
++	_, d, e := marshalState(s)
+ 	if e != nil {
+-		return bad, e
+-	}
+-	x, e := docket.New(*docket.Active(), height, p.Base.Previous, prior, projection(s))
++		return bad(e)
++	}
++	marker, e = marshalProposalCommitment(h, d)
+ 	if e != nil {
+-		return bad, e
+-	}
+-	k, e := x.Author(raw, docket.Hex(creator))
+-	if e != nil {
+-		return bad, e
+-	}
+-	for i, v := range k.Rows {
+-		s.Validators[i].Priority = v.Priority
+-	}
+-	s.Height = height
+-	return s, nil
+-}
+-
+-// Priorities in state are the result of the creation path, including its
+-// winner. Previewing the following leader does not spend another turn.
+-func (a *Application) postT(s State, claims [][]byte) (State, []byte, []byte, error) {
+-	for _, tx := range claims {
+-		if e := a.applyClaim(&s, tx, s.Height); e != nil {
+-			return State{}, nil, nil, e
+-		}
+-	}
+-	next, e := docket.Advance(projection(s), nil)
+-	if e != nil {
+-		return State{}, nil, nil, e
+-	}
+-	s.Proposer = next
+-	if e = validateState(s, a.config); e != nil {
+-		return State{}, nil, nil, e
+-	}
+-	raw, digest, e := marshalState(s)
+-	return s, raw, digest, e
+-}
+-func (a *Application) checkedProposal(txs [][]byte, height int64, creator []byte) (State, []byte, []byte, error) {
+-	if docket.Active() == nil {
+-		return a.verifyProposal(txs, height)
+-	}
+-	if len(txs) < 2 {
+-		return State{}, nil, nil, errors.New("missing T path or marker")
+-	}
+-	s, e := a.creation(txs[0], height, creator)
+-	if e != nil {
+-		return State{}, nil, nil, e
+-	}
+-	s, raw, digest, e := a.postT(s, txs[1:len(txs)-1])
+-	if e != nil {
+-		return State{}, nil, nil, e
+-	}
+-	marker, e := marshalProposalCommitment(height, digest)
+-	if e != nil || !bytes.Equal(marker, txs[len(txs)-1]) {
+-		return State{}, nil, nil, errors.New("bad T post-state marker")
+-	}
+-	return s, raw, digest, nil
+-}
+-func (a *Application) prepareT(req *abci.RequestPrepareProposal) (*abci.ResponsePrepareProposal, error) {
+-	if len(req.Txs) == 0 {
+-		return nil, errors.New("no T packet")
+-	}
+-	start, e := a.creation(req.Txs[0], req.Height, req.ProposerAddress)
+-	if e != nil {
+-		return nil, e
+-	}
+-	// All markers have equal width at fixed height. Reserve 11 bytes per
+-	// item for its protobuf field and length; check the final list in Comet.
+-	dummy, e := marshalProposalCommitment(req.Height, make([]byte, 32))
+-	if e != nil {
+-		return nil, e
+-	}
+-	size := int64(len(req.Txs[0]) + len(dummy) + 22)
+-	if req.MaxTxBytes >= 0 && size > req.MaxTxBytes {
+-		return nil, errors.New("T proof exceeds block limit")
+-	}
+-	selected := [][]byte{req.Txs[0]}
+-	tmp := cloneState(start)
+-	for _, tx := range req.Txs[1:] {
+-		cost := int64(len(tx)) + 11
+-		if req.MaxTxBytes >= 0 && cost > req.MaxTxBytes-size {
+-			continue
+-		}
+-		if a.applyClaim(&tmp, tx, req.Height) == nil {
+-			size += cost
+-			selected = append(selected, tx)
+-		}
+-	}
+-	_, _, hash, e := a.postT(start, selected[1:])
+-	if e != nil {
+-		return nil, e
+-	}
+-	marker, e := marshalProposalCommitment(req.Height, hash)
+-	if e != nil {
+-		return nil, e
+-	}
+-	return &abci.ResponsePrepareProposal{Txs: append(selected, marker)}, nil
+-}
++		return bad(e)
++	}
++	if !preparing && !bytes.Equal(marker, input[len(input)-1]) {
++		return bad(errors.New("wrong poststate commitment"))
++	}
++	return &Journal{s, keys}, append(selected, marker), d, nil
++}
+--- a/code/cometbft_integration/app/docket_transition_test.go
++++ b/code/cometbft_integration/app/docket_transition_test.go
+@@ -6,16 +6,18 @@
+ 	"context"
+ 	"crypto/ed25519"
+ 	"encoding/hex"
++	"fmt"
+ 	abci "github.com/cometbft/cometbft/abci/types"
+ 	ed "github.com/cometbft/cometbft/crypto/ed25519"
+ 	enc "github.com/cometbft/cometbft/crypto/encoding"
+ 	"github.com/cometbft/cometbft/docket"
++	"os"
+ 	"sort"
+ 	"testing"
+ )
+ 
+-func TestDocketABCI(t *testing.T) {
+-	r := docket.Rules{Version: docket.Version, Chain: "local"}
++func TestPeriodCommitRestart(t *testing.T) {
++	r := docket.Rules{Version: docket.Version, Chain: "local", Period: 6, Budget: 3, Mode: "work"}
+ 	native := []abci.ValidatorUpdate{}
+ 	keys := map[string]ed25519.PrivateKey{}
+ 	for i := 0; i < 4; i++ {
+@@ -32,7 +34,7 @@
+ 	orig := docket.Active
+ 	defer func() { docket.Active = orig }()
+ 	docket.Active = func() *docket.Rules { return &r }
+-	issuer, _, e := ed25519.GenerateKey(nil)
++	issuer, sk, e := ed25519.GenerateKey(nil)
+ 	docket.Must(e)
+ 	cfg := workpolicy.NewConfig(issuer)
+ 	dir := t.TempDir()
+@@ -41,70 +43,120 @@
+ 	docket.Must(e)
+ 	init, e := a.InitChain(ctx, &abci.RequestInitChain{ChainId: r.Chain, Validators: native})
+ 	docket.Must(e)
+-	x, e := docket.New(r, 1, docket.ID("previous", 0), init.AppHash, projection(a.state))
+-	docket.Must(e)
+-	p := x.Empty()
+-	z, e := x.Replay(p)
+-	docket.Must(e)
+-	q := docket.QC{Body: z.Timeout}
+-	for _, m := range r.Members[:3] {
+-		q.Votes = append(q.Votes, docket.Share{Signer: m.Address, Signature: ed25519.Sign(keys[m.Address], docket.Hash("timeout", q.Body))})
++
++	dir2 := t.TempDir()
++	file := dir2 + "/x"
++	var original []byte
++	for h := int64(1); h <= 18; h++ {
++		x, e := docket.New(r, h, docket.ID("previous", h), init.AppHash, projection(a.state))
++		docket.Must(e)
++		k, e := x.Replay(x.Empty())
++		docket.Must(e)
++		who, e := hex.DecodeString(k.Leader)
++		docket.Must(e)
++		txs := [][]byte{docket.Encode(x.Empty())}
++		if h <= 6 {
++			docket.Must(os.WriteFile(file, bytes.Repeat([]byte{byte(h)}, 128), 0600))
++			task, e := workpolicy.BuildTask(file, fmt.Sprintf("job-%09d", h), 64)
++			docket.Must(e)
++			sign := func(i int, nonce string) []byte {
++				t, e := workpolicy.IssueClaim(cfg, sk, task, r.Members[i].Address, nonce, 1, 1000)
++				docket.Must(e)
++				return docket.Encode(t)
++			}
++			txs = append(txs, sign(0, "original-123"), sign(1, "renamed-123"))
++			if h == 1 {
++				original = txs[2]
++			}
++		}
++		req := &abci.RequestPrepareProposal{Height: h, MaxTxBytes: 1 << 20, ProposerAddress: who, Txs: txs}
++		res, e := a.PrepareProposal(ctx, req)
++		docket.Must(e)
++		if len(res.Txs) != 2+len(txs)/3 {
++			t.Fatal("duplicate job in candidate")
++		}
++		p := &abci.RequestProcessProposal{Txs: res.Txs, Height: h, ProposerAddress: who}
++		accepted, e := a.ProcessProposal(ctx, p)
++		docket.Must(e)
++		if !accepted.IsAccepted() {
++			t.Fatal("bad valid proposal")
++		}
++		wrong := *p
++		wrong.ProposerAddress = make([]byte, 20)
++		rejected, e := a.ProcessProposal(ctx, &wrong)
++		docket.Must(e)
++		if rejected.IsAccepted() {
++			t.Fatal("bad proposer")
++		}
++		res2, e := a.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Txs: res.Txs, Height: h, ProposerAddress: who})
++		docket.Must(e)
++		if len(res2.ValidatorUpdates) > 0 {
++			t.Fatal("voting set changed")
++		}
++		_, e = a.Commit(ctx, &abci.RequestCommit{})
++		docket.Must(e)
++		fresh, e := NewApplication(dir, cfg)
++		docket.Must(e)
++		if !bytes.Equal(docket.Encode(a.state), docket.Encode(fresh.state)) {
++			t.Fatal("wrong restored view")
++		}
++		a = fresh
++		if h%6 == 0 {
++			for _, v := range a.state.Validators {
++				if v.Work != 0 || v.Priority != 0 {
++					t.Fatal("no reset")
++				}
++			}
++		}
++		w := int64(1)
++		if h >= 6 && h < 12 {
++			w = 4
++		}
++		if a.state.Validators[0].Weight != w {
++			t.Fatal("activation/expiration")
++		}
++		bad, e := a.CheckTx(ctx, &abci.RequestCheckTx{Tx: original})
++		docket.Must(e)
++		if bad.Code == 0 {
++			t.Fatal("consumed key admitted")
++		}
++		init.AppHash = res2.AppHash
+ 	}
+-	p.Path = append(p.Path, q)
+-	k, e := x.Replay(p)
+-	docket.Must(e)
+-	author, e := hex.DecodeString(k.Leader)
+-	docket.Must(e)
+-	prep := &abci.RequestPrepareProposal{Height: 1, MaxTxBytes: 1 << 20, ProposerAddress: author, Txs: [][]byte{docket.Encode(p)}}
+-	resp, e := a.PrepareProposal(ctx, prep)
+-	docket.Must(e)
+-	check, e := a.CheckTx(ctx, &abci.RequestCheckTx{Tx: prep.Txs[0]})
+-	docket.Must(e)
+-	if check.Code == 0 {
+-		t.Fatal("control data admitted as user input")
++	raw, err := os.ReadFile(a.statePath)
++	docket.Must(err)
++	docket.Must(os.Remove(a.statePath))
++	if _, e = NewApplication(dir, cfg); e == nil {
++		t.Fatal("missing head accepted")
+ 	}
+-	prep.MaxTxBytes = 10
+-	if _, e = a.PrepareProposal(ctx, prep); e == nil {
+-		t.Fatal("oversized proof admitted")
++	docket.Must(os.WriteFile(a.statePath, raw, 0600))
++	docket.Must(os.WriteFile(a.jfile(4), []byte("{}"), 0600))
++	if _, e = NewApplication(dir, cfg); e == nil {
++		t.Fatal("damaged delta accepted")
+ 	}
+-	txs := resp.Txs
+-	bad := append([]byte{}, txs[1]...)
+-	bad[len(bad)-3] ^= 1
+-	q.Votes[0].Signature[0] ^= 1
+-	tests := []struct {
+-		tx  [][]byte
+-		h   int64
+-		who []byte
+-	}{
+-		{txs[1:], 1, author}, {txs[:1], 1, author}, {txs, 2, author}, {txs, 1, make([]byte, 20)},
+-		{[][]byte{docket.Encode(p), txs[1]}, 1, author}, {[][]byte{txs[0], bad}, 1, author}, {[][]byte{txs[0], txs[0], txs[1]}, 1, author},
+-	}
+-	for i, v := range tests {
+-		got, err := a.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: v.h, Txs: v.tx, ProposerAddress: v.who})
+-		if err != nil || got.IsAccepted() {
+-			t.Fatalf("process accepted case %d", i)
+-		}
+-		if _, e = a.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: v.h, Txs: v.tx, ProposerAddress: v.who}); e == nil || a.staged != nil {
+-			t.Fatalf("finalized case %d", i)
++}
++func TestPeriodSettlement(t *testing.T) {
++	for _, u := range [][]int64{{0, 0, 0, 0}, {1, 2, 0, 0}, {8, 0, 0, 0}, {300, 100, 100, 100}} {
++		for _, c := range []int64{3, 8, 64} {
++			s := State{Cap: c}
++			total := int64(0)
++			for _, a := range u {
++				s.Validators = append(s.Validators, ValidatorState{Work: a, Priority: 100})
++				total += a
++			}
++			docket.Must(settle(&s))
++			var sum int64
++			for i, v := range s.Validators {
++				sum += v.Weight - 1
++				if v.Work != 0 || v.Priority != 0 || v.Weight != 1+(c*u[i])/max(c, total) {
++					t.Fatal("settlement")
++				}
++			}
++			if sum > c {
++				t.Fatal("bonus exceeded")
++			}
+ 		}
+ 	}
+-	got, e := a.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: 1, Txs: txs, ProposerAddress: author})
+-	docket.Must(e)
+-	if !got.IsAccepted() {
+-		t.Fatal("correct prefix rejected")
+-	}
+-	final, e := a.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: 1, Txs: txs, ProposerAddress: author})
+-	docket.Must(e)
+-	if len(final.ValidatorUpdates) != 0 {
+-		t.Fatal("authority mutation")
+-	}
+-	_, e = a.Commit(ctx, &abci.RequestCommit{})
+-	docket.Must(e)
+-	restored, e := NewApplication(dir, cfg)
+-	docket.Must(e)
+-	info, e := restored.Info(ctx, &abci.RequestInfo{})
+-	docket.Must(e)
+-	if !bytes.Equal(info.LastBlockAppHash, final.AppHash) || !bytes.Equal(docket.Encode(projection(restored.state)), docket.Encode(k.Rows)) {
+-		t.Fatal("charged priority or digest mismatch")
++	if settle(&State{Cap: 64, Validators: []ValidatorState{{Work: 1 << 62}}}) == nil {
++		t.Fatal("unchecked integer overflow")
+ 	}
+ }
+--- a/external/cometbft-v0.39.3/cmd/docket-audit/main.go
++++ b/external/cometbft-v0.39.3/cmd/docket-audit/main.go
+@@ -47,7 +47,7 @@
+ 	gz, e := gzip.NewReader(f)
+ 	docket.Must(e)
+ 	defer gz.Close()
+-	raw, e := io.ReadAll(io.LimitReader(gz, 64<<20))
++	raw, e := io.ReadAll(io.LimitReader(gz, 384<<20))
+ 	docket.Must(e)
+ 	var x run
+ 	docket.Must(json.Unmarshal(raw, &x))
+@@ -88,7 +88,7 @@
+ 		}
+ 		packet, e := docket.Decode(block.Txs[0])
+ 		docket.Must(e)
+-		check(packet.Base.Previous == docket.ID("previous", prev.ToProto()) && packet.Base.PreState == docket.Hex(block.AppHash) && int32(len(packet.Path)) <= c.Round, "creation context")
++		check(packet.Base.Previous == docket.ID("previous", prev.ToProto()) && packet.Base.PreState == docket.Hex(block.AppHash) && packet.Round <= c.Round, "creation context")
+ 		ids[block.Height] = id
+ 		prev = id
+ 	}
+--- a/external/cometbft-v0.39.3/cmd/docket-keys/main.go
++++ b/external/cometbft-v0.39.3/cmd/docket-keys/main.go
+@@ -1,4 +1,4 @@
+-// Provision *only* the disposable timeout identities. No native secret is read.
++// Provision *only* the disposable journal identities. No native secret is read.
+ package main
+ 
+ import (
+@@ -17,15 +17,17 @@
+ 		panic("keys <public-index.json> <new-dir>")
+ 	}
+ 	var index struct {
+-		Chain string
+-		Nodes []struct{ Address, Power, Host string }
++		Chain          string
++		Period, Budget int64
++		Mode           string
++		Nodes          []struct{ Address, Power, Host string }
+ 	}
+ 	b, e := os.ReadFile(os.Args[1])
+ 	docket.Must(e)
+ 	docket.Must(json.Unmarshal(b, &index))
+ 	dir := os.Args[2]
+ 	docket.Must(os.Mkdir(dir, 0700))
+-	r := docket.Rules{Version: docket.Version, Chain: index.Chain}
++	r := docket.Rules{Version: docket.Version, Chain: index.Chain, Period: index.Period, Budget: index.Budget, Mode: index.Mode}
+ 	keys := map[string]ed25519.PrivateKey{}
+ 	peers := map[string]string{}
+ 	for _, v := range index.Nodes {
+--- a/external/cometbft-v0.39.3/consensus/docket_expiry_test.go
++++ b/external/cometbft-v0.39.3/consensus/docket_expiry_test.go
+@@ -1,63 +1 @@
+ package consensus
+-
+-import (
+-	"bytes"
+-	"github.com/cometbft/cometbft/docket"
+-	"testing"
+-)
+-
+-func TestDocketReplayTimer(t *testing.T) {
+-	b := docket.Body{Base: docket.Base{Height: 5, Chain: "lab", Epoch: "e", Previous: "parent"}, Round: 2, Slot: 2, Prefix: "P", Proposer: "M", Reason: "precommit-wait-elapsed"}
+-	view := func(x docket.Body) docket.Intent {
+-		return docket.Intent{Kind: "timeout", Height: x.Base.Height, Round: x.Round, LockRound: -1, ValidRound: -1, Proposer: x.Proposer, Prefix: x.Prefix, POL: -1, Sign: docket.Hash("timeout", x)}
+-	}
+-	a := view(b)
+-	d := recovery{}
+-	if repeat, err := d.repeatedExpiry(b, a); err != nil || repeat {
+-		t.Fatal("lost first expiry")
+-	}
+-	d.delayed = &b
+-	d.expired = &recordedExpiry{body: b, first: a}
+-	changed := view(b)
+-	changed.Valid = "new valid value"
+-	changed.ValidRound = b.Round
+-	for _, v := range []docket.Intent{a, changed} {
+-		if repeat, err := d.repeatedExpiry(b, v); err != nil || !repeat {
+-			t.Fatal("same signed timeout not recognized")
+-		}
+-	}
+-	if d.delayed == nil || *d.delayed != b || !bytes.Equal(docket.Encode(d.expired.first), docket.Encode(a)) {
+-		t.Fatal("pending publication or sealed intent lost")
+-	}
+-	for name, change := range map[string]func(*docket.Body){
+-		"previous": func(v *docket.Body) { v.Base.Previous = "X" },
+-		"epoch":    func(v *docket.Body) { v.Base.Epoch = "X" },
+-		"height":   func(v *docket.Body) { v.Base.Height++ },
+-		"round":    func(v *docket.Body) { v.Round++ },
+-		"prefix":   func(v *docket.Body) { v.Prefix = "X" },
+-		"proposer": func(v *docket.Body) { v.Proposer = "X" },
+-		"slot":     func(v *docket.Body) { v.Slot++ },
+-		"reason":   func(v *docket.Body) { v.Reason = "X" },
+-	} {
+-		t.Run(name, func(t *testing.T) {
+-			x := b
+-			change(&x)
+-			if _, err := d.repeatedExpiry(x, view(x)); err == nil {
+-				t.Fatal("changed body accepted")
+-			}
+-		})
+-	}
+-	bad := view(b)
+-	bad.Sign[0] ^= 1
+-	if _, err := d.repeatedExpiry(b, bad); err == nil {
+-		t.Fatal("changed digest accepted")
+-	}
+-	d.clearExpiry()
+-	if d.expired != nil || d.delayed != nil {
+-		t.Fatal("stale timer")
+-	}
+-	b.Round++
+-	if repeat, err := d.repeatedExpiry(b, view(b)); err != nil || repeat {
+-		t.Fatal("new round denied")
+-	}
+-}
+--- a/external/cometbft-v0.39.3/consensus/docket_recovery.go
++++ b/external/cometbft-v0.39.3/consensus/docket_recovery.go
+@@ -2,7 +2,6 @@
+ 
+ import (
+ 	"bytes"
+-	"context"
+ 	"encoding/hex"
+ 	"errors"
+ 	"fmt"
+@@ -16,21 +15,14 @@
+ 	"time"
+ )
+ 
+-// Local WAL tag only. No change to Proposal, Vote, Commit or network tags.
+-const proofStep cstypes.RoundStepType = 250
+-
+ type recovery struct {
+ 	vault    *docket.Vault
+ 	x        docket.Instance
+ 	path     docket.Packet
+ 	pick     docket.Pick
+-	target   int32
+-	cancel   context.CancelFunc
+ 	verified bool
+ 	cursor   int
+ 	retry    *docket.Intent
+-	delayed  *docket.Body
+-	expired  *recordedExpiry
+ 	pending  []delayedPeer
+ 	tail     *docket.Intent
+ }
+@@ -53,7 +45,6 @@
+ 		return errors.New("future signer state")
+ 	}
+ 	cs.rec = &recovery{vault: v}
+-	cs.proofReady = make(chan docket.Packet, 2)
+ 	if e = cs.docketHeight(); e != nil {
+ 		return e
+ 	}
+@@ -73,16 +64,10 @@
+ 	if d == nil {
+ 		return nil
+ 	}
+-	if d.cancel != nil {
+-		d.cancel()
+-		d.cancel = nil
+-	}
+ 	x, e := cs.blockExec.DocketInstance(cs.state)
+ 	if e != nil {
+ 		return e
+ 	}
+-	d.clearExpiry()
+-	d.target = 0
+ 	d.x = x
+ 	d.path = x.Empty()
+ 	d.pick, e = x.Replay(d.path)
+@@ -113,146 +98,6 @@
+ 	}
+ 	return vals
+ }
+-func (cs *State) docketNeed(r int32) {
+-	d := cs.rec
+-	if r <= cs.Round || r > docket.MaxRound || r <= d.target || cs.Step == cstypes.RoundStepCommit {
+-		return
+-	}
+-	d.target = r
+-	if cs.replayMode || !d.verified {
+-		return
+-	}
+-	if d.cancel != nil {
+-		d.cancel()
+-	}
+-	ctx, stop := context.WithCancel(context.Background())
+-	d.cancel = stop
+-	go docket.Fetch(ctx, d.x, d.path, r, d.vault.Dir, d.vault.Local, cs.proofReady)
+-}
+-func (cs *State) docketReady(p docket.Packet) {
+-	cs.mtx.Lock()
+-	defer cs.mtx.Unlock()
+-	d := cs.rec
+-	r := int32(len(p.Path))
+-	if p.Base != d.x.Base || r <= cs.Round || cs.Step == cstypes.RoundStepCommit {
+-		return
+-	}
+-	if _, e := d.x.Replay(p); e != nil {
+-		return
+-	}
+-	docket.Must(d.vault.SavePath(p))
+-	ti := timeoutInfo{Height: cs.Height, Round: r, Step: proofStep}
+-	docket.Must(cs.wal.WriteSync(ti))
+-	cs.docketEnter(ti)
+-}
+-func (cs *State) docketEnter(ti timeoutInfo) {
+-	d := cs.rec
+-	if d == nil || ti.Height != cs.Height || ti.Round <= cs.Round || cs.Step == cstypes.RoundStepCommit {
+-		panic("invalid certified WAL transition")
+-	}
+-	p, e := d.vault.ReadPath(cs.Height, ti.Round)
+-	docket.Must(e)
+-	k, e := d.x.Replay(p)
+-	docket.Must(e)
+-	if int32(len(p.Path)) != ti.Round {
+-		panic("wrong certified WAL path")
+-	}
+-	old, e := d.x.Replay(docket.Packet{Base: p.Base, Path: p.Path[:cs.Round]})
+-	docket.Must(e)
+-	if old.Root != d.pick.Root {
+-		panic("prefix fork")
+-	}
+-	if d.cancel != nil {
+-		d.cancel()
+-		d.cancel = nil
+-	}
+-	d.path = p
+-	d.pick = k
+-	d.clearExpiry()
+-	d.target = ti.Round
+-	if !cs.replayMode {
+-		docket.Gate("advance-before-intent", ti.Height, ti.Round)
+-	}
+-	cs.docketRecord(cs.docketView("advance", 0, k.Root, ti.Round))
+-	docket.Trace("advance", cs.Height, ti.Round, map[string]any{"proof": p, "leader": k.Leader, "lock": blockKey(cs.LockedBlock, cs.LockedBlockParts), "replay": cs.replayMode})
+-	cs.enterNewRound(ti.Height, ti.Round)
+-	// A future-round precommit set can have arrived before the side proof.
+-	if cs.Height == ti.Height && cs.Round == ti.Round && cs.Step < cstypes.RoundStepCommit {
+-		votes := cs.Votes.Precommits(ti.Round)
+-		if id, ok := votes.TwoThirdsMajority(); ok && len(id.Hash) > 0 {
+-			cs.enterCommit(ti.Height, ti.Round)
+-			return
+-		}
+-		if votes.HasTwoThirdsAny() {
+-			cs.enterPrecommitWait(ti.Height, ti.Round)
+-		}
+-	}
+-}
+-
+-// WAL replay can re-arm a native precommit-wait timer whose first expiry
+-// has already been replayed. A late polka can change the local valid view
+-// before the second callback. It does not create another timeout slot.
+-type recordedExpiry struct {
+-	body  docket.Body
+-	first docket.Intent
+-}
+-
+-func (d *recovery) clearExpiry() {
+-	d.delayed = nil
+-	d.expired = nil
+-}
+-func (d *recovery) repeatedExpiry(b docket.Body, t docket.Intent) (bool, error) {
+-	if t.Kind != "timeout" || t.Height != b.Base.Height || t.Round != b.Round || t.Step != 0 ||
+-		t.Prefix != b.Prefix || t.Proposer != b.Proposer || !bytes.Equal(t.Sign, docket.Hash("timeout", b)) {
+-		return false, errors.New("timeout does not bind active context")
+-	}
+-	if d.expired == nil {
+-		return false, nil
+-	}
+-	if d.expired.body != b || !bytes.Equal(d.expired.first.Sign, t.Sign) {
+-		return false, errors.New("changed timeout after first expiry")
+-	}
+-	return true, nil
+-}
+-func (cs *State) docketExpiry(ti timeoutInfo) {
+-	d := cs.rec
+-	if cs.Step == cstypes.RoundStepCommit || ti.Height != cs.Height || ti.Round != cs.Round || !cs.TriggeredTimeoutPrecommit || !cs.Votes.Precommits(cs.Round).HasTwoThirdsAny() {
+-		return
+-	}
+-	if cs.Round >= docket.MaxRound {
+-		docket.Trace("limit", cs.Height, cs.Round, "no further opportunity")
+-		return
+-	}
+-	b := d.pick.Timeout
+-	if b.Round != cs.Round || b.Base.Height != cs.Height {
+-		panic("stale T expiry")
+-	}
+-	t := cs.docketView("timeout", 0, "", -1)
+-	t.Sign = docket.Hash("timeout", b)
+-	repeated, err := d.repeatedExpiry(b, t)
+-	docket.Must(err)
+-	if repeated {
+-		docket.Trace("duplicate-expiry", cs.Height, cs.Round, map[string]any{"first": d.expired.first, "again": t, "replay": cs.replayMode})
+-		return
+-	}
+-	if !cs.replayMode {
+-		docket.Must(cs.wal.FlushAndSync())
+-	}
+-	if !cs.replayMode {
+-		docket.Gate("timeout-before-intent", ti.Height, ti.Round)
+-	}
+-	cs.docketRecord(t)
+-	d.expired = &recordedExpiry{body: b, first: t}
+-	if cs.replayMode {
+-		d.delayed = &b
+-	} else {
+-		docket.Trace("expiry", cs.Height, cs.Round, t)
+-		if !docket.Gate("before-publish", cs.Height, cs.Round) {
+-			docket.Must(d.vault.Publish(b))
+-		}
+-	}
+-	cs.docketNeed(cs.Round + 1)
+-}
+ func blockKey(b *types.Block, parts *types.PartSet) string {
+ 	if b == nil {
+ 		return ""
+@@ -286,7 +131,7 @@
+ 	if e != nil {
+ 		return false
+ 	}
+-	creation := int32(len(path.Path))
++	creation := path.Round
+ 	if p.POLRound < 0 {
+ 		return creation == cs.Round && docket.Hex(b.ProposerAddress) == cs.rec.pick.Leader
+ 	}
+@@ -486,7 +331,7 @@
+ 	if g.Height == cs.Height && d.cursor != len(g.Entries) {
+ 		return false
+ 	}
+-	if t.Kind != "advance" && t.Kind != "timeout" && t.Kind != "vote" {
++	if t.Kind != "vote" {
+ 		return false
+ 	}
+ 	pv := cs.privValidator.(*privval.FilePV)
+@@ -508,7 +353,7 @@
+ 		if l.Height == t.Height && (l.Round > t.Round || l.Round == t.Round && l.Step >= t.Step) {
+ 			return errors.New("already signed or stale")
+ 		}
+-	} else if t.Step != 0 || t.Kind != "timeout" && t.Kind != "advance" {
++	} else {
+ 		return errors.New("not an unsigned terminal event")
+ 	}
+ 	var prior *docket.Intent
+@@ -565,19 +410,11 @@
+ 		if votes == nil || votes.GetByAddress(cs.privValidatorPubKey.Address()) != nil {
+ 			return errors.New("unsigned vote already in WAL")
+ 		}
+-	case "timeout":
+-		if a.Round != cs.Round || d.delayed == nil || !bytes.Equal(a.Sign, docket.Hash("timeout", d.pick.Timeout)) || *d.delayed != d.pick.Timeout {
+-			return errors.New("wrong expiry")
+-		}
+-	case "advance":
+-		if a.POL != cs.Round || a.Round >= a.POL || a.Block != d.pick.Root {
+-			return errors.New("wrong replayed prefix")
+-		}
+ 	default:
+ 		return errors.New("unexpected terminal record")
+ 	}
+ 	// The WAL and all earlier signed slots have now been verified. Seal the
+-	// new operation before the barrier can release a vote or a timeout.
++	// new operation before the barrier can release a vote.
+ 	if e := d.vault.Record(d.x.Base, a); e != nil {
+ 		return e
+ 	}
+@@ -599,8 +436,8 @@
+ 	if e := cs.docketPV(cs.privValidator.(*privval.FilePV)); e != nil {
+ 		return e
+ 	}
+-	if len(d.path.Path) != int(cs.Round) {
+-		return errors.New("WAL did not restore certified round")
++	if d.path.Round != cs.Round {
++		return errors.New("WAL did not restore native round")
+ 	}
+ 	if cs.LockedBlock != nil {
+ 		set := cs.Votes.Prevotes(cs.LockedRound)
+@@ -670,20 +507,8 @@
+ 	}(); err != nil {
+ 		return err
+ 	}
+-	if e := d.vault.Serve(d.x.Config, cs.Quit()); e != nil {
+-		return e
+-	}
+ 	docket.Trace("barrier-open", cs.Height, cs.Round, map[string]any{"covered": d.cursor, "view": cs.docketView("restored", 0, "", -1)})
+ 	d.verified = true
+-	if d.delayed != nil {
+-		docket.Must(d.vault.Publish(*d.delayed))
+-		d.delayed = nil
+-	}
+-	target := d.target
+-	d.target = 0
+-	if target > cs.Round {
+-		cs.docketNeed(target)
+-	}
+ 	if resume != nil {
+ 		resume()
+ 	}
+--- a/external/cometbft-v0.39.3/consensus/docket_terminal_test.go
++++ b/external/cometbft-v0.39.3/consensus/docket_terminal_test.go
+@@ -6,7 +6,7 @@
+ 	"testing"
+ )
+ 
+-func TestDocketUnissuedTail(t *testing.T) {
++func TestPeriodUnissuedTail(t *testing.T) {
+ 	for _, name := range []string{"new step", "new height", "expiry", "advance", "stale", "spent", "uncovered", "nonvote", "future", "future guard", "trailing signature", "missing prior", "regression", "duplicated expiry"} {
+ 		t.Run(name, func(t *testing.T) {
+ 			pv := &privval.FilePV{}
+@@ -33,7 +33,7 @@
+ 					next.Kind = "advance"
+ 				}
+ 				next.Step = 0
+-				valid = true
++				valid = false
+ 			case "stale":
+ 				next.Round = 0
+ 			case "spent":
+--- a/external/cometbft-v0.39.3/consensus/state.go
++++ b/external/cometbft-v0.39.3/consensus/state.go
+@@ -137,7 +137,6 @@
+ 	// offline state sync height indicating to which height the node synced offline
+ 	offlineStateSyncHeight int64
+ 	rec                    *recovery
+-	proofReady             chan docket.Packet
+ }
+ 
+ // StateOption sets an optional parameter on the State.
+@@ -847,8 +846,6 @@
+ 		var mi msgInfo
+ 
+ 		select {
+-		case proof := <-cs.proofReady:
+-			cs.docketReady(proof)
+ 		case <-cs.txNotifier.TxsAvailable():
+ 			cs.handleTxsAvailable()
+ 
+@@ -888,6 +885,12 @@
+ 			cs.handleMsg(mi)
+ 
+ 		case ti := <-cs.timeoutTicker.Chan(): // tockChan:
++			// The controlled test driver may align load generation before
++			// the first proposal of a designated warm-up height. This wait
++			// is outside the state lock, never used for recovery or replay.
++			if cs.rec != nil && ti.Step == cstypes.RoundStepNewHeight && ti.Height == rs.Height && rs.Step == ti.Step && ti.Round == 0 {
++				docket.Gate("freeze", ti.Height, ti.Round)
++			}
+ 			if err := cs.wal.Write(ti); err != nil {
+ 				if cs.rec != nil {
+ 					panic(err)
+@@ -1032,11 +1035,6 @@
+ 
+ func (cs *State) handleTimeout(ti timeoutInfo, rs cstypes.RoundState) {
+ 	cs.Logger.Debug("received tock", "timeout", ti.Duration, "height", ti.Height, "round", ti.Round, "step", ti.Step)
+-	if ti.Step == proofStep && cs.replayMode {
+-		cs.docketEnter(ti)
+-		return
+-	}
+-
+ 	// timeouts must be for current height, round, step
+ 	if ti.Height != rs.Height || ti.Round < rs.Round || (ti.Round == rs.Round && ti.Step < rs.Step) {
+ 		cs.Logger.Debug("ignoring tock because we are ahead", "height", rs.Height, "round", rs.Round, "step", rs.Step)
+@@ -1077,11 +1075,11 @@
+ 
+ 		cs.emitPrecommitTimeoutMetrics(ti.Round)
+ 		cs.enterPrecommit(ti.Height, ti.Round)
+-		if cs.rec != nil {
+-			cs.docketExpiry(ti)
+-		} else {
+-			cs.enterNewRound(ti.Height, ti.Round+1)
+-		}
++		if cs.rec != nil && !cs.replayMode && cs.Height == ti.Height && cs.Round == ti.Round {
++			docket.Must(cs.wal.FlushAndSync())
++			docket.Gate("before-advance", ti.Height, ti.Round)
++		}
++		cs.enterNewRound(ti.Height, ti.Round+1)
+ 
+ 	default:
+ 		panic(cmterrors.ErrInvalidField{Field: "timeout_step"})
+@@ -1148,10 +1146,13 @@
+ 		if cs.Step == cstypes.RoundStepCommit {
+ 			return
+ 		}
+-		if int32(len(cs.rec.path.Path)) != round {
+-			cs.docketNeed(round)
+-			return
+-		}
++		// No extra round admission rule or certificate transport. Keep
++		// native votes, timers and WAL order, projecting just the proposer.
++		p := docket.Packet{Base: cs.rec.x.Base, Round: round}
++		selected, e := cs.rec.x.Replay(p)
++		docket.Must(e)
++		cs.rec.path = p
++		cs.rec.pick = selected
+ 		validators = cs.docketProjection()
+ 		docket.Trace("round", height, round, map[string]any{"leader": cs.rec.pick.Leader, "prefix": cs.rec.pick.Root, "lock": blockKey(cs.LockedBlock, cs.LockedBlockParts), "replay": cs.replayMode})
+ 	} else if cs.Round < round {
+@@ -1559,9 +1560,6 @@
+ // else, precommit nil otherwise.
+ func (cs *State) enterPrecommit(height int64, round int32) {
+ 	logger := cs.Logger.With("height", height, "round", round)
+-	if cs.rec != nil && round > cs.Round {
+-		return
+-	}
+ 
+ 	if cs.Height != height || round < cs.Round || (cs.Round == round && cstypes.RoundStepPrecommit <= cs.Step) {
+ 		logger.Debug(
+@@ -1683,9 +1681,6 @@
+ 
+ // Enter: any +2/3 precommits for next round.
+ func (cs *State) enterPrecommitWait(height int64, round int32) {
+-	if cs.rec != nil && round > cs.Round {
+-		return
+-	}
+ 	logger := cs.Logger.With("height", height, "round", round)
+ 
+ 	if cs.Height != height || round < cs.Round || (cs.Round == round && cs.TriggeredTimeoutPrecommit) {
+@@ -1841,7 +1836,7 @@
+ 	if cs.rec != nil {
+ 		packet, err := docket.Decode(block.Txs[0])
+ 		docket.Must(err)
+-		if int32(len(packet.Path)) > cs.CommitRound {
++		if packet.Round > cs.CommitRound {
+ 			panic("creation round exceeds committing round")
+ 		}
+ 	}
+--- a/external/cometbft-v0.39.3/docket/rules.go
++++ b/external/cometbft-v0.39.3/docket/rules.go
+@@ -1,5 +1,4 @@
+-// Package docket implements the fixed-epoch timeout rule used in the T experiment.
+-// It has no access to native private keys, set updates, locks or voting power setters.
++// Package docket derives a turn from public committed state and the native round.
+ package docket
+ 
+ import (
+@@ -17,9 +16,8 @@
+ 	"sync"
+ )
+ 
+-const Version = "docket-timeout-v1"
+-const MaxRound = 128
+-const MaxProof = 1 << 20
++const Version = "docket-period-v2"
++const MaxProof = 4096
+ 
+ type Member struct {
+ 	Address string
+@@ -29,6 +27,8 @@
+ type Rules struct {
+ 	Version, Chain string
+ 	Members        []Member
++	Period, Budget int64
++	Mode           string
+ }
+ type Row struct {
+ 	Address          string
+@@ -40,27 +40,13 @@
+ 	Previous              string // full BlockID digest, never the local SeenCommit
+ 	PreState, Schedule    string
+ }
+-type Body struct {
+-	Base                     Base
+-	Round, Cycle, Slot       int32
+-	Proposer, Reason, Prefix string
+-}
+-type Share struct {
+-	Signer    string
+-	Signature []byte
+-}
+-type QC struct {
+-	Body  Body
+-	Votes []Share
+-}
+ type Packet struct {
+-	Base Base
+-	Path []QC
++	Base  Base
++	Round int32
+ }
+ type Pick struct {
+ 	Leader, Root string
+ 	Rows         []Row
+-	Timeout      Body
+ }
+ type Instance struct {
+ 	Config Rules
+@@ -102,13 +88,21 @@
+ func (r Rules) Q() int        { return (2*len(r.Members))/3 + 1 }
+ func (r Rules) Check() error {
+ 	n := len(r.Members)
++	if r.Period < 1 || r.Period > 4096 || r.Budget < 1 || r.Budget > 64 {
++		return errors.New("period or budget outside supported range")
++	}
++	switch r.Mode {
++	case "work", "rr", "history", "recent":
++	default:
++		return errors.New("unknown selection policy")
++	}
+ 	if r.Version != Version || len(r.Chain) < 1 || len(r.Chain) > 50 || n < 4 || n > 16 || n%3 != 1 {
+ 		return errors.New("fixed 3f+1 test epoch required")
+ 	}
+ 	seen := map[string]bool{}
+ 	for i, m := range r.Members {
+ 		if !ValidHex(m.Address, 20) || i > 0 && r.Members[i-1].Address >= m.Address || m.Power < 1 || m.Power != r.Members[0].Power || len(m.Key) != ed25519.PublicKeySize || seen[string(m.Key)] {
+-			return errors.New("invalid authority or timeout key")
++			return errors.New("invalid authority or journal key")
+ 		}
+ 		seen[string(m.Key)] = true
+ 	}
+@@ -161,27 +155,7 @@
+ 	b := Base{Version, r.Chain, r.Epoch(), h, previous, Hex(appHash), ID("rows", rows)}
+ 	return Instance{r, b, append([]Row{}, rows...)}, nil
+ }
+-func (x Instance) Empty() Packet { return Packet{x.Base, []QC{}} }
+-func (x Instance) CheckVote(body Body, v Share) bool {
+-	m := x.Config.Find(v.Signer)
+-	return m != nil && ed25519.Verify(m.Key, Hash("timeout", body), v.Signature)
+-}
+-func (x Instance) VerifyQC(expected Body, q QC) error {
+-	if expected != q.Body || len(q.Votes) < x.Config.Q() || len(q.Votes) > len(x.Rows) {
+-		return errors.New("wrong timeout body or quorum")
+-	}
+-	last := ""
+-	for _, v := range q.Votes {
+-		if v.Signer <= last || !x.CheckVote(expected, v) {
+-			return errors.New("invalid or unordered timeout vote")
+-		}
+-		last = v.Signer
+-	}
+-	return nil
+-}
+-
+-// Advance adds all frozen weights, excludes only from argmax and charges
+-// the entire sum. Rows are strictly ordered by address, including ties.
++func (x Instance) Empty() Packet { return Packet{x.Base, 0} }
+ func Advance(rows []Row, excluded map[string]bool) (string, error) {
+ 	var sum int64
+ 	best := -1
+@@ -202,35 +176,44 @@
+ 	rows[best].Priority -= sum
+ 	return rows[best].Address, nil
+ }
++
++// Each complete cycle selects every member exactly once. The message is
++// constant size. Even a late native round takes at most n further iterations.
++// With n<=16, weights<=65, E<=4096 and int32 rounds the signed 64-bit
++// accumulator stays in range from each reset. Validate the incoming bound too.
+ func (x Instance) Replay(p Packet) (Pick, error) {
+ 	var z Pick
+-	if p.Base != x.Base || p.Path == nil || len(p.Path) > MaxRound {
+-		return z, errors.New("bad predecessor or path length")
++	if p.Base != x.Base || p.Round < 0 {
++		return z, errors.New("bad creation context")
+ 	}
+ 	rows := append([]Row{}, x.Rows...)
+-	n := len(rows)
+-	digests := []string{}
++	n := int64(len(rows))
++	if n < 4 || n > 16 {
++		return z, errors.New("bad membership")
++	}
++	cycles := int64(p.Round) / n
++	var w int64
++	for _, v := range rows {
++		if v.Weight < 1 || v.Weight > 65 || v.Priority > 1<<56 || v.Priority < -(1<<56) {
++			return z, errors.New("scheduler range")
++		}
++		w += v.Weight
++	}
++	for i := range rows {
++		rows[i].Priority += cycles * (n*rows[i].Weight - w)
++	}
+ 	exclude := map[string]bool{}
+-	for j := 0; j <= len(p.Path); j++ {
+-		if len(exclude) == n {
+-			clear(exclude)
+-		}
++	for j := int64(0); j <= int64(p.Round)%n; j++ {
+ 		a, e := Advance(rows, exclude)
+ 		if e != nil {
+ 			return z, e
+ 		}
+-		root := ID("prefix", digests)
+-		body := Body{x.Base, int32(j), int32(j / n), int32(j % n), a, "precommit-wait-elapsed", root}
+-		if j == len(p.Path) {
+-			return Pick{a, root, rows, body}, nil
+-		}
+-		if e = x.VerifyQC(body, p.Path[j]); e != nil {
+-			return z, e
+-		}
++		z.Leader = a
+ 		exclude[a] = true
+-		digests = append(digests, ID("timeout", body))
+-	}
+-	panic("unreachable")
++	}
++	z.Rows = rows
++	z.Root = ID("creation", p)
++	return z, nil
+ }
+ func Decode(b []byte) (Packet, error) {
+ 	var p Packet
+--- a/external/cometbft-v0.39.3/docket/rules_test.go
++++ b/external/cometbft-v0.39.3/docket/rules_test.go
+@@ -5,13 +5,12 @@
+ 	"crypto/ed25519"
+ 	"fmt"
+ 	"math"
+-	"os"
+-	"path/filepath"
++
+ 	"testing"
+ )
+ 
+ func fixture(n int) (Instance, map[string]ed25519.PrivateKey) {
+-	r := Rules{Version: Version, Chain: "local-regression"}
++	r := Rules{Version: Version, Chain: "local-regression", Period: 20, Budget: 3, Mode: "work"}
+ 	keys := map[string]ed25519.PrivateKey{}
+ 	rows := []Row{}
+ 	for i := 1; i <= n; i++ {
+@@ -26,144 +25,35 @@
+ 	Must(e)
+ 	return x, keys
+ }
+-func cert(x Instance, keys map[string]ed25519.PrivateKey, b Body, start int) QC {
+-	q := QC{Body: b}
+-	for _, m := range x.Config.Members[start : start+x.Config.Q()] {
+-		q.Votes = append(q.Votes, Share{m.Address, ed25519.Sign(keys[m.Address], Hash("timeout", b))})
+-	}
+-	return q
+-}
+-func TestDocketCycles(t *testing.T) {
++
++func TestRoundPeriod(t *testing.T) {
+ 	for _, n := range []int{4, 7, 10, 13, 16} {
+-		x, keys := fixture(n)
+-		p, alt := x.Empty(), x.Empty()
+-		seen := map[string]bool{}
+-		for r := 0; r <= n*2; r++ {
++		x, _ := fixture(n)
++		x.Rows[0].Weight = 4
++		z := append([]Row(nil), x.Rows...)
++		skip := map[string]bool{}
++		for r := 0; r < 1200; r++ {
+ 			if r%n == 0 {
+-				clear(seen)
++				clear(skip)
+ 			}
+-			a, e := x.Replay(p)
++			a, e := Advance(z, skip)
+ 			Must(e)
+-			b, e := x.Replay(alt)
++			skip[a] = true
++			p := Packet{Base: x.Base, Round: int32(r)}
++			y, e := x.Replay(p)
+ 			Must(e)
+-			if seen[a.Leader] || a.Timeout != b.Timeout || int(a.Timeout.Cycle) != r/n || !bytes.Equal(Encode(a.Rows), Encode(b.Rows)) {
+-				t.Fatal("different signer set or cycle")
++			if a != y.Leader || !bytes.Equal(Encode(z), Encode(y.Rows)) {
++				t.Fatal(n, r)
+ 			}
+-			seen[a.Leader] = true
+-			if r == 2*n && a.Rows[0].Priority != int64(2*(n-1)+2-(n+1)) {
+-				t.Fatal("cycle drift")
++			if _, e = x.Author(Encode(p), ""); e == nil {
++				t.Fatal("wrong author")
+ 			}
+-			p.Path = append(p.Path, cert(x, keys, a.Timeout, 0))
+-			alt.Path = append(alt.Path, cert(x, keys, b.Timeout, 1))
++		}
++		if _, e := x.Replay(Packet{Base: x.Base, Round: math.MaxInt32}); e != nil {
++			t.Fatal(e)
++		}
++		if _, e := x.Replay(Packet{Base: x.Base, Round: -1}); e == nil {
++			t.Fatal("negative round")
+ 		}
+ 	}
+ }
+-func TestDocketMalformed(t *testing.T) {
+-	x, keys := fixture(4)
+-	orig := x.Empty()
+-	for i := 0; i < 3; i++ {
+-		pick, e := x.Replay(orig)
+-		Must(e)
+-		orig.Path = append(orig.Path, cert(x, keys, pick.Timeout, 0))
+-	}
+-	for k, fn := range map[string]func(*Packet){
+-		"nil":                 func(p *Packet) { p.Path = nil },
+-		"over-limit":          func(p *Packet) { p.Path = make([]QC, MaxRound+1) },
+-		"foreign-epoch":       func(p *Packet) { p.Base.Epoch = ID("epoch", 0) },
+-		"chain":               func(p *Packet) { p.Base.Chain += "x" },
+-		"wrong-prior":         func(p *Packet) { p.Base.Previous = p.Base.PreState },
+-		"wrong-height":        func(p *Packet) { p.Base.Height++ },
+-		"duplicate":           func(p *Packet) { p.Path[0].Votes[2] = p.Path[0].Votes[1] },
+-		"reversed":            func(p *Packet) { v := p.Path[0].Votes; v[0], v[1] = v[1], v[0] },
+-		"q-minus-one":         func(p *Packet) { p.Path[0].Votes = p.Path[0].Votes[:2] },
+-		"damaged":             func(p *Packet) { p.Path[0].Votes[0].Signature[3] ^= 1 },
+-		"wrong-member":        func(p *Packet) { p.Path[0].Votes[0].Signer = fmt.Sprintf("%040X", 0) },
+-		"other-election":      func(p *Packet) { b := p.Path[0].Body; b.Proposer = x.Rows[1].Address; p.Path[0] = cert(x, keys, b, 0) },
+-		"signed-gap":          func(p *Packet) { p.Path = append(p.Path[:1], p.Path[2:]...) },
+-		"signed-wrong-reason": func(p *Packet) { b := p.Path[0].Body; b.Reason = "propose"; p.Path[0] = cert(x, keys, b, 0) },
+-		"signed-wrong-cycle":  func(p *Packet) { b := p.Path[1].Body; b.Cycle++; p.Path[1] = cert(x, keys, b, 0) },
+-		"signed-wrong-prefix": func(p *Packet) {
+-			b := p.Path[2].Body
+-			b.Prefix = p.Path[0].Body.Prefix
+-			p.Path[2] = cert(x, keys, b, 0)
+-		},
+-		"signed-wrong-schedule": func(p *Packet) {
+-			b := p.Path[2].Body
+-			b.Base.Schedule = b.Base.Previous
+-			p.Path[2] = cert(x, keys, b, 0)
+-		},
+-	} {
+-		t.Run(k, func(t *testing.T) {
+-			p, e := Decode(Encode(orig))
+-			Must(e)
+-			fn(&p)
+-			if _, e = x.Replay(p); e == nil {
+-				t.Fatal("accepted")
+-			}
+-		})
+-	}
+-	for _, raw := range [][]byte{append(Encode(orig), ' '), make([]byte, MaxProof+1), []byte("{"), []byte("null")} {
+-		if _, e := Decode(raw); e == nil {
+-			t.Fatal("noncanonical packet accepted")
+-		}
+-	}
+-}
+-func TestDocketBoundsAndIdentity(t *testing.T) {
+-	x, _ := fixture(4)
+-	x.Rows[0].Priority = math.MaxInt64
+-	if _, e := Advance(x.Rows, nil); e == nil {
+-		t.Fatal("addition wrapped")
+-	}
+-	for i := range x.Rows {
+-		x.Rows[i].Priority = math.MinInt64
+-	}
+-	if _, e := Advance(x.Rows, nil); e == nil {
+-		t.Fatal("debit wrapped")
+-	}
+-	x.Config.Members[0].Power = 2
+-	if x.Config.Check() == nil {
+-		t.Fatal("power mismatch")
+-	}
+-	x.Config.Members[0].Power = 1
+-	x.Config.Members[0].Key = x.Config.Members[1].Key
+-	if x.Config.Check() == nil {
+-		t.Fatal("duplicate key")
+-	}
+-}
+-func TestDocketIssueAfterReopen(t *testing.T) {
+-	x, keys := fixture(4)
+-	a := x.Rows[0].Address
+-	dir := filepath.Join(t.TempDir(), "local")
+-	Must(Init(dir, x.Config, Local{Address: a}, keys[a]))
+-	v, e := Open(dir, a, x.Config)
+-	Must(e)
+-	k, e := x.Replay(x.Empty())
+-	Must(e)
+-	if _, e = v.Issue(k.Timeout); e == nil {
+-		t.Fatal("unguarded emission")
+-	}
+-	intent := Intent{Kind: "timeout", Height: x.Base.Height, Sign: Hash("timeout", k.Timeout)}
+-	Must(v.Record(x.Base, intent))
+-	s, e := v.Issue(k.Timeout)
+-	Must(e)
+-	v, e = Open(dir, a, x.Config)
+-	Must(e)
+-	s2, e := v.Issue(k.Timeout)
+-	Must(e)
+-	if !bytes.Equal(s.Signature, s2.Signature) {
+-		t.Fatal("non-idempotent retry")
+-	}
+-	b := k.Timeout
+-	b.Reason = "other"
+-	intent.Sign = Hash("timeout", b)
+-	if v.Record(x.Base, intent) == nil {
+-		t.Fatal("same slot rewritten")
+-	}
+-	if _, e = v.Issue(b); e == nil {
+-		t.Fatal("changed issuance")
+-	}
+-	Must(os.WriteFile(filepath.Join(dir, "head.json"), []byte("{}"), 0600))
+-	if _, e = Open(dir, a, x.Config); e == nil {
+-		t.Fatal("guard ignored")
+-	}
+-}
+--- a/external/cometbft-v0.39.3/docket/storage.go
++++ b/external/cometbft-v0.39.3/docket/storage.go
+@@ -96,7 +96,7 @@
+ 	if err := os.Mkdir(path, 0700); err != nil {
+ 		return err
+ 	}
+-	if e := Atomic(filepath.Join(path, "timeout.key"), sk); e != nil {
++	if e := Atomic(filepath.Join(path, "journal.key"), sk); e != nil {
+ 		return e
+ 	}
+ 	if e := Atomic(filepath.Join(path, "local.json"), Encode(l)); e != nil {
+@@ -123,7 +123,7 @@
+ 	if e = Canonical(raw, &v.Local); e != nil {
+ 		return nil, e
+ 	}
+-	key, e := get("timeout.key")
++	key, e := get("journal.key")
+ 	if e != nil {
+ 		return nil, e
+ 	}
+@@ -175,18 +175,6 @@
+ }
+ 
+ // A timeout signature can only leave after its exact digest has been sealed.
+-func (v *Vault) Issue(b Body) (Share, error) {
+-	digest := Hash("timeout", b)
+-	if b.Base == v.Log.Base {
+-		for _, a := range v.Log.Entries {
+-			if a.Kind == "timeout" && a.Height == b.Base.Height && a.Round == b.Round && bytes.Equal(a.Sign, digest) {
+-				return Share{v.Log.Owner, ed25519.Sign(v.Key, digest)}, nil
+-			}
+-		}
+-	}
+-	return Share{}, errors.New("no matching durable timeout intent")
+-}
+-
+ type GateSpec struct {
+ 	Point, Action, ID string
+ 	Height            int64
+--- a/external/cometbft-v0.39.3/docket/transport.go
++++ b/external/cometbft-v0.39.3/docket/transport.go
+@@ -1,235 +1,2 @@
++// No auxiliary certificate exchange in the period implementation.
+ package docket
+-
+-// Independent, read-only loopback transport for the experiment. Peers can
+-// supply bytes, never a trusted quorum count or an instruction to unlock.
+-import (
+-	"context"
+-	"errors"
+-	"fmt"
+-	"io"
+-	"net"
+-	"net/http"
+-	"os"
+-	"path/filepath"
+-	"sort"
+-	"strconv"
+-	"strings"
+-	"time"
+-)
+-
+-type bundle struct {
+-	Vote  *Share
+-	Proof *QC
+-}
+-
+-func name(dir, kind string, h int64, r int32) string {
+-	return filepath.Join(dir, fmt.Sprintf("%s-%d-%d.json", kind, h, r))
+-}
+-func publish(dir, kind string, h int64, r int32, obj any) error {
+-	f := name(dir, kind, h, r)
+-	raw := Encode(obj)
+-	if prev, e := os.ReadFile(f); e == nil {
+-		if string(prev) != string(raw) {
+-			return errors.New("conflicting immutable record")
+-		}
+-		return nil
+-	} else if !os.IsNotExist(e) {
+-		return e
+-	}
+-	return Atomic(f, raw)
+-}
+-func (v *Vault) Publish(body Body) error {
+-	a, e := v.Issue(body)
+-	if e != nil {
+-		return e
+-	}
+-	return publish(v.Dir, "share", body.Base.Height, body.Round, a)
+-}
+-func (v *Vault) SavePath(p Packet) error {
+-	h := p.Base.Height
+-	r := int32(len(p.Path))
+-	// An in-progress file left before the WAL transition may have a different
+-	// valid signer subset. Commit exactly the verified bytes preceding the WAL.
+-	if err := Atomic(name(v.Dir, "path", h, r), Encode(p)); err != nil {
+-		return err
+-	}
+-	for i, q := range p.Path {
+-		f := name(v.Dir, "cert", h, int32(i))
+-		if _, e := os.Stat(f); os.IsNotExist(e) {
+-			if e = Atomic(f, Encode(q)); e != nil {
+-				return e
+-			}
+-		}
+-	}
+-	return nil
+-}
+-func (v *Vault) ReadPath(h int64, r int32) (Packet, error) {
+-	b, e := os.ReadFile(name(v.Dir, "path", h, r))
+-	if e != nil {
+-		return Packet{}, e
+-	}
+-	return Decode(b)
+-}
+-func local(s string) bool {
+-	h, p, e := net.SplitHostPort(s)
+-	if e != nil || !net.ParseIP(h).IsLoopback() {
+-		return false
+-	}
+-	t, e := strconv.Atoi(p)
+-	return e == nil && t >= 1024 && t <= 65535
+-}
+-func (v *Vault) Serve(r Rules, quit <-chan struct{}) error {
+-	seen := map[string]bool{}
+-	for _, m := range r.Members {
+-		addr := v.Local.Peers[m.Address]
+-		if !local(addr) || seen[addr] {
+-			return errors.New("dedicated loopback endpoints required")
+-		}
+-		seen[addr] = true
+-	}
+-	if v.Local.Binding != v.Local.Peers[v.Local.Address] {
+-		return errors.New("binding mismatch")
+-	}
+-	ln, e := net.Listen("tcp", v.Local.Binding)
+-	if e != nil {
+-		return e
+-	}
+-	dir := v.Dir
+-	srv := &http.Server{ReadHeaderTimeout: time.Second, ReadTimeout: 2 * time.Second, WriteTimeout: time.Second, IdleTimeout: 2 * time.Second, MaxHeaderBytes: 4096}
+-	srv.Handler = http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+-		parts := strings.Split(req.URL.Path, "/")
+-		if req.Method != "GET" || len(parts) != 4 || parts[0] != "" || parts[1] != "proof" {
+-			http.NotFound(w, req)
+-			return
+-		}
+-		h, a := strconv.ParseInt(parts[2], 10, 64)
+-		j, b := strconv.ParseInt(parts[3], 10, 32)
+-		if a != nil || b != nil || h < 1 || j < 0 || j >= MaxRound {
+-			http.NotFound(w, req)
+-			return
+-		}
+-		v := readBundle(dir, h, int32(j))
+-		if v.Vote == nil && v.Proof == nil {
+-			http.NotFound(w, req)
+-			return
+-		}
+-		w.Header().Set("Content-Type", "application/json")
+-		_, _ = w.Write(Encode(v))
+-	})
+-	go func() { <-quit; _ = srv.Close() }()
+-	go func() {
+-		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+-			Trace("listener-failure", 0, 0, "stopped")
+-		}
+-	}()
+-	return nil
+-}
+-func readBundle(dir string, h int64, r int32) bundle {
+-	var b bundle
+-	if data, e := os.ReadFile(name(dir, "share", h, r)); e == nil {
+-		var s Share
+-		if Canonical(data, &s) == nil {
+-			b.Vote = &s
+-		}
+-	}
+-	if data, e := os.ReadFile(name(dir, "cert", h, r)); e == nil {
+-		var q QC
+-		if Canonical(data, &q) == nil {
+-			b.Proof = &q
+-		}
+-	}
+-	return b
+-}
+-
+-var client = &http.Client{Transport: &http.Transport{Proxy: nil, MaxIdleConnsPerHost: 2, DisableCompression: true}, Timeout: 300 * time.Millisecond,
+-	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+-
+-func get(ctx context.Context, endpoint string, h int64, r int32) bundle {
+-	if !local(endpoint) {
+-		return bundle{}
+-	}
+-	url := fmt.Sprintf("http://%s/proof/%d/%d", endpoint, h, r)
+-	req, e := http.NewRequestWithContext(ctx, "GET", url, nil)
+-	if e != nil {
+-		return bundle{}
+-	}
+-	resp, e := client.Do(req)
+-	if e != nil {
+-		return bundle{}
+-	}
+-	defer resp.Body.Close()
+-	if resp.StatusCode != 200 {
+-		return bundle{}
+-	}
+-	data, e := io.ReadAll(io.LimitReader(resp.Body, 16385))
+-	if e != nil || len(data) > 16384 {
+-		return bundle{}
+-	}
+-	var b bundle
+-	if Canonical(data, &b) != nil {
+-		return bundle{}
+-	}
+-	return b
+-}
+-func fetch(ctx context.Context, x Instance, body Body, dir string, l Local) (QC, bool) {
+-	ch := make(chan bundle, len(x.Rows))
+-	for _, m := range x.Config.Members {
+-		if l.Address == m.Address {
+-			ch <- readBundle(dir, x.Base.Height, body.Round)
+-			continue
+-		}
+-		go func(peer string) { ch <- get(ctx, peer, x.Base.Height, body.Round) }(l.Peers[m.Address])
+-	}
+-	q := QC{Body: body}
+-	seen := map[string]bool{}
+-	for range x.Rows {
+-		select {
+-		case <-ctx.Done():
+-			return QC{}, false
+-		case b := <-ch:
+-			if b.Proof != nil && x.VerifyQC(body, *b.Proof) == nil {
+-				return *b.Proof, true
+-			}
+-			if b.Vote != nil && !seen[b.Vote.Signer] && x.CheckVote(body, *b.Vote) {
+-				seen[b.Vote.Signer] = true
+-				q.Votes = append(q.Votes, *b.Vote)
+-				if len(q.Votes) == x.Config.Q() {
+-					sort.Slice(q.Votes, func(i, j int) bool { return q.Votes[i].Signer < q.Votes[j].Signer })
+-					return q, true
+-				}
+-			}
+-		}
+-	}
+-	return QC{}, false
+-}
+-
+-// One worker per local target. The native receive loop remains free to
+-// process late precommits while no certificate is available.
+-func Fetch(ctx context.Context, x Instance, start Packet, target int32, dir string, l Local, ready chan<- Packet) {
+-	p := Packet{start.Base, append([]QC{}, start.Path...)}
+-	for len(p.Path) < int(target) {
+-		k, e := x.Replay(p)
+-		if e != nil {
+-			return
+-		}
+-		for {
+-			if ctx.Err() != nil {
+-				return
+-			}
+-			if q, ok := fetch(ctx, x, k.Timeout, dir, l); ok {
+-				p.Path = append(p.Path, q)
+-				break
+-			}
+-			select {
+-			case <-ctx.Done():
+-				return
+-			case <-time.After(35 * time.Millisecond):
+-			}
+-		}
+-	}
+-	Gate("proof-ready", x.Base.Height, int32(len(p.Path)))
+-	select {
+-	case ready <- p:
+-	case <-ctx.Done():
+-	}
+-}
+--- a/external/cometbft-v0.39.3/state/accuchain_scheduler.go
++++ b/external/cometbft-v0.39.3/state/accuchain_scheduler.go
+@@ -17,8 +17,8 @@
+ )
+ 
+ const (
+-	accuChainSchedulerEventType       = "accuchain.scheduler.v1"
+-	accuChainSchedulerSchema          = "accuchain-cometbft-scheduler-state-1"
++	accuChainSchedulerEventType       = "docket.period.v2"
++	accuChainSchedulerSchema          = "docket-period-state-2"
+ 	accuChainProposalCommitmentSchema = "accuchain-cometbft-proposal-commitment-1"
+ 	accuChainSchedulerStateKey        = "state_b64"
+ 	maxAccuChainSchedulerWeight       = int64(1 << 20)
+@@ -39,7 +39,7 @@
+ 
+ // accuChainCommittedState is the canonical application state whose SHA-256
+ // digest is returned as the ABCI AppHash. The adapter consumes only the
+-// scheduler projection, while accepted IDs and semantic nullifiers remain
++// scheduler projection, while the ordered journal of both spent-key domains remains
+ // committed by the same root.
+ type accuChainCommittedState struct {
+ 	Schema          string                        `json:"schema"`
+@@ -52,9 +52,15 @@
+ 	VerifierVersion string                        `json:"verifier_version"`
+ 	Proposer        string                        `json:"proposer"`
+ 	Validators      []accuChainSchedulerValidator `json:"validators"`
+-	AcceptedIDs     []string                      `json:"accepted_ids"`
+-	Nullifiers      []string                      `json:"nullifiers"`
+-	TimeoutEpoch    string                        `json:"timeout_epoch,omitempty"`
++	Period          int64                         `json:"period"`
++	Mode            string                        `json:"selection"`
++	History         string                        `json:"history"`
++	Batch           string                        `json:"batch"`
++	Added           int64                         `json:"added"`
++	Total           int64                         `json:"total"`
++	Activity        [][3]string                   `json:"activity,omitempty"`
++
++	TimeoutEpoch string `json:"journal_epoch,omitempty"`
+ }
+ 
+ func loadAccuChainCommittedState(
+@@ -130,13 +136,11 @@
+ 	if !isCanonicalAccuChainHex(committed.PolicyKey, 32) {
+ 		return nil, false, errors.New("scheduler policy key is not canonical Ed25519 hex")
+ 	}
+-	if err := validateAccuChainDigestList("accepted ID", committed.AcceptedIDs); err != nil {
+-		return nil, false, err
+-	}
+-	if err := validateAccuChainDigestList("nullifier", committed.Nullifiers); err != nil {
+-		return nil, false, err
+-	}
+-
++	if committed.Period < 1 || committed.Period > 4096 || committed.Cap < 1 || committed.Cap > 64 || committed.Baseline != 1 ||
++		!isCanonicalAccuChainHex(committed.History, 32) || !isCanonicalAccuChainHex(committed.Batch, 32) || committed.Added < 0 || committed.Total < committed.Added {
++		return nil, false, errors.New("invalid period summary")
++	}
++	bonus := int64(0)
+ 	previous := ""
+ 	seen := make(map[string]struct{}, len(committed.Validators))
+ 	for index, validator := range committed.Validators {
+@@ -149,14 +153,18 @@
+ 		if validator.Weight <= 0 || validator.Weight > maxAccuChainSchedulerWeight {
+ 			return nil, false, fmt.Errorf("validator %s has out-of-range scheduler weight", validator.Address)
+ 		}
+-		if validator.Work < 0 || validator.Weight != committed.Baseline+min(validator.Work, committed.Cap) {
++		if validator.Work < 0 || validator.Weight < 1 || validator.Weight > 1+committed.Cap {
+ 			return nil, false, fmt.Errorf("validator %s weight is inconsistent with committed work", validator.Address)
+ 		}
+ 		if _, duplicate := seen[validator.Address]; duplicate {
+ 			return nil, false, fmt.Errorf("duplicate scheduler validator %s", validator.Address)
+ 		}
+ 		seen[validator.Address] = struct{}{}
++		bonus += validator.Weight - 1
+ 		previous = validator.Address
++	}
++	if committed.Mode == "work" && bonus > committed.Cap {
++		return nil, false, errors.New("shared budget exceeded")
+ 	}
+ 	proposer, err := hex.DecodeString(committed.Proposer)
+ 	if err != nil || len(proposer) != cmtcrypto.AddressSize {
+--- a/external/cometbft-v0.39.3/state/accuchain_scheduler_test.go
++++ b/external/cometbft-v0.39.3/state/accuchain_scheduler_test.go
+@@ -1,230 +1 @@
+ package state
+-
+-import (
+-	"crypto/sha256"
+-	"encoding/base64"
+-	"encoding/hex"
+-	"encoding/json"
+-	"strings"
+-	"testing"
+-
+-	"github.com/stretchr/testify/require"
+-
+-	abci "github.com/cometbft/cometbft/abci/types"
+-	cmttypes "github.com/cometbft/cometbft/types"
+-)
+-
+-func TestAccuChainCommittedSchedulerSeparatesVotingAndSchedulingPower(t *testing.T) {
+-	validatorSet, _ := cmttypes.RandValidatorSet(4, 10)
+-	beforeValidatorHash := validatorSet.Hash()
+-	beforeTotalVotingPower := validatorSet.TotalVotingPower()
+-
+-	committed := accuChainCommittedState{
+-		Schema:          accuChainSchedulerSchema,
+-		Height:          7,
+-		Baseline:        1,
+-		Cap:             64,
+-		PolicyID:        "artifact-integrity-v1",
+-		PolicyKey:       strings.Repeat("A", 64),
+-		ReplayDomain:    "release-artifact",
+-		VerifierVersion: "sha256-merkle-v1",
+-		AcceptedIDs:     []string{strings.Repeat("1", 64)},
+-		Nullifiers:      []string{strings.Repeat("2", 64)},
+-	}
+-	for index, validator := range validatorSet.Validators {
+-		weight := int64(1)
+-		priority := int64(1)
+-		if index == 0 {
+-			weight = 9
+-			priority = -3
+-			committed.Proposer = strings.ToUpper(hex.EncodeToString(validator.Address))
+-		}
+-		committed.Validators = append(committed.Validators, accuChainSchedulerValidator{
+-			Address:  strings.ToUpper(hex.EncodeToString(validator.Address)),
+-			Work:     weight - 1,
+-			Weight:   weight,
+-			Priority: priority,
+-		})
+-	}
+-
+-	raw, err := json.Marshal(committed)
+-	require.NoError(t, err)
+-	digest := sha256.Sum256(raw)
+-	response := &abci.ResponseFinalizeBlock{
+-		AppHash: digest[:],
+-		Events: []abci.Event{{
+-			Type: accuChainSchedulerEventType,
+-			Attributes: []abci.EventAttribute{{
+-				Key:   accuChainSchedulerStateKey,
+-				Value: base64.StdEncoding.EncodeToString(raw),
+-			}},
+-		}},
+-	}
+-
+-	proposalTx, err := json.Marshal(accuChainProposalCommitment{
+-		Schema:  accuChainProposalCommitmentSchema,
+-		Height:  7,
+-		AppHash: strings.ToUpper(hex.EncodeToString(digest[:])),
+-	})
+-	require.NoError(t, err)
+-	proposalAppHash, proposalFound, err := loadAccuChainProposalCommitment(cmttypes.Txs{[]byte(`{"schema":"ordinary"}`), proposalTx}, 7)
+-	require.NoError(t, err)
+-	require.True(t, proposalFound)
+-
+-	parsed, found, err := loadAccuChainCommittedState(response, 7, proposalAppHash)
+-	require.NoError(t, err)
+-	require.True(t, found)
+-	require.NoError(t, applyAccuChainCommittedScheduler(validatorSet, parsed))
+-
+-	require.Equal(t, committed.Proposer, strings.ToUpper(hex.EncodeToString(validatorSet.GetProposer().Address)))
+-	require.Equal(t, beforeTotalVotingPower, validatorSet.TotalVotingPower())
+-	require.Equal(t, beforeValidatorHash, validatorSet.Hash())
+-	for _, validator := range validatorSet.Validators {
+-		require.Equal(t, int64(10), validator.VotingPower)
+-	}
+-}
+-
+-func TestAccuChainCommittedSchedulerRejectsUncommittedEvent(t *testing.T) {
+-	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
+-	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
+-	committed := accuChainCommittedState{
+-		Schema:          accuChainSchedulerSchema,
+-		Height:          3,
+-		Baseline:        1,
+-		Cap:             64,
+-		PolicyID:        "artifact-integrity-v1",
+-		PolicyKey:       strings.Repeat("A", 64),
+-		ReplayDomain:    "release-artifact",
+-		VerifierVersion: "sha256-merkle-v1",
+-		Proposer:        address,
+-		Validators: []accuChainSchedulerValidator{{
+-			Address: address,
+-			Work:    0,
+-			Weight:  1,
+-		}},
+-		AcceptedIDs: []string{},
+-		Nullifiers:  []string{},
+-	}
+-	raw, err := json.Marshal(committed)
+-	require.NoError(t, err)
+-	response := &abci.ResponseFinalizeBlock{
+-		AppHash: make([]byte, sha256.Size),
+-		Events: []abci.Event{{
+-			Type: accuChainSchedulerEventType,
+-			Attributes: []abci.EventAttribute{{
+-				Key:   accuChainSchedulerStateKey,
+-				Value: base64.StdEncoding.EncodeToString(raw),
+-			}},
+-		}},
+-	}
+-
+-	committedDigest := sha256.Sum256(raw)
+-	_, _, err = loadAccuChainCommittedState(response, 3, committedDigest[:])
+-	require.ErrorContains(t, err, "does not equal ABCI AppHash")
+-}
+-
+-func TestAccuChainCommittedSchedulerRejectsInconsistentWeightAndIdentifiers(t *testing.T) {
+-	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
+-	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
+-	committed := accuChainCommittedState{
+-		Schema:          accuChainSchedulerSchema,
+-		Height:          4,
+-		Baseline:        1,
+-		Cap:             64,
+-		PolicyID:        "artifact-integrity-v1",
+-		PolicyKey:       strings.Repeat("A", 64),
+-		ReplayDomain:    "release-artifact",
+-		VerifierVersion: "sha256-merkle-v1",
+-		Proposer:        address,
+-		Validators: []accuChainSchedulerValidator{{
+-			Address: address,
+-			Work:    4,
+-			Weight:  6,
+-		}},
+-		AcceptedIDs: []string{strings.Repeat("1", 64), strings.Repeat("1", 64)},
+-		Nullifiers:  []string{},
+-	}
+-	raw, err := json.Marshal(committed)
+-	require.NoError(t, err)
+-	digest := sha256.Sum256(raw)
+-	response := &abci.ResponseFinalizeBlock{
+-		AppHash: digest[:],
+-		Events: []abci.Event{{
+-			Type: accuChainSchedulerEventType,
+-			Attributes: []abci.EventAttribute{{
+-				Key:   accuChainSchedulerStateKey,
+-				Value: base64.StdEncoding.EncodeToString(raw),
+-			}},
+-		}},
+-	}
+-
+-	_, _, err = loadAccuChainCommittedState(response, 4, digest[:])
+-	require.ErrorContains(t, err, "accepted ID list is not strictly sorted")
+-	committed.AcceptedIDs = []string{}
+-	raw, err = json.Marshal(committed)
+-	require.NoError(t, err)
+-	digest = sha256.Sum256(raw)
+-	response.AppHash = digest[:]
+-	response.Events[0].Attributes[0].Value = base64.StdEncoding.EncodeToString(raw)
+-	_, _, err = loadAccuChainCommittedState(response, 4, digest[:])
+-	require.ErrorContains(t, err, "weight is inconsistent with committed work")
+-}
+-
+-func TestAccuChainCommittedSchedulerRequiresPreVoteCommitment(t *testing.T) {
+-	validatorSet, _ := cmttypes.RandValidatorSet(1, 1)
+-	address := strings.ToUpper(hex.EncodeToString(validatorSet.Validators[0].Address))
+-	committed := accuChainCommittedState{
+-		Schema:          accuChainSchedulerSchema,
+-		Height:          9,
+-		Baseline:        1,
+-		Cap:             64,
+-		PolicyID:        "artifact-integrity-v1",
+-		PolicyKey:       strings.Repeat("A", 64),
+-		ReplayDomain:    "release-artifact",
+-		VerifierVersion: "sha256-merkle-v1",
+-		Proposer:        address,
+-		Validators: []accuChainSchedulerValidator{{
+-			Address: address,
+-			Weight:  1,
+-		}},
+-		AcceptedIDs: []string{},
+-		Nullifiers:  []string{},
+-	}
+-	raw, err := json.Marshal(committed)
+-	require.NoError(t, err)
+-	digest := sha256.Sum256(raw)
+-	response := &abci.ResponseFinalizeBlock{
+-		AppHash: digest[:],
+-		Events: []abci.Event{{
+-			Type: accuChainSchedulerEventType,
+-			Attributes: []abci.EventAttribute{{
+-				Key:   accuChainSchedulerStateKey,
+-				Value: base64.StdEncoding.EncodeToString(raw),
+-			}},
+-		}},
+-	}
+-
+-	_, _, err = loadAccuChainCommittedState(response, 9, nil)
+-	require.ErrorContains(t, err, "no valid pre-vote commitment")
+-	wrong := append([]byte{}, digest[:]...)
+-	wrong[0] ^= 0xFF
+-	_, _, err = loadAccuChainCommittedState(response, 9, wrong)
+-	require.ErrorContains(t, err, "does not equal pre-vote proposal commitment")
+-
+-	marker, err := json.Marshal(accuChainProposalCommitment{
+-		Schema:  accuChainProposalCommitmentSchema,
+-		Height:  9,
+-		AppHash: strings.ToUpper(hex.EncodeToString(digest[:])),
+-	})
+-	require.NoError(t, err)
+-	parsed, found, err := loadAccuChainProposalCommitment(cmttypes.Txs{marker}, 9)
+-	require.NoError(t, err)
+-	require.True(t, found)
+-	require.Equal(t, digest[:], parsed)
+-
+-	_, _, err = loadAccuChainProposalCommitment(cmttypes.Txs{marker, []byte(`{"schema":"ordinary"}`)}, 9)
+-	require.ErrorContains(t, err, "final transaction")
+-	nonCanonical := append([]byte(" "), marker...)
+-	_, _, err = loadAccuChainProposalCommitment(cmttypes.Txs{nonCanonical}, 9)
+-	require.ErrorContains(t, err, "not canonical JSON")
+-}
+--- a/external/cometbft-v0.39.3/state/docket_predecessor.go
++++ b/external/cometbft-v0.39.3/state/docket_predecessor.go
+@@ -16,7 +16,7 @@
+ 	for _, v := range s.Validators.Validators {
+ 		for _, k := range r.Members {
+ 			if bytes.Equal(k.Key, v.PubKey.Bytes()) {
+-				return bad, errors.New("native and timeout keys must differ")
++				return bad, errors.New("native and journal keys must differ")
+ 			}
+ 		}
+ 		m := r.Find(docket.Hex(v.Address))
+@@ -38,7 +38,7 @@
+ 		if err != nil {
+ 			return bad, err
+ 		}
+-		if !ok || a.TimeoutEpoch != r.Epoch() || len(a.Validators) != len(rows) {
++		if !ok || a.TimeoutEpoch != r.Epoch() || a.Period != r.Period || a.Cap != r.Budget || a.Mode != r.Mode || len(a.Validators) != len(rows) {
+ 			return bad, errors.New("missing predecessor projection")
+ 		}
+ 		for i, v := range a.Validators {

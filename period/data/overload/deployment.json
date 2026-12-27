@@ -1,0 +1,1 @@
+{"workers":[{"os":"linux","cpu":4},{"os":"linux","cpu":4},{"os":"linux","cpu":4},{"os":"linux","cpu":4}],"mode":"five-host-ssh","validated":true}

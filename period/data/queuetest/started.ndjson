@@ -1,0 +1,4 @@
+{"group":1,"n":4,"assignment":"mixed","file":"1-1-work.json.gz","mode":"work","fixture":"91473ace3d630749f45f9a0946f36a596beb0b7af63ce40bde001cc611538636","started":"2026-12-27T07:35:56.710+00:00"}
+{"group":1,"n":4,"assignment":"mixed","file":"1-2-rr.json.gz","mode":"rr","fixture":"91473ace3d630749f45f9a0946f36a596beb0b7af63ce40bde001cc611538636","started":"2026-12-27T07:36:26.329+00:00"}
+{"group":1,"n":4,"assignment":"mixed","file":"1-3-history.json.gz","mode":"history","fixture":"91473ace3d630749f45f9a0946f36a596beb0b7af63ce40bde001cc611538636","started":"2026-12-27T07:36:54.830+00:00"}
+{"group":1,"n":4,"assignment":"mixed","file":"1-4-recent.json.gz","mode":"recent","fixture":"91473ace3d630749f45f9a0946f36a596beb0b7af63ce40bde001cc611538636","started":"2026-12-27T07:37:22.884+00:00"}

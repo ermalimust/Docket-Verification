@@ -1,0 +1,1014 @@
+{
+  "observations": [
+    {
+      "check_ns": 7999300,
+      "event": 1332,
+      "finalize_ns": 8506700,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 10506800,
+      "process_ns": 9507000,
+      "rep": 1,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 38565500,
+      "event": 1340,
+      "finalize_ns": 46167400,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 56534600,
+      "process_ns": 50875500,
+      "rep": 1,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 16503400,
+      "event": 1336,
+      "finalize_ns": 27531000,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 34059200,
+      "process_ns": 40536900,
+      "rep": 1,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 127167600,
+      "event": 1344,
+      "finalize_ns": 117598900,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 108107100,
+      "process_ns": 86056500,
+      "rep": 1,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 1,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 3004500,
+      "event": 1328,
+      "finalize_ns": 2504800,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 3003700,
+      "process_ns": 1996600,
+      "rep": 1,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 16507600,
+      "event": 1336,
+      "finalize_ns": 8508700,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 17674700,
+      "process_ns": 12509300,
+      "rep": 1,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 32144600,
+      "event": 1336,
+      "finalize_ns": 19016600,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 18011100,
+      "process_ns": 21013400,
+      "rep": 2,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 1008500,
+      "event": 1328,
+      "finalize_ns": 2516900,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 997600,
+      "process_ns": 2000400,
+      "rep": 2,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 90856100,
+      "event": 1344,
+      "finalize_ns": 77627000,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 105001600,
+      "process_ns": 86377500,
+      "rep": 2,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 43169100,
+      "event": 1340,
+      "finalize_ns": 49581400,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 52245700,
+      "process_ns": 48099600,
+      "rep": 2,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 10514600,
+      "event": 1336,
+      "finalize_ns": 13727500,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 11558000,
+      "process_ns": 17021200,
+      "rep": 2,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 9502900,
+      "event": 1332,
+      "finalize_ns": 6536800,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 7013400,
+      "process_ns": 7566100,
+      "rep": 2,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 2,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 1542700,
+      "event": 1328,
+      "finalize_ns": 960100,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 2001000,
+      "process_ns": 2039100,
+      "rep": 3,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 3,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 8504700,
+      "event": 1332,
+      "finalize_ns": 7464100,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 7006900,
+      "process_ns": 7755900,
+      "rep": 3,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 102221600,
+      "event": 1344,
+      "finalize_ns": 88619300,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 97570000,
+      "process_ns": 98693600,
+      "rep": 3,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 20023600,
+      "event": 1336,
+      "finalize_ns": 25019100,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 21565400,
+      "process_ns": 21066200,
+      "rep": 3,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 44674800,
+      "event": 1340,
+      "finalize_ns": 64198600,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 61627800,
+      "process_ns": 50620400,
+      "rep": 3,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 13641700,
+      "event": 1336,
+      "finalize_ns": 16010200,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 16225800,
+      "process_ns": 17410700,
+      "rep": 3,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 4026400,
+      "event": 1332,
+      "finalize_ns": 4023200,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 7536700,
+      "process_ns": 8535300,
+      "rep": 4,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 2514900,
+      "event": 1328,
+      "finalize_ns": 987100,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 1004500,
+      "process_ns": 1010600,
+      "rep": 4,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 16053700,
+      "event": 1336,
+      "finalize_ns": 33659000,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 27231800,
+      "process_ns": 21046100,
+      "rep": 4,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 4,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 97551700,
+      "event": 1344,
+      "finalize_ns": 100967300,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 111955500,
+      "process_ns": 112323300,
+      "rep": 4,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 50213100,
+      "event": 1340,
+      "finalize_ns": 49038300,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 55653000,
+      "process_ns": 57133600,
+      "rep": 4,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 14503500,
+      "event": 1336,
+      "finalize_ns": 19037900,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 14041100,
+      "process_ns": 14069300,
+      "rep": 4,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 122203700,
+      "event": 1344,
+      "finalize_ns": 84073300,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 122721600,
+      "process_ns": 121316700,
+      "rep": 5,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 52534500,
+      "event": 1340,
+      "finalize_ns": 33517700,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 73964300,
+      "process_ns": 54606700,
+      "rep": 5,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 29020700,
+      "event": 1336,
+      "finalize_ns": 29568100,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 36028400,
+      "process_ns": 36558400,
+      "rep": 5,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 5511200,
+      "event": 1332,
+      "finalize_ns": 4997100,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 4032200,
+      "process_ns": 9146700,
+      "rep": 5,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 5,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 1005800,
+      "event": 1328,
+      "finalize_ns": 1000200,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 998100,
+      "process_ns": 999700,
+      "rep": 5,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 7510500,
+      "event": 1336,
+      "finalize_ns": 14512400,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 10506000,
+      "process_ns": 7505500,
+      "rep": 5,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 2005400,
+      "event": 1328,
+      "finalize_ns": 1999900,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 2510100,
+      "process_ns": 1999700,
+      "rep": 6,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 121936100,
+      "event": 1344,
+      "finalize_ns": 111594300,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 99629300,
+      "process_ns": 119259700,
+      "rep": 6,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 30787900,
+      "event": 1336,
+      "finalize_ns": 16062400,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 22072300,
+      "process_ns": 16405600,
+      "rep": 6,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 4004200,
+      "event": 1332,
+      "finalize_ns": 3502300,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 4734500,
+      "process_ns": 4884600,
+      "rep": 6,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 6,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 8003300,
+      "event": 1336,
+      "finalize_ns": 14505700,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 7505900,
+      "process_ns": 17013600,
+      "rep": 6,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 46630000,
+      "event": 1340,
+      "finalize_ns": 75323800,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 67128000,
+      "process_ns": 70599900,
+      "rep": 6,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 34030500,
+      "event": 1336,
+      "finalize_ns": 33521900,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 18505000,
+      "process_ns": 43527000,
+      "rep": 7,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 1003000,
+      "event": 1328,
+      "finalize_ns": 1539400,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 2000100,
+      "process_ns": 3016100,
+      "rep": 7,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 7014000,
+      "event": 1332,
+      "finalize_ns": 7000100,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 7553500,
+      "process_ns": 7505500,
+      "rep": 7,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 48849400,
+      "event": 1340,
+      "finalize_ns": 36135500,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 50248200,
+      "process_ns": 53558900,
+      "rep": 7,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 7,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 85878800,
+      "event": 1344,
+      "finalize_ns": 144088300,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 125095500,
+      "process_ns": 106266800,
+      "rep": 7,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 21013100,
+      "event": 1336,
+      "finalize_ns": 18753700,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 18309400,
+      "process_ns": 13506100,
+      "rep": 7,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 50412400,
+      "event": 1340,
+      "finalize_ns": 75634400,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 64039100,
+      "process_ns": 68550000,
+      "rep": 8,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 8,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    },
+    {
+      "check_ns": 16017800,
+      "event": 1336,
+      "finalize_ns": 10506100,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 15505900,
+      "process_ns": 10506800,
+      "rep": 8,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 18506800,
+      "event": 1336,
+      "finalize_ns": 29515300,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 18013800,
+      "process_ns": 17010500,
+      "rep": 8,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 98939300,
+      "event": 1344,
+      "finalize_ns": 126260400,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 117572900,
+      "process_ns": 75293900,
+      "rep": 8,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 7538700,
+      "event": 1332,
+      "finalize_ns": 4645700,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 5019800,
+      "process_ns": 3984600,
+      "rep": 8,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 1006800,
+      "event": 1328,
+      "finalize_ns": 507500,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 3095900,
+      "process_ns": 1904200,
+      "rep": 8,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 901000,
+      "event": 1328,
+      "finalize_ns": 997700,
+      "journal": 3192,
+      "marker": 142,
+      "n": 16,
+      "prepare_ns": 1098400,
+      "process_ns": 1902300,
+      "rep": 9,
+      "state": "6F2904206904FB3149BFEF6EC5AB20B5E28D9B8A4A6E344E1FD0A78D0AA274CA",
+      "tag": 392
+    },
+    {
+      "check_ns": 102192100,
+      "event": 1344,
+      "finalize_ns": 114155500,
+      "journal": 140292,
+      "marker": 142,
+      "n": 1024,
+      "prepare_ns": 100081000,
+      "process_ns": 105627700,
+      "rep": 9,
+      "state": "CAE1A128BFB2E18686560D005E528FFEF8C7DC2E10D8350116EB8C9AC1C13BBC",
+      "tag": 392
+    },
+    {
+      "check_ns": 22220200,
+      "event": 1336,
+      "finalize_ns": 25646000,
+      "journal": 35838,
+      "marker": 142,
+      "n": 256,
+      "prepare_ns": 35063100,
+      "process_ns": 37532700,
+      "rep": 9,
+      "state": "2BDA522879B4A3CC6F23F674AB6895581C0F36E44026E2F528F2276DE408AF3C",
+      "tag": 392
+    },
+    {
+      "check_ns": 4114300,
+      "event": 1332,
+      "finalize_ns": 2896100,
+      "journal": 9723,
+      "marker": 142,
+      "n": 64,
+      "prepare_ns": 3889800,
+      "process_ns": 3611900,
+      "rep": 9,
+      "state": "F16759BB85D1254F2E33B534D2018CCE7CB575E5AD8484FFC8CAF8D2649B4A08",
+      "tag": 392
+    },
+    {
+      "check_ns": 39915700,
+      "event": 1340,
+      "finalize_ns": 44640800,
+      "journal": 70657,
+      "marker": 142,
+      "n": 512,
+      "prepare_ns": 47055500,
+      "process_ns": 44587300,
+      "rep": 9,
+      "state": "1F4D7529F95CAC92D6712DC525599878887ED76A62CDD931874ED55EED486EF8",
+      "tag": 392
+    },
+    {
+      "check_ns": 9623100,
+      "event": 1336,
+      "finalize_ns": 6947600,
+      "journal": 18430,
+      "marker": 142,
+      "n": 128,
+      "prepare_ns": 7730100,
+      "process_ns": 7679600,
+      "rep": 9,
+      "state": "61651E0DD70CB5E5F7A6E5109D7D05580A7DF40A54C0DB3FE848C0E255EE9CDC",
+      "tag": 392
+    },
+    {
+      "check_ns": 0,
+      "event": 1324,
+      "finalize_ns": 0,
+      "journal": 1014,
+      "marker": 142,
+      "n": 0,
+      "prepare_ns": 0,
+      "process_ns": 0,
+      "rep": 9,
+      "state": "9A2D316578BB9E96AB952C2B921DA513C917ACB548E767551FA0DB568E99E54C",
+      "tag": 392
+    }
+  ],
+  "summary": [
+    {
+      "n": 0,
+      "tag": 392,
+      "marker": 142,
+      "event": 1324,
+      "journal": 1014,
+      "check_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prepare_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "process_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "finalize_ms": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "n": 16,
+      "tag": 392,
+      "marker": 142,
+      "event": 1328,
+      "journal": 3192,
+      "check_ms": [
+        0.901,
+        1.0085,
+        3.0045
+      ],
+      "prepare_ms": [
+        0.9976,
+        2.0001,
+        3.0959
+      ],
+      "process_ms": [
+        0.9997,
+        1.9966,
+        3.0161
+      ],
+      "finalize_ms": [
+        0.5075,
+        1.0002,
+        2.5169
+      ]
+    },
+    {
+      "n": 64,
+      "tag": 392,
+      "marker": 142,
+      "event": 1332,
+      "journal": 9723,
+      "check_ms": [
+        4.0042,
+        7.014,
+        9.5029
+      ],
+      "prepare_ms": [
+        3.8898,
+        7.0069,
+        10.5068
+      ],
+      "process_ms": [
+        3.6119,
+        7.5661,
+        9.507
+      ],
+      "finalize_ms": [
+        2.8961,
+        4.9971,
+        8.5067
+      ]
+    },
+    {
+      "n": 128,
+      "tag": 392,
+      "marker": 142,
+      "event": 1336,
+      "journal": 18430,
+      "check_ms": [
+        7.5105,
+        13.6417,
+        21.0131
+      ],
+      "prepare_ms": [
+        7.5059,
+        14.0411,
+        18.3094
+      ],
+      "process_ms": [
+        7.5055,
+        13.5061,
+        17.4107
+      ],
+      "finalize_ms": [
+        6.9476,
+        14.5057,
+        19.0379
+      ]
+    },
+    {
+      "n": 256,
+      "tag": 392,
+      "marker": 142,
+      "event": 1336,
+      "journal": 35838,
+      "check_ms": [
+        16.0537,
+        22.2202,
+        34.0305
+      ],
+      "prepare_ms": [
+        18.0111,
+        22.0723,
+        36.0284
+      ],
+      "process_ms": [
+        16.4056,
+        21.0662,
+        43.527
+      ],
+      "finalize_ms": [
+        16.0624,
+        27.531,
+        33.659
+      ]
+    },
+    {
+      "n": 512,
+      "tag": 392,
+      "marker": 142,
+      "event": 1340,
+      "journal": 70657,
+      "check_ms": [
+        38.5655,
+        46.63,
+        52.5345
+      ],
+      "prepare_ms": [
+        47.0555,
+        56.5346,
+        73.9643
+      ],
+      "process_ms": [
+        44.5873,
+        53.5589,
+        70.5999
+      ],
+      "finalize_ms": [
+        33.5177,
+        49.0383,
+        75.6344
+      ]
+    },
+    {
+      "n": 1024,
+      "tag": 392,
+      "marker": 142,
+      "event": 1344,
+      "journal": 140292,
+      "check_ms": [
+        85.8788,
+        102.1921,
+        127.1676
+      ],
+      "prepare_ms": [
+        97.57,
+        108.1071,
+        125.0955
+      ],
+      "process_ms": [
+        75.2939,
+        105.6277,
+        121.3167
+      ],
+      "finalize_ms": [
+        77.627,
+        111.5943,
+        144.0883
+      ]
+    }
+  ]
+}

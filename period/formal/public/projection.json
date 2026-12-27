@@ -1,0 +1,44 @@
+{
+  "audit_sha256_lf": {
+    "Histories.cfg": "542e9d1851fcfd40c2aa0e7bf64e280dab25682bd83073a13709c4f96b3266c2",
+    "TwoHistories.tla": "dd6418999abe4fd18788d4f8b711bef8b3efda9bc68cddec6214d57a27341810",
+    "app_projection_test.go.txt": "7951f054f6b3f526d32228f73fa43510960f2e9584b6805299b2674d671adcfc",
+    "consensus_projection_test.go.txt": "391240c23ef57d5f0a5addebb8edac04ef41ef13bc0ad3b1f3f0636dc2503854",
+    "verify_models.py": "8bbd4194df76ac4744339a9133913076a82b21b11f1ad63847e899849f9bf294",
+    "verify_projection.py": "476b697ccfc1f3056acaf5a3fbfb823b7b5515df23b67c87338d18c90dafe66f"
+  },
+  "go": "go1.26.5",
+  "implementation_sha256_lf": {
+    "code/cometbft_integration/app/application.go": "5b9e48b8a4500a30299bf0bb5c3fcb8cab0b6c48b2e02b23d5e06f0af205d060",
+    "code/cometbft_integration/app/docket_transition.go": "0317e07628114ef68a57f37709a02f9b5f32c79e23007a87f898f8fe36d8bdc3",
+    "code/cometbft_integration/workpolicy/policy.go": "74b5c10704a947472f9f3f44481bfc09105ffbd6b1b599eacfa98b61228a1d30",
+    "external/cometbft-v0.39.3/consensus/docket_recovery.go": "a3b5ee35ee436c604f2b8ea8591c3db7e4f00c5627423e577422cf0f95a1735e",
+    "external/cometbft-v0.39.3/docket/rules.go": "299975c046444981f18aebdff86e62745dc913888bb8862d79023bd7f866ab15",
+    "external/cometbft-v0.39.3/docket/storage.go": "83d20bc638b48e4dcc7ceef9a3426a356095ddc12fa05b204ad8b5cce8d1c248",
+    "external/cometbft-v0.39.3/state/docket_predecessor.go": "dfa2a7e595488ae563f005f6c440868b3885d1c9956ff6e241ef81c43bf70a2c",
+    "external/cometbft-v0.39.3/types/validator_set.go": "cec1b853029b7793833cb628e5a541293ac5e39c9bb1d83a791e3e3a275d721c"
+  },
+  "jar_sha256": "660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8",
+  "result": {
+    "paired_advances": 17300,
+    "paired_edges_with_loops_sha256": "0b7177b0a348eb79babef66369e0b5fb68b0c704a4a259d6ea01351c4ff07927",
+    "paired_states": 2914,
+    "paired_states_sha256": "33f7e77e8317a87670fc7f722e167bf5daf78e7c1989a00888e8b5b97d7afd21",
+    "paired_terminal_loops": 1849,
+    "single_advancing_edges": [
+      8,
+      44,
+      78,
+      96
+    ],
+    "single_by_height": [
+      1,
+      8,
+      18,
+      26,
+      43
+    ],
+    "single_prefix_edges": 4680,
+    "single_terminal_traces": 4096
+  }
+}

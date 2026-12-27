@@ -1,0 +1,37 @@
+{
+  "audit_sha256_lf": {
+    "envelope_test.go.txt": "326194d3cb0f80b3052a82c23d7b0be607804f58c3595b8a6a29c87f9ee19488",
+    "verify_envelope.py": "5cec91eab430f8ae942a5ed2d5d3e73b25f9a0c1a8892600d1ff510c429b1b35"
+  },
+  "cases": {
+    "birth_after_pol": 171,
+    "different": 273,
+    "invalid_pol": 78,
+    "nil": 273,
+    "other_round_other_owner": 103,
+    "other_round_same_owner": 5,
+    "part_header_only": 273,
+    "short": 273,
+    "valid_fresh": 39,
+    "valid_relay": 102,
+    "wrong_author": 39,
+    "wrong_parts": 39,
+    "wrong_signer": 39
+  },
+  "go": "go1.26.5",
+  "implementation_sha256_lf": {
+    "consensus/docket_recovery.go": "a3b5ee35ee436c604f2b8ea8591c3db7e4f00c5627423e577422cf0f95a1735e",
+    "consensus/state.go#defaultSetProposal": "9d5c215e1efcc51c13bc7e5a78f7986adaac1b74c7f64ae5fe2e0dc548f5472a",
+    "consensus/state.go#isProposalComplete": "d2b092cfd6cc3e9c8ee84d3a81609668c4d5f66cb55452d7a112a1b619ad5826",
+    "consensus/types/height_vote_set.go": "a17879319409cce396fbaecd1c0aef4f558c67f8e38870f1df21c762eafc70ea",
+    "docket/rules.go": "299975c046444981f18aebdff86e62745dc913888bb8862d79023bd7f866ab15",
+    "types/validator_set.go": "cec1b853029b7793833cb628e5a541293ac5e39c9bb1d83a791e3e3a275d721c",
+    "types/vote_set.go": "cf9897a2739df2d7cc56929d878eca22525ec203a3b85d17831f12ff3acb1c08"
+  },
+  "sizes": [
+    4,
+    7,
+    16
+  ],
+  "total": 1707
+}

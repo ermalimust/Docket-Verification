@@ -1,0 +1,110 @@
+package app
+
+// Offline, fixture-driven measurements only. ProcessProposal and
+// FinalizeBlock are called without sockets, storage writes or block gossip.
+import (
+	"accuchain/tdsc/cometbft/workpolicy"
+	"compress/gzip"
+	"context"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	abci "github.com/cometbft/cometbft/abci/types"
+	ed "github.com/cometbft/cometbft/crypto/ed25519"
+	ce "github.com/cometbft/cometbft/crypto/encoding"
+	"github.com/cometbft/cometbft/docket"
+	"math/rand"
+	"os"
+	"runtime"
+	"testing"
+	"time"
+)
+
+func TestMeasurementsPeriod(t *testing.T) {
+	var fixture struct {
+		Policy  workpolicy.Config
+		Genesis []byte
+		Inputs  [][]byte
+	}
+	var row struct{ Meta struct{ Rules docket.Rules } }
+	load := func(path string, x any) {
+		f, e := os.Open(os.Getenv(path))
+		docket.Must(e)
+		defer f.Close()
+		z, e := gzip.NewReader(f)
+		docket.Must(e)
+		defer z.Close()
+		docket.Must(json.NewDecoder(z).Decode(x))
+	}
+	load("PERIOD_TIMING_INPUT", &fixture)
+	load("PERIOD_TIMING_RUN", &row)
+	var gen struct {
+		Validators []struct {
+			Pub struct{ Value []byte } `json:"pub_key"`
+		}
+	}
+	docket.Must(json.Unmarshal(fixture.Genesis, &gen))
+	r := row.Meta.Rules
+	docket.Must(r.Check())
+	orig := docket.Active
+	defer func() { docket.Active = orig }()
+	docket.Active = func() *docket.Rules { return &r }
+	ctx := context.Background()
+	vs := []abci.ValidatorUpdate{}
+	for _, v := range gen.Validators {
+		pub, e := ce.PubKeyToProto(ed.PubKey(v.Pub.Value))
+		docket.Must(e)
+		vs = append(vs, abci.ValidatorUpdate{PubKey: pub, Power: 1})
+	}
+	t.Setenv("DOCKET_EVENT_HISTORY", "0")
+	a, e := NewApplication(t.TempDir(), fixture.Policy)
+	docket.Must(e)
+	init, e := a.InitChain(ctx, &abci.RequestInitChain{ChainId: r.Chain, Validators: vs})
+	docket.Must(e)
+	previous := docket.ID("previous", map[string]any{"part_set_header": map[string]any{}})
+	x, e := docket.New(r, 1, previous, init.AppHash, projection(a.state))
+	docket.Must(e)
+	k, e := x.Replay(x.Empty())
+	docket.Must(e)
+	owner, e := hex.DecodeString(k.Leader)
+	docket.Must(e)
+	randgen := rand.New(rand.NewSource(20261227))
+	cases := []int{0, 16, 64, 128, 256, 512, 1024}
+	for round := 0; round <= 9; round++ {
+		for _, index := range randgen.Perm(len(cases)) {
+			batch := cases[index]
+			qs := []*abci.RequestCheckTx{}
+			inputs := [][]byte{docket.Encode(x.Empty())}
+			for _, raw := range fixture.Inputs[0:batch] {
+				qs = append(qs, &abci.RequestCheckTx{Tx: raw})
+				inputs = append(inputs, raw)
+			}
+			draft := &abci.RequestPrepareProposal{Height: 1, MaxTxBytes: 1 << 23, ProposerAddress: owner, Txs: inputs}
+			runtime.GC()
+			t0 := time.Now()
+			for _, q := range qs {
+				resp, e := a.CheckTx(ctx, q)
+				docket.Must(e)
+				if resp.Code != 0 {
+					t.Fatal("check")
+				}
+			}
+			t1 := time.Now()
+			res, e := a.PrepareProposal(ctx, draft)
+			docket.Must(e)
+			t2 := time.Now()
+			accept, e := a.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: 1, Txs: res.Txs, ProposerAddress: owner})
+			docket.Must(e)
+			t3 := time.Now()
+			done, e := a.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: 1, Txs: res.Txs, ProposerAddress: owner})
+			docket.Must(e)
+			t4 := time.Now()
+			if !accept.IsAccepted() || len(res.Txs) != 2+batch || a.staged.Snapshot.Total != int64(batch) || a.state.Height != 0 || len(done.ValidatorUpdates) != 0 || len(done.Events) != 1 {
+				t.Fatal("invalid snapshot")
+			}
+			if round > 0 {
+				fmt.Printf("MEASURE %s\n", docket.Encode(map[string]any{"rep": round, "n": batch, "check_ns": t1.Sub(t0).Nanoseconds(), "prepare_ns": t2.Sub(t1).Nanoseconds(), "process_ns": t3.Sub(t2).Nanoseconds(), "finalize_ns": t4.Sub(t3).Nanoseconds(), "event": len(done.Events[0].Attributes[0].Value), "journal": len(docket.Encode(a.staged)), "tag": len(res.Txs[0]), "marker": len(res.Txs[len(res.Txs)-1]), "state": docket.Hex(done.AppHash)}))
+			}
+		}
+	}
+}

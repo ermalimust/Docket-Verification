@@ -1,0 +1,100 @@
+{
+  "release": "docket-period-v2",
+  "base_commit": "664d3f8d242359a404215880e10314c58389e899",
+  "built_before_trials": "2026-12-27T07:11:46.688785+00:00",
+  "deployment": "eef81e623a1e99134a1d1fc45095911c45fc3c976359e67c86b666178fb9cc37",
+  "components": {
+    "bin/app": "8775afddbe9ad2e3b70df27e22a4b374ddfb96c6b6e0687eb2efe84a9f3a420d",
+    "bin/build.json": "2ce10fbb43f8ebbefd65cc298da18da1acf0028366bf744cc96701bd5d4facca",
+    "bin/control": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6",
+    "bin/keys": "3477db375990566110700786f83a888c49f032f4c58c701a7ed86f42ecc00aa4",
+    "bin/native": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f",
+    "bin/regulator": "0e5509ad2637f6b0e1b0b2e90c3625a330fd8425465eacd19bbbf31725089044",
+    "bin/sender": "a847f05cbeacb9d8b27b87ea907e9fa8ca860f614c99f5024203d5ab9e624455",
+    "design.py": "400e003210181949daa882f72c1d1ddfef28cbbd8571077b7c46ea4d7f879396",
+    "fixtures.py": "ddf99e66940951ae3f6a72d4c573e9d2f3c32c44aca92db37d6528fcd121a7ca",
+    "fleet.py": "09e39b63161a6448e8d84fef4af4f564267efbf792e0f9999563210e196f1740",
+    "measure.py": "02b16c136d273e9c59763d0de0ab7422a9e88f9c830d4cb20901469ea231902f",
+    "role.py": "b469b50aff22082fdedb7e906d3fb60cfbe3e3f444c3bc8e35c0c654a9540511"
+  },
+  "patch": "5e06f9f0da89b14527a281eb5a81bbc02140b431cbc40e17c730a519fc97474a",
+  "before_lf": {
+    "code/cometbft_integration/app/application.go": "645a6ca08ee6b443649b116d3e231ead5d1196b6bccbe399ba2b4cf38840a10b",
+    "code/cometbft_integration/app/application_test.go": "0ec365dc76006b4ff70ff8c9a4d297591c062bf5774dbd5dfb945915c7f10117",
+    "code/cometbft_integration/app/docket_transition.go": "70292b47b6ca555eb7ee48f7de714186d39410d157a48f38c7d1be2d0d16bcf9",
+    "code/cometbft_integration/app/docket_transition_test.go": "b42344cbfbee4b15c6d9cf1d318b2ffa5804bc064d6423f3499ecff6852dddde",
+    "external/cometbft-v0.39.3/cmd/docket-audit/main.go": "ab3544829c8aa7a6c19b20ce5a480856d59fb1b5e9bac4fcbe8d06f3c5aa7c96",
+    "external/cometbft-v0.39.3/cmd/docket-keys/main.go": "b0fd69f36be0392b0b337bb2a7d36aac213302697afbb64f90466b3260a76839",
+    "external/cometbft-v0.39.3/consensus/docket_expiry_test.go": "ddf1c7048c9a5d6bf8a7f8a238858494b78e0de07c411e70d41712bbb094cdf2",
+    "external/cometbft-v0.39.3/consensus/docket_recovery.go": "9359005e8df16b35a3e87de37b82f1519f32da8a287b2eb18b2a72c9f45404ba",
+    "external/cometbft-v0.39.3/consensus/docket_terminal_test.go": "885910adf9b1bb34b424d4999208faa87ddf784a8726d82725ed52d4d45846c5",
+    "external/cometbft-v0.39.3/consensus/state.go": "8c425979f273d08386a663ca0e222c2ff3e5792dad9e6e8fcba6d4204439bb68",
+    "external/cometbft-v0.39.3/docket/rules.go": "8b09c088d34b18cd74c136ca649e3ff543b9a9cf210c6c757e7d145a61a85b90",
+    "external/cometbft-v0.39.3/docket/rules_test.go": "c494dc4eae94c9f64736d9d3a228a858a1f3945f48be99cc8a33b8cc6f31a311",
+    "external/cometbft-v0.39.3/docket/storage.go": "14feaf2037c67ac8ea7c299b2dd7775007acf272a5180502596d70ba7c9b8012",
+    "external/cometbft-v0.39.3/docket/transport.go": "1857a6fce4d957d4edaba5e20666eeb9b758c2bbb7afb6383f068447032cd41c",
+    "external/cometbft-v0.39.3/state/accuchain_scheduler.go": "2b0ebe240f9d163c94d695531f09119a46eb73a4286d791f0425f714f60ea3de",
+    "external/cometbft-v0.39.3/state/accuchain_scheduler_test.go": "603f13724b1eec8af26971836a7219f915b5d24ec1e8f3c8d0d751104d2ac9c9",
+    "external/cometbft-v0.39.3/state/docket_predecessor.go": "5677f1a273915a6e3d18fbdea92f3f584d8c044d5c22aa7159a11ab3ae869e55"
+  },
+  "after": {
+    "external/cometbft-v0.39.3/consensus/docket_expiry_test.go": "7de85c3e39ede1b567ba400d8f7af4c1ffd861d90d505a0d76b95eaa9c82cbb1",
+    "external/cometbft-v0.39.3/consensus/docket_recovery.go": "a3b5ee35ee436c604f2b8ea8591c3db7e4f00c5627423e577422cf0f95a1735e",
+    "external/cometbft-v0.39.3/consensus/docket_terminal_test.go": "350a72dd8ac10f29541772a1733a05508f7d56c11ebb9d931b63e97da2c45939",
+    "external/cometbft-v0.39.3/consensus/state.go": "19c48a86c4f10a1704320312a5c455df3b2e1dbb0ee434622aeb9571e84c698f",
+    "external/cometbft-v0.39.3/docket/rules.go": "299975c046444981f18aebdff86e62745dc913888bb8862d79023bd7f866ab15",
+    "external/cometbft-v0.39.3/docket/rules_test.go": "b2e3b25404594551f891497c055ef20edf1c2d5a6c8993d7fc6435bc528d8317",
+    "external/cometbft-v0.39.3/docket/storage.go": "83d20bc638b48e4dcc7ceef9a3426a356095ddc12fa05b204ad8b5cce8d1c248",
+    "external/cometbft-v0.39.3/docket/transport.go": "b35d93a83801842c7e93d51e9f9f70553ece1ec929735146839151a58f1fc8bf",
+    "external/cometbft-v0.39.3/state/accuchain_scheduler.go": "4e3977bb8407b0d5e620a60610ad9b7af261741ac36614380b1db62ba4c91844",
+    "external/cometbft-v0.39.3/state/accuchain_scheduler_test.go": "b87bd820b2f9b4062a099834bd1e1923ba2407e6900370708b09b8c84f6327be",
+    "external/cometbft-v0.39.3/state/docket_predecessor.go": "dfa2a7e595488ae563f005f6c440868b3885d1c9956ff6e241ef81c43bf70a2c",
+    "external/cometbft-v0.39.3/cmd/docket-audit/main.go": "4d73469fa019a928d56898b54476879210694fd62fed491f616cec84171145dd",
+    "external/cometbft-v0.39.3/cmd/docket-keys/main.go": "4de7311f0870c14c1c75b066f7764c0dd1a627b95756cfdcfc6e001b354ecf17",
+    "code/cometbft_integration/app/application.go": "5b9e48b8a4500a30299bf0bb5c3fcb8cab0b6c48b2e02b23d5e06f0af205d060",
+    "code/cometbft_integration/app/application_test.go": "75d99e22087438b67ab1768073505b6ad05fa235b57f02efe129400534b6053c",
+    "code/cometbft_integration/app/docket_transition.go": "0317e07628114ef68a57f37709a02f9b5f32c79e23007a87f898f8fe36d8bdc3",
+    "code/cometbft_integration/app/docket_transition_test.go": "fa4483f36f17973da478cc1eecceca7c6a07b4b1a09368d7dae3a9db86ef2334"
+  },
+  "instruments": {
+    "blocks.go": "cca3652e8b2b508058ded12ea64ac449478789299e903fbfd292682c70fdb93c",
+    "sender.go": "5473f44447823a5c410db4e19e8b0530520d3308a902a0968427ba8267688b02"
+  },
+  "expected": {
+    "windows-amd64": {
+      "platform": "windows-amd64",
+      "files": {
+        "app.exe": "df286bb006d1a6037abb2f0e4a538e45fa9c341766d67639ac5e32a7ccc0a107",
+        "audit.exe": "732d70e24ddd414ba86c1a3435e7d87788e9a5b1cfafd86f4597bfca4991fc99",
+        "blocks.exe": "0ebf0d9d91efc50d31a87e7b149a295ae32da8f9096018f618797b21f09f08ba",
+        "control.exe": "f987ce4a8a51964dc6d27aef956c7cd057fcdefb6b0e6c8702b9159ce7215c8d",
+        "keys.exe": "a80853f3f57dddf88c25d353683510c6a651a1b45388ae4ffa1d8ce63358fa24",
+        "native.exe": "edf80d9ef7ebf164bd7f77775b73f3e4b4baec0b8194d35b5d3ba80c9a9246b3",
+        "policytool.exe": "7a94eec3479172d7579e266e268ac5f77fce72a03368628a5d6609be2b11e0a1",
+        "regulator.exe": "608a0c18b65907184979554ed77bb81a2b3132de8653a16cd3fdca17281b04ce",
+        "sender.exe": "95a2f6f52adbe93048027736073ca670c61649ec2f3f140d4f6e3dd2b6703d4e"
+      }
+    },
+    "linux-amd64": {
+      "platform": "linux-amd64",
+      "files": {
+        "app": "8775afddbe9ad2e3b70df27e22a4b374ddfb96c6b6e0687eb2efe84a9f3a420d",
+        "audit": "554522a876042226c2beb9e32e1f02b4b6fe8b861cb19f77fffe05ef8c9f52a0",
+        "blocks": "8cf809a1b74548d6ac583ca6b544719bdfaba803868a4caea5dbef468b855dd3",
+        "control": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6",
+        "keys": "3477db375990566110700786f83a888c49f032f4c58c701a7ed86f42ecc00aa4",
+        "native": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f",
+        "policytool": "f1959f4f8bf442230a21864e7c965c25457748625f96e9199d439682ee02d550",
+        "regulator": "0e5509ad2637f6b0e1b0b2e90c3625a330fd8425465eacd19bbbf31725089044",
+        "sender": "a847f05cbeacb9d8b27b87ea907e9fa8ca860f614c99f5024203d5ab9e624455"
+      }
+    }
+  },
+  "analysis": {
+    "time": "2026-12-27T07:21:46.717118+00:00",
+    "plan": "32bc5d875dc5dadcdab58df4b6e151aac7c4b55a2776c82ab400e1cb72d53ff1",
+    "design": "400e003210181949daa882f72c1d1ddfef28cbbd8571077b7c46ea4d7f879396",
+    "running": false
+  },
+  "offline_verifier_rebuilt": "2026-12-27T07:13:54.379778+00:00"
+}

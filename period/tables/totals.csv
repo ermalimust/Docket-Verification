@@ -1,0 +1,16 @@
+label,suite,kind,attempts,runs,blocks,commit_signatures
+compare,compare,five-host-ssh,28,28,2593,10138
+curve,curve,five-host-ssh,16,16,1668,6549
+large,large,five-host-ssh,3,3,428,6656
+loaded,loaded,five-host-ssh,36,36,3902,15263
+local16,local5,loopback,1,1,36,478
+local4,local4,loopback,3,3,250,925
+local7,local2,loopback,1,1,34,222
+medium,medium,five-host-ssh,12,12,1245,8624
+overload,overload,five-host-ssh,4,4,796,3024
+pilot,pilot,five-host-ssh,3,3,355,1377
+pressure,pressure,loopback,24,24,2901,11244
+skew,skew,five-host-ssh,3,3,750,2964
+steady,steady,five-host-ssh,9,9,2428,9560
+queues,queues,loopback,28,28,1120,6054
+queuetest,queuetest,loopback,4,4,160,617

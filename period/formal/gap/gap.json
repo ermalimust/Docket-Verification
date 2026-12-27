@@ -1,0 +1,48 @@
+{
+  "audit_sha256_lf": {
+    "gap_test.go.txt": "9cea6622fcc3480965e020853441186f5527c29250d94813d591eb30feda3c43",
+    "verify_gap.py": "5bc2bd27146eb08041e29e3346d41a5e241408418d84cfdb5ccf376663ac99c1"
+  },
+  "constructive": {
+    "all_ready": 320,
+    "healthy": 16275,
+    "replay_picks": 70310,
+    "schedule_sha256": "6d2a6576f27ab8d6eb2a6c3eb39b21efcf3b5f10ac4fb2d653475df3218b433e",
+    "sharp_nontrivial": 2880
+  },
+  "finite": [
+    {
+      "baselines": [
+        1,
+        2
+      ],
+      "bonus_vectors": 70,
+      "first_cycle_start_offsets_covered": 1940400,
+      "largest_bonus_sum": 4,
+      "n": 4,
+      "priority_magnitude": 3,
+      "ready_set_checks": 485100,
+      "strict_improvements_over_twice_outside": 404712,
+      "tight_nonempty_outside": 215720,
+      "two_cycle_schedules": 32340,
+      "zero_sum_priority_vectors": 231
+    },
+    {
+      "baselines": [
+        1
+      ],
+      "bonus_vectors": 120,
+      "first_cycle_start_offsets_covered": 41925240,
+      "largest_bonus_sum": 3,
+      "n": 7,
+      "priority_magnitude": 1,
+      "ready_set_checks": 5989320,
+      "strict_improvements_over_twice_outside": 5878887,
+      "tight_nonempty_outside": 1151997,
+      "two_cycle_schedules": 47160,
+      "zero_sum_priority_vectors": 393
+    }
+  ],
+  "go": "go1.26.5",
+  "rules_sha256_lf": "299975c046444981f18aebdff86e62745dc913888bb8862d79023bd7f866ab15"
+}

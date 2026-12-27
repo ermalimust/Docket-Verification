@@ -1,0 +1,228 @@
+package consensus
+
+// Unit-test overlay only. A fresh isolated committee is generated per size.
+// All signatures are over synthetic unit-test contexts and stay in memory.
+import (
+	"bytes"
+	"encoding/hex"
+	"encoding/json"
+	"sort"
+	"testing"
+	"time"
+
+	cstypes "github.com/cometbft/cometbft/consensus/types"
+	ed "github.com/cometbft/cometbft/crypto/ed25519"
+	"github.com/cometbft/cometbft/docket"
+	"github.com/cometbft/cometbft/libs/log"
+	proto "github.com/cometbft/cometbft/proto/tendermint/types"
+	"github.com/cometbft/cometbft/types"
+)
+
+func TestLocalEnvelopeMatrix(t *testing.T) {
+	report := map[string]int{}
+	unique := func(values ...int32) []int32 {
+		seen := map[int32]bool{}
+		var selected []int32
+		for _, v := range values {
+			if v >= 0 && !seen[v] {
+				selected = append(selected, v)
+				seen[v] = true
+			}
+		}
+		return selected
+	}
+	const chain = "synthetic-envelope"
+	now := time.Unix(10, 0).UTC()
+	for _, size := range []int32{4, 7, 16} {
+		n := int(size)
+		r := docket.Rules{Chain: chain, Version: docket.Version, Period: 20, Budget: 3, Mode: "work"}
+		var members []*types.Validator
+		sk := map[string]ed.PrivKey{}
+		for i := 0; i < n; i++ {
+			key := ed.GenPrivKey()
+			v := types.NewValidator(key.PubKey(), 1)
+			members = append(members, v)
+			addr := docket.Hex(v.Address)
+			sk[addr] = key
+			k, _ := docket.Generate()
+			r.Members = append(r.Members, docket.Member{Address: addr, Power: 1, Key: k})
+		}
+		sort.Slice(r.Members, func(i, j int) bool { return r.Members[i].Address < r.Members[j].Address })
+		docket.Must(r.Check())
+		var rows []docket.Row
+		for _, m := range r.Members {
+			rows = append(rows, docket.Row{Address: m.Address, Weight: 1})
+		}
+		rows[0].Weight = 4
+		instance, err := docket.New(r, 1, docket.ID("prior", n), docket.Hash("state", n), rows)
+		docket.Must(err)
+		vals := types.NewValidatorSet(members)
+		owner := func(round int32) string { return r.Members[round%size].Address }
+		turn := func(round int32) (docket.Packet, docket.Pick) {
+			p := instance.Empty()
+			p.Round = round
+			z, err := instance.Replay(p)
+			docket.Must(err)
+			if z.Leader != owner(round) {
+				t.Fatal("owner")
+			}
+			return p, z
+		}
+		var rounds []int32
+		for i := int32(0); i < size+2; i++ {
+			rounds = append(rounds, i)
+		}
+		rounds = append(rounds, 128, 129)
+		for _, R := range rounds {
+			packet, active := turn(R)
+			for _, birth := range unique(0, R-1, R, R+1) {
+				original, source := turn(birth)
+				candidate := func(author string, payload byte) (*types.Block, *types.PartSet, types.BlockID) {
+					addr, err := hex.DecodeString(author)
+					docket.Must(err)
+					b := types.MakeBlock(1, []types.Tx{docket.Encode(original), {payload}}, &types.Commit{}, nil)
+					b.ChainID = chain
+					b.Time = now
+					b.ProposerAddress = addr
+					b.ValidatorsHash = vals.Hash()
+					parts, err := b.MakePartSet(types.BlockPartSizeBytes)
+					docket.Must(err)
+					id := types.BlockID{Hash: b.Hash(), PartSetHeader: parts.Header()}
+					if !id.IsComplete() {
+						t.Fatal("fixture ID")
+					}
+					return b, parts, id
+				}
+				block, parts, id := candidate(source.Leader, 1)
+				_, altParts, altID := candidate(source.Leader, 2)
+				if bytes.Equal(id.Hash, altID.Hash) || id.PartSetHeader.Equals(altID.PartSetHeader) {
+					t.Fatal("distinct fixtures")
+				}
+				test := func(u int32, mode string) {
+					cs := &State{rec: &recovery{x: instance, path: packet, pick: active}}
+					cs.Logger = log.NewNopLogger()
+					cs.Height = 1
+					cs.Round = R
+					cs.state.ChainID = chain
+					cs.state.ConsensusParams.Block.MaxBytes = 1 << 20
+					cs.state.Validators = vals
+					cs.Validators = cs.docketProjection()
+					cs.Votes = cstypes.NewHeightVoteSet(chain, 1, vals)
+					cs.Votes.SetRound(R + 1)
+					b, ps, requested := block, parts, id
+					if mode == "wrong_author" {
+						b, ps, requested = candidate(owner(R+1), 1)
+					}
+					p := types.NewProposal(1, R, u, requested)
+					p.Timestamp = now
+					signer := active.Leader
+					if mode == "wrong_signer" {
+						signer = owner(R + 1)
+					}
+					sig, err := sk[signer].Sign(types.ProposalSignBytes(chain, p.ToProto()))
+					docket.Must(err)
+					p.Signature = sig
+					err = cs.defaultSetProposal(p)
+					if mode == "invalid_pol" || mode == "wrong_signer" {
+						want := ErrInvalidProposalPOLRound
+						if mode == "wrong_signer" {
+							want = ErrInvalidProposalSignature
+						}
+						if err != want || cs.Proposal != nil {
+							t.Fatal("outer validation")
+						}
+						report[mode]++
+						return
+					}
+					docket.Must(err)
+					if cs.Proposal == nil {
+						t.Fatal("missing envelope")
+					}
+					if mode == "wrong_parts" {
+						ps = altParts
+					}
+					cs.ProposalBlock, cs.ProposalBlockParts = b, ps
+					_, ownerErr := instance.Author(b.Txs[0], docket.Hex(b.ProposerAddress))
+					if (ownerErr != nil) != (mode == "wrong_author") {
+						t.Fatal("author replay")
+					}
+					expected := false
+					label := mode
+					if u < 0 {
+						if mode == "fresh" {
+							expected = birth == R
+							if expected {
+								label = "valid_fresh"
+							} else if source.Leader == active.Leader {
+								label = "other_round_same_owner"
+							} else {
+								label = "other_round_other_owner"
+							}
+						}
+					} else {
+						target := id
+						count := r.Q()
+						switch mode {
+						case "exact":
+							expected = birth <= u
+							if expected {
+								label = "valid_relay"
+							} else {
+								label = "birth_after_pol"
+							}
+						case "short":
+							count--
+						case "different":
+							target = altID
+						case "part_header_only":
+							target.PartSetHeader = altID.PartSetHeader
+						case "nil":
+							target = types.BlockID{}
+						default:
+							t.Fatal("unexpected experiment")
+						}
+						for i := int32(0); i < int32(count); i++ {
+							a, _ := vals.GetByIndex(i)
+							v := &types.Vote{Height: 1, Round: u, Type: proto.PrevoteType, BlockID: target, Timestamp: now, ValidatorAddress: a, ValidatorIndex: i}
+							sig, err := sk[docket.Hex(a)].Sign(types.VoteSignBytes(chain, v.ToProto()))
+							docket.Must(err)
+							v.Signature = sig
+							added, err := cs.Votes.AddVote(v, "", false)
+							docket.Must(err)
+							if !added {
+								t.Fatal("prevote fixture")
+							}
+						}
+						got, majority := cs.Votes.Prevotes(u).TwoThirdsMajority()
+						if majority != (mode != "short") || (majority && !got.Equals(target)) {
+							t.Fatal("majority fixture")
+						}
+					}
+					if cs.docketEnvelope() != expected || cs.isProposalComplete() != expected {
+						t.Fatalf("case %s n=%d r=%d birth=%d u=%d", label, n, R, birth, u)
+					}
+					report[label]++
+				}
+				test(-1, "fresh")
+				if birth == R {
+					test(-1, "wrong_signer")
+					test(-1, "wrong_author")
+					test(-1, "wrong_parts")
+					test(-2, "invalid_pol")
+					test(R, "invalid_pol")
+				}
+				for _, u := range unique(0, R-1, birth) {
+					if u >= R {
+						continue
+					}
+					for _, mode := range []string{"exact", "short", "different", "part_header_only", "nil"} {
+						test(u, mode)
+					}
+				}
+			}
+		}
+	}
+	data, err := json.Marshal(report)
+	docket.Must(err)
+	t.Logf("envelope-observations=%s", data)
+}

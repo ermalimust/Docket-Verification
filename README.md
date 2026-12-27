@@ -5,7 +5,26 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
-## Three-region experiment
+## Period settlement and native rounds
+
+The current study is in [period/](period/README.md). Work accepted in
+one period determines a shared bonus for the next one. A block records
+its creation round and can be relayed with native prevote evidence.
+This version uses native round progression and has no additional
+timeout certificate or round-128 stop. It still has finite native
+counters and assumes equal voting power.
+
+The new public artifact provides [the protocol changes](period/period.patch),
+[trial records](period/data/), [comparison tables](period/tables/),
+[finite models](period/formal/), and separate instructions for
+recounting, rebuilding and replaying. Start with
+`python -B period/verify_all.py` from this directory.
+It also includes the loaded regional process-stop controls, a live
+local queue experiment and the prearranged issuer replacement.
+The following directories preserve the earlier designs for comparison.
+Their measurements cannot be pooled with the period study.
+
+## Earlier three-region experiment
 
 The [five-machine data, drivers and replay guide](regional/README.md) extend
 the [single-host release](https://github.com/ermalimust/Docket-Verification/tree/v1.0.0).
@@ -133,6 +152,7 @@ The patch files include contextual source lines. The original
 [license](code/third_party/cometbft/LICENSE.txt) and
 [notice](code/third_party/cometbft/NOTICE.txt) are included for those
 upstream materials. Local changes are represented by the patch files
-for initial proposer selection, certified rotation and recovery.
+for initial proposer selection, certified rotation, recovery, and
+the subsequent period-settlement revision.
 Consult [the frozen build inputs](code/comet/source.json) and each patch for
 the exact relationship to that version.

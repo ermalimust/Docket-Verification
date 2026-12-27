@@ -1,0 +1,39 @@
+{
+  "sender": "8f17e9262459a1da5e525d396e31478a29e73ff6b5d65741d4a52999b3af8645",
+  "application": "f986e242154c38c6891e04f1ce5d4ef126f2895749c4539e75192043379f0a72",
+  "engine": "45872788e93a2ae1e6e28137e24bb118e84835f5dd217fe548ebe801f29666dd",
+  "rows": [
+    {
+      "rep": 1,
+      "clock": "clocks-1.json.gz",
+      "source": "b0ca69beec52e0028294fc7bbda6970bf1db62cd90d88a5c716cfca71df4c919",
+      "sha256": "ea9d2d5ea2969015dadeb58612ef6b9cca689c130641b4613e9f25f749ac49e9",
+      "rank99_us": 1585445,
+      "observed": 12213
+    },
+    {
+      "rep": 2,
+      "clock": "clocks-2.json.gz",
+      "source": "e32b2667d359970b18f3ac9eef049f77a63dbf00256316a43b97af31b4c6c1cd",
+      "sha256": "9886d89ce532ae520978325107994f1631773afe5892fd3d9489bb5f0803590e",
+      "rank99_us": 1551632,
+      "observed": 12288
+    },
+    {
+      "rep": 3,
+      "clock": "clocks-3.json.gz",
+      "source": "977a79a6f9afb1be83223da8015d0fab4bebe3a61f00d7961ef622cda9a26252",
+      "sha256": "a4ae0f4d0208590cea89238fdb05563fbb6a78f019bf521730595b236e0adc21",
+      "rank99_us": 1685184,
+      "observed": 12288
+    },
+    {
+      "rep": 4,
+      "clock": "clocks-4.json.gz",
+      "source": "fb0f8b8e178e0b67d5f667f14f929bdd08c33a2cf2e8921b9ef865c8952671ba",
+      "sha256": "511f6e6e07bc0e0873a34714a89c8d87ec4e9452e7e3d311d0cb0241d18499b8",
+      "rank99_us": 1986056,
+      "observed": 12278
+    }
+  ]
+}

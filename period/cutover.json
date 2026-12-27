@@ -1,0 +1,150 @@
+[
+  {
+    "counts": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    ],
+    "duplicate_rejected": 0,
+    "misissued": false,
+    "period": 20,
+    "reopens": 7,
+    "spent": 7,
+    "stale_rejected": 59
+  },
+  {
+    "counts": [
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        8,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    ],
+    "duplicate_rejected": 59,
+    "misissued": true,
+    "period": 20,
+    "reopens": 7,
+    "spent": 8,
+    "stale_rejected": 59
+  },
+  {
+    "counts": [
+      [
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28
+      ],
+      [
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28
+      ],
+      [
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28
+      ]
+    ],
+    "duplicate_rejected": 0,
+    "misissued": false,
+    "period": 200,
+    "reopens": 7,
+    "spent": 7,
+    "stale_rejected": 599
+  },
+  {
+    "counts": [
+      [
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28
+      ],
+      [
+        80,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      [
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28
+      ]
+    ],
+    "duplicate_rejected": 599,
+    "misissued": true,
+    "period": 200,
+    "reopens": 7,
+    "spent": 8,
+    "stale_rejected": 599
+  }
+]

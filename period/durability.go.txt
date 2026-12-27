@@ -1,0 +1,70 @@
+var sample []byte
+var saved1188, saved1189 []byte
+opened, pending, refusals := 0,0,0
+load := func(p string)[]byte{x,err:=os.ReadFile(p);docket.Must(err);return x}
+same:=func(b *Application){
+  if !bytes.Equal(docket.Encode(a.state),docket.Encode(b.state))||!reflect.DeepEqual(a.spent,b.spent)||!reflect.DeepEqual(a.exact,b.exact){t.Fatalf("mismatch at %d",a.state.Height)}
+}
+open:=func()*Application{b,err:=NewApplication(dir,cfg);docket.Must(err);return b}
+refuse:=func(){
+ if _,err:=NewApplication(dir,cfg);err==nil{t.Fatal("incomplete committed history accepted")}
+ refusals++
+}
+for h:=int64(1);h<=1210;h++{
+ x,e:=docket.New(r,h,docket.ID("previous",h),init.AppHash,projection(a.state));docket.Must(e)
+ k,e:=x.Replay(x.Empty());docket.Must(e)
+ who,e:=hex.DecodeString(k.Leader);docket.Must(e)
+ docket.Must(os.WriteFile(file,bytes.Repeat([]byte{byte(h)},128),0600))
+ task,e:=workpolicy.BuildTask(file,fmt.Sprintf("job-%09d",h),64);docket.Must(e)
+ claim,e:=workpolicy.IssueClaim(cfg,sk,task,r.Members[0].Address,"original-123",1,2000);docket.Must(e)
+ txs:=[][]byte{docket.Encode(x.Empty()),docket.Encode(claim)}
+ if h==1190{
+   alt,err:=workpolicy.IssueClaim(cfg,sk,task,r.Members[1].Address,"reassigned-123",1,2000);docket.Must(err)
+   sample=docket.Encode(alt)
+ }
+ req:=&abci.RequestPrepareProposal{Height:h,MaxTxBytes:1<<20,ProposerAddress:who,Txs:txs}
+ res,e:=a.PrepareProposal(ctx,req);docket.Must(e)
+ if len(res.Txs)!=3{t.Fatalf("missing admission at %d",h)}
+ execute:=func(b *Application)[]byte{
+  accepted,err:=b.ProcessProposal(ctx,&abci.RequestProcessProposal{Txs:res.Txs,Height:h,ProposerAddress:who});docket.Must(err)
+  if !accepted.IsAccepted(){t.Fatalf("proposal %d",h)}
+  f,err:=b.FinalizeBlock(ctx,&abci.RequestFinalizeBlock{Txs:res.Txs,Height:h,ProposerAddress:who});docket.Must(err)
+  _,err=b.Commit(ctx,&abci.RequestCommit{});docket.Must(err)
+  return f.AppHash
+ }
+ expected:=execute(a)
+ if len(a.spent)!=int(h)||len(a.exact)!=int(h)||a.state.Height!=h{t.Fatal("lost admission")}
+ if h==1188{saved1188=load(a.statePath)}
+ if h==1189{saved1189=load(a.statePath)}
+ if h==1190{
+  head:=load(a.statePath);delta:=load(a.jfile(h))
+  // All following disk states exist only in t.TempDir(). Reconstruct
+  // the publication boundary after writing the delta and before the head.
+  docket.Must(docket.Atomic(a.statePath,saved1189))
+  b:=open()
+  if b.state.Height!=1189||len(b.spent)!=1189||len(b.exact)!=1189{t.Fatal("published tentative change")}
+  if !bytes.Equal(execute(b),expected)||!bytes.Equal(head,load(a.statePath))||!bytes.Equal(delta,load(a.jfile(h))){t.Fatal("different bytes on replay")}
+  same(b);pending++
+  docket.Must(docket.Atomic(a.statePath,saved1188));refuse()
+  docket.Must(docket.Atomic(a.statePath,head))
+  path:=a.jfile(h);tmp:=file+".saved"
+  docket.Must(os.Rename(path,tmp));refuse();docket.Must(os.Rename(tmp,path))
+  docket.Must(docket.Atomic(path,delta[:len(delta)/2]));refuse()
+  docket.Must(docket.Atomic(path,load(a.jfile(h-1))));refuse()
+  docket.Must(docket.Atomic(path,delta))
+ }
+ if h==1189||h==1190||h==1191||h==1199||h==1200||h==1210{
+  b:=open();same(b);opened++
+  if h>=1190{
+   check,err:=b.CheckTx(ctx,&abci.RequestCheckTx{Tx:sample});docket.Must(err)
+   if check.Code==0{t.Fatal("job credited twice")}
+  }
+  if h==1200{
+   for i,v:=range b.state.Validators{w:=int64(1);if i==0{w=4};if v.Priority!=0||v.Work!=0||v.Weight!=w{t.Fatal("wrong settlement")}}
+  }
+  a=b
+ }
+ init.AppHash=expected
+}
+fmt.Println("PERSIST",a.state.Height,len(a.exact),len(a.spent),opened,pending,refusals)
+}
