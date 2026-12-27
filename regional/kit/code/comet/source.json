@@ -1,0 +1,16 @@
+{
+  "original": "d0b6c86c6f9412195bd1c816fcbcb15dcd308ff083fb6f2bd15914abd76c3c1f",
+  "prefix": "experiments/code/cometbft_integration/",
+  "files": {
+    "UPSTREAM.json": "a010a8dc4f1a65b67b38f2179b96ed88e454f33261027f7351d2dea6494a7a0c",
+    "app/application.go": "ab43d0d3627ffd69d84a9dcd86f2f39b2c287ca12062bca1eef3f5b1bdc5eff8",
+    "app/application_test.go": "0ec365dc76006b4ff70ff8c9a4d297591c062bf5774dbd5dfb945915c7f10117",
+    "cmd/accuchain-app/main.go": "d9d2e79e1e79e73bfe88f65d9d0e31ac7ba8f5460673f25edccdbe2b8457b990",
+    "cmd/policytool/main.go": "b319934a9fc07e625d2e392d3d2c58180ca9c549a8ebb89be51654ca9a0b8a2d",
+    "go.mod": "12abb7aa92e4fd8368ef3b80ff4d13d6f4f5c6ddeae58566d5e3cc666557e775",
+    "go.sum": "1aaa4f4acb4c869372882f8c0a32fe91968561285b1d85a81d07466b5c54d146",
+    "patches/0001-committed-round0-scheduler.patch": "4f5feee1f1458844a5f4938b12bddf0987cfd50a51ea71f4bf70157fc33d2499",
+    "workpolicy/policy.go": "74b5c10704a947472f9f3f44481bfc09105ffbd6b1b599eacfa98b61228a1d30",
+    "workpolicy/policy_test.go": "bcfa4e793fc186e9e0a7fa51086d2a7ea39ad6365b3d99662d886de3490e7e87"
+  }
+}

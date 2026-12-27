@@ -5,7 +5,16 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
-## Run the saved checks
+## Three-region experiment
+
+The [five-machine data, drivers and replay guide](regional/README.md) extend
+the [single-host release](https://github.com/ermalimust/Docket-Verification/tree/v1.0.0).
+From the repository root, run `python -B regional/verify.py` for the
+regional recount. A second command in the guide enables native replay.
+The original release remains available at tag `v1.0.0` with its original
+checksums. The current root manifest covers both sets of files.
+
+## Run the single-host and earlier checks
 
 Extract the archive into a fresh directory, or clone the tagged source.
 Run from the directory containing `SHA256SUMS`. A short local path helps
@@ -48,7 +57,7 @@ To regenerate the three-panel figure, install NumPy and Matplotlib and run
 `python -B tools/final_fig.py --output load.pdf`. This uses the eight-second
 timing windows only.
 
-## Main results
+## Single-host results
 
 All 162 recovery networks used the same T validator build. They covered
 2,076 common heights. The controlled matrix had 51 recovered locks with
@@ -101,9 +110,9 @@ does not isolate the cost of any individual write in T.
 Comparing P and T measures their combined difference. D and T also differ in
 more than storage. **G** and **L** are separate signed prototypes.
 
-All new trials use one host. T requires equal native powers and a fixed
+The v1.0.0 trials in this section use one host. T requires equal native powers and a fixed
 validator set of 4, 7, 10, 13 or 16 members. Recovery tests use 4 and 7.
-Timing tests use 4. The transport for certificates is local. Results do not
+Timing tests use 4. Here, the transport for certificates is local. Results do not
 describe geographic performance, device power loss or unconditional progress.
 Neither individual client requests nor peer copies are independent networks.
 

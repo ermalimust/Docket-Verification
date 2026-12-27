@@ -1,0 +1,432 @@
+diff --git a/external/cometbft-v0.39.3/consensus/state.go b/external/cometbft-v0.39.3/consensus/state.go
+--- a/external/cometbft-v0.39.3/consensus/state.go
++++ b/external/cometbft-v0.39.3/consensus/state.go
+@@ -1,6 +1,7 @@
+ package consensus
+ 
+ import (
++	"github.com/cometbft/cometbft/docket"
+ 	"bytes"
+ 	"context"
+ 	"errors"
+@@ -135,6 +136,8 @@
+ 
+ 	// offline state sync height indicating to which height the node synced offline
+ 	offlineStateSyncHeight int64
++	rec *recovery
++	proofReady chan docket.Packet
+ }
+ 
+ // StateOption sets an optional parameter on the State.
+@@ -321,6 +324,7 @@
+ 		}
+ 	}
+ 
++	if err:=cs.docketBegin();err!=nil{return fmt.Errorf("T signer admission: %w",err)}
+ 	// we need the timeoutRoutine for replay so
+ 	// we don't block on the tick chan.
+ 	// NOTE: we will get a build up of garbage go routines
+@@ -338,6 +342,7 @@
+ 	LOOP:
+ 		for {
+ 			err := cs.catchupReplay(cs.Height)
++			if err!=nil&&cs.rec!=nil{return fmt.Errorf("T replay stopped: %w",err)}
+ 			switch {
+ 			case err == nil:
+ 				break LOOP
+@@ -382,6 +387,7 @@
+ 		}
+ 	}
+ 
++	if err:=cs.docketResume();err!=nil{return fmt.Errorf("T recovery barrier: %w",err)}
+ 	if err := cs.evsw.Start(); err != nil {
+ 		return err
+ 	}
+@@ -748,6 +754,7 @@
+ 	cs.TriggeredTimeoutPrecommit = false
+ 
+ 	cs.state = state
++	docket.Must(cs.docketHeight())
+ 
+ 	// Finally fire events, broadcast RoundState and ConsensusParams
+ 	cs.newStep()
+@@ -756,9 +763,9 @@
+ 
+ func (cs *State) newStep() {
+ 	rs := cs.RoundStateEvent()
+-	if err := cs.wal.Write(rs); err != nil {
++	if cs.rec==nil||!cs.replayMode{if err := cs.wal.Write(rs); err != nil {
+ 		cs.Logger.Error("failed writing to WAL", "err", err)
+-	}
++	}}
+ 
+ 	cs.nSteps++
+ 
+@@ -825,19 +832,23 @@
+ 			}
+ 		}
+ 
++		if cs.docketDrain(){continue}
+ 		rs := cs.RoundState
+ 		var mi msgInfo
+ 
+ 		select {
++		case proof:=<-cs.proofReady:cs.docketReady(proof)
+ 		case <-cs.txNotifier.TxsAvailable():
+ 			cs.handleTxsAvailable()
+ 
+ 		case mi = <-cs.peerMsgQueue:
++			if cs.docketDefer(mi){continue}
+ 			cs.Logger.Debug("Received message from cs.peerMsgQueue", "peer", mi.PeerID)
+ 
+ 			// Peer messages are buffered; signed self-messages are handled via
+ 			// internalMsgQueue with WriteSync.
+ 			if err := cs.wal.Write(mi); err != nil {
++				if cs.rec!=nil{panic(err)}
+ 				cs.Logger.Error("failed writing to WAL", "err", err)
+ 			}
+ 
+@@ -863,6 +874,7 @@
+ 
+ 		case ti := <-cs.timeoutTicker.Chan(): // tockChan:
+ 			if err := cs.wal.Write(ti); err != nil {
++				if cs.rec!=nil{panic(err)}
+ 				cs.Logger.Error("failed writing to WAL", "err", err)
+ 			}
+ 
+@@ -1003,6 +1015,7 @@
+ 
+ func (cs *State) handleTimeout(ti timeoutInfo, rs cstypes.RoundState) {
+ 	cs.Logger.Debug("received tock", "timeout", ti.Duration, "height", ti.Height, "round", ti.Round, "step", ti.Step)
++	if ti.Step==proofStep&&cs.replayMode{cs.docketEnter(ti);return}
+ 
+ 	// timeouts must be for current height, round, step
+ 	if ti.Height != rs.Height || ti.Round < rs.Round || (ti.Round == rs.Round && ti.Step < rs.Step) {
+@@ -1044,7 +1057,7 @@
+ 
+ 		cs.emitPrecommitTimeoutMetrics(ti.Round)
+ 		cs.enterPrecommit(ti.Height, ti.Round)
+-		cs.enterNewRound(ti.Height, ti.Round+1)
++		if cs.rec!=nil{cs.docketExpiry(ti)}else{cs.enterNewRound(ti.Height,ti.Round+1)}
+ 
+ 	default:
+ 		panic(cmterrors.ErrInvalidField{Field: "timeout_step"})
+@@ -1107,10 +1120,15 @@
+ 
+ 	// increment validators if necessary
+ 	validators := cs.Validators
+-	if cs.Round < round {
+-		validators = validators.Copy()
+-		validators.IncrementProposerPriority(cmtmath.SafeSubInt32(round, cs.Round))
+-	}
++	if cs.rec!=nil{
++		if cs.Step==cstypes.RoundStepCommit{return}
++		if int32(len(cs.rec.path.Path))!=round{cs.docketNeed(round);return}
++		validators=cs.docketProjection()
++		docket.Trace("round",height,round,map[string]any{"leader":cs.rec.pick.Leader,"prefix":cs.rec.pick.Root,"lock":blockKey(cs.LockedBlock,cs.LockedBlockParts),"replay":cs.replayMode})
++	}else if cs.Round<round{
++		validators=validators.Copy()
++		validators.IncrementProposerPriority(cmtmath.SafeSubInt32(round,cs.Round))
++	}
+ 
+ 	// Setup new round
+ 	// we don't fire newStep for this step,
+@@ -1244,6 +1262,10 @@
+ }
+ 
+ func (cs *State) defaultDecideProposal(height int64, round int32) {
++	if cs.rec!=nil{
++		if cs.replayMode{cs.docketProposalReplay();return}
++		if docket.Gate("silent",height,round){docket.Trace("silent",height,round,cs.rec.pick.Leader);return}
++	}
+ 	var block *types.Block
+ 	var blockParts *types.PartSet
+ 
+@@ -1272,16 +1294,19 @@
+ 	// Flush the WAL. Otherwise, we may not recompute the same proposal to sign,
+ 	// and the privValidator will refuse to sign anything.
+ 	if err := cs.wal.FlushAndSync(); err != nil {
++		if cs.rec!=nil{panic(err)}
+ 		cs.Logger.Error("failed flushing WAL to disk")
+ 	}
+ 
+ 	// Make proposal
+ 	propBlockID := types.BlockID{Hash: block.Hash(), PartSetHeader: blockParts.Header()}
+ 	proposal := types.NewProposal(height, round, cs.ValidRound, propBlockID)
++	if cs.rec!=nil{cs.docketProposal(proposal)}
+ 	p := proposal.ToProto()
+ 	if err := cs.privValidator.SignProposal(cs.state.ChainID, p); err == nil {
+ 		proposal.Signature = p.Signature
+ 
++		if cs.rec!=nil{docket.Trace("envelope",height,round,map[string]any{"author":docket.Hex(block.ProposerAddress),"proposal":proposal,"signer":cs.rec.pick.Leader})}
+ 		// send proposal and block parts on internal msg queue
+ 		cs.sendInternalMessage(msgInfo{&ProposalMessage{proposal}, ""})
+ 
+@@ -1302,6 +1327,7 @@
+ 	if cs.Proposal == nil || cs.ProposalBlock == nil {
+ 		return false
+ 	}
++	if cs.rec!=nil{return cs.docketEnvelope()}
+ 	// we have the proposal. if there's a POLRound,
+ 	// make sure we have the prevotes from it too
+ 	if cs.Proposal.POLRound < 0 {
+@@ -1347,6 +1373,7 @@
+ 
+ 	proposerAddr := cs.privValidatorPubKey.Address()
+ 
++	if cs.rec!=nil{ctx=docket.WithPacket(ctx,cs.rec.path)}
+ 	ret, err := cs.blockExec.CreateProposalBlock(ctx, cs.Height, cs.state, lastExtCommit, proposerAddr)
+ 	if err != nil {
+ 		panic(err)
+@@ -1394,6 +1421,7 @@
+ 		return
+ 	}
+ 
++	if cs.rec!=nil&&!cs.docketEnvelope(){cs.signAddVote(cmtproto.PrevoteType,nil,types.PartSetHeader{},nil);return}
+ 	// If ProposalBlock is nil, prevote nil.
+ 	if cs.ProposalBlock == nil {
+ 		logger.Debug("prevote step: ProposalBlock is nil")
+@@ -1483,6 +1511,7 @@
+ // else, precommit nil otherwise.
+ func (cs *State) enterPrecommit(height int64, round int32) {
+ 	logger := cs.Logger.With("height", height, "round", round)
++	if cs.rec!=nil&&round>cs.Round{return}
+ 
+ 	if cs.Height != height || round < cs.Round || (cs.Round == round && cstypes.RoundStepPrecommit <= cs.Step) {
+ 		logger.Debug(
+@@ -1604,6 +1633,7 @@
+ 
+ // Enter: any +2/3 precommits for next round.
+ func (cs *State) enterPrecommitWait(height int64, round int32) {
++	if cs.rec!=nil&&round>cs.Round{return}
+ 	logger := cs.Logger.With("height", height, "round", round)
+ 
+ 	if cs.Height != height || round < cs.Round || (cs.Round == round && cs.TriggeredTimeoutPrecommit) {
+@@ -1756,6 +1786,10 @@
+ 		panic(fmt.Errorf("+2/3 committed an invalid block: %w", err))
+ 	}
+ 
++	if cs.rec!=nil{
++		packet,err:=docket.Decode(block.Txs[0]);docket.Must(err)
++		if int32(len(packet.Path))>cs.CommitRound{panic("creation round exceeds committing round")}
++	}
+ 	cs.calculatePrecommitMessageDelayMetrics()
+ 
+ 	logger.Info(
+@@ -1783,6 +1817,10 @@
+ 		logger.Debug("calling finalizeCommit on already stored block", "height", block.Height)
+ 	}
+ 
++	if cs.rec!=nil{
++		docket.Trace("decision",height,cs.CommitRound,map[string]any{"key":voteKey(blockID),"author":docket.Hex(block.ProposerAddress),"seenAt":cs.Round})
++		docket.Gate("after-store",height,cs.CommitRound)
++	}
+ 	fail.Fail() // XXX
+ 
+ 	// Write EndHeightMessage{} for this height, implying that the blockstore
+@@ -1826,6 +1864,7 @@
+ 		panic(fmt.Sprintf("failed to apply block; error %v", err))
+ 	}
+ 
++	if cs.rec!=nil{docket.Trace("applied",height,cs.CommitRound,docket.Hex(stateCopy.AppHash))}
+ 	fail.Fail() // XXX
+ 
+ 	// must be called before we update state
+@@ -2461,6 +2500,7 @@
+ 		}
+ 	}
+ 
++	if cs.rec!=nil{cs.docketVote(vote)}
+ 	recoverable, err := types.SignAndCheckVote(vote, cs.privValidator, cs.state.ChainID, extEnabled && (msgType == cmtproto.PrecommitType))
+ 	if err != nil && !recoverable {
+ 		panic(fmt.Sprintf("non-recoverable error when signing vote %v: %v", vote, err))
+@@ -2513,6 +2553,7 @@
+ 		return
+ 	}
+ 
++	if cs.rec!=nil&&cs.replayMode{cs.docketRebuildVote(msgType,hash,header);return}
+ 	// TODO: pass pubKey to signVote
+ 	vote, err := cs.signVote(msgType, hash, header, block)
+ 	if err != nil {
+@@ -2525,6 +2566,10 @@
+ 		panic(fmt.Errorf("vote extension absence/presence does not match extensions enabled %t!=%t, height %d, type %v",
+ 			hasExt, extEnabled, vote.Height, vote.Type))
+ 	}
++	if cs.rec!=nil{
++		docket.Trace("signed",cs.Height,cs.Round,vote)
++		if vote.Type==cmtproto.PrecommitType&&!vote.BlockID.IsZero(){docket.Gate("signed-unsent",cs.Height,cs.Round)}
++	}
+ 	cs.sendInternalMessage(msgInfo{&VoteMessage{vote}, ""})
+ 	cs.Logger.Debug("signed and pushed vote", "height", cs.Height, "round", cs.Round, "vote", vote)
+ }
+diff --git a/external/cometbft-v0.39.3/state/execution.go b/external/cometbft-v0.39.3/state/execution.go
+--- a/external/cometbft-v0.39.3/state/execution.go
++++ b/external/cometbft-v0.39.3/state/execution.go
+@@ -1,6 +1,7 @@
+ package state
+ 
+ import (
++	"github.com/cometbft/cometbft/docket"
+ 	"bytes"
+ 	"context"
+ 	"errors"
+@@ -146,7 +147,7 @@
+ 		ctx,
+ 		&abci.RequestPrepareProposal{
+ 			MaxTxBytes:         maxDataBytes,
+-			Txs:                block.Txs.ToSliceOfBytes(),
++			Txs:                docket.Prepend(ctx, block.Txs.ToSliceOfBytes()),
+ 			LocalLastCommit:    buildExtendedCommitInfoFromStore(lastExtCommit, blockExec.store, state.InitialHeight, state.ConsensusParams.ABCI),
+ 			Misbehavior:        block.Evidence.Evidence.ToABCI(),
+ 			Height:             block.Height,
+@@ -204,6 +205,7 @@
+ // Validation does not mutate state, but does require historical information from the stateDB,
+ // ie. to verify evidence from a validator at an old height.
+ func (blockExec *BlockExecutor) ValidateBlock(state State, block *types.Block) error {
++	if err:=blockExec.checkDocket(state,block);err!=nil{return err}
+ 	return blockExec.validateBlockAndCheckEvidence(state, block)
+ }
+ 
+@@ -212,6 +214,7 @@
+ //
+ // This should only be used if you know that the LastCommit has already been validated elsewhere.
+ func (blockExec *BlockExecutor) ValidateBlockSkipLastCommit(state State, block *types.Block) error {
++	if err:=blockExec.checkDocket(state,block);err!=nil{return err}
+ 	return blockExec.validateBlockAndCheckEvidence(state, block, withSkipLastCommit)
+ }
+ 
+@@ -278,6 +281,7 @@
+ }
+ 
+ func (blockExec *BlockExecutor) applyBlock(state State, blockID types.BlockID, block *types.Block) (State, error) {
++	if err:=blockExec.checkDocket(state,block);err!=nil{return state,err}
+ 	startTime := time.Now().UnixNano()
+ 	abciResponse, err := blockExec.proxyApp.FinalizeBlock(context.TODO(), &abci.RequestFinalizeBlock{
+ 		Hash:               block.Hash(),
+@@ -318,6 +322,7 @@
+ 		return state, err
+ 	}
+ 
++	docket.Gate("after-finalize",block.Height,-1)
+ 	fail.Fail() // XXX
+ 
+ 	// validate the validator updates and convert to CometBFT types
+@@ -350,6 +355,7 @@
+ 		return state, fmt.Errorf("commit failed for application: %v", err)
+ 	}
+ 
++	docket.Gate("after-commit",block.Height,-1)
+ 	// Update evpool with the latest state.
+ 	blockExec.evpool.Update(state, block.Evidence.Evidence)
+ 
+diff --git a/external/cometbft-v0.39.3/state/accuchain_scheduler.go b/external/cometbft-v0.39.3/state/accuchain_scheduler.go
+--- a/external/cometbft-v0.39.3/state/accuchain_scheduler.go
++++ b/external/cometbft-v0.39.3/state/accuchain_scheduler.go
+@@ -54,6 +54,7 @@
+ 	Validators      []accuChainSchedulerValidator `json:"validators"`
+ 	AcceptedIDs     []string                      `json:"accepted_ids"`
+ 	Nullifiers      []string                      `json:"nullifiers"`
++	TimeoutEpoch string `json:"timeout_epoch,omitempty"`
+ }
+ 
+ func loadAccuChainCommittedState(
+diff --git a/code/cometbft_integration/app/application.go b/code/cometbft_integration/app/application.go
+--- a/code/cometbft_integration/app/application.go
++++ b/code/cometbft_integration/app/application.go
+@@ -1,6 +1,7 @@
+ package app
+ 
+ import (
++	"github.com/cometbft/cometbft/docket"
+ 	"bytes"
+ 	"context"
+ 	"crypto/sha256"
+@@ -60,6 +61,7 @@
+ 	Validators      []ValidatorState `json:"validators"`
+ 	AcceptedIDs     []string         `json:"accepted_ids"`
+ 	Nullifiers      []string         `json:"nullifiers"`
++	TimeoutEpoch string `json:"timeout_epoch,omitempty"`
+ }
+ 
+ type Application struct {
+@@ -96,6 +98,7 @@
+ 			Nullifiers:      []string{},
+ 		},
+ 	}
++	if rules:=docket.Active();rules!=nil{application.state.TimeoutEpoch=rules.Epoch()}
+ 	if raw, err := os.ReadFile(application.statePath); err == nil {
+ 		if err := strictDecode(raw, &application.state); err != nil {
+ 			return nil, fmt.Errorf("load application state: %w", err)
+@@ -132,6 +135,7 @@
+ 		_, digest, err := marshalState(application.state)
+ 		return &abci.ResponseInitChain{AppHash: digest}, err
+ 	}
++	if rules:=docket.Active();rules!=nil&&rules.Chain!=request.ChainId{return nil,errors.New("wrong T chain")}
+ 	if len(request.Validators) == 0 {
+ 		return nil, errors.New("InitChain requires at least one validator")
+ 	}
+@@ -148,6 +152,7 @@
+ 	sort.Slice(application.state.Validators, func(i, j int) bool {
+ 		return application.state.Validators[i].Address < application.state.Validators[j].Address
+ 	})
++	if err:=checkEpoch(application.state);err!=nil{return nil,err}
+ 	if err := validateState(application.state, application.config); err != nil {
+ 		return nil, err
+ 	}
+@@ -168,6 +173,7 @@
+ func (application *Application) PrepareProposal(_ context.Context, request *abci.RequestPrepareProposal) (*abci.ResponsePrepareProposal, error) {
+ 	application.mu.Lock()
+ 	defer application.mu.Unlock()
++	if docket.Active()!=nil{return application.prepareT(request)}
+ 	state := cloneState(application.state)
+ 	selected := make([][]byte, 0, len(request.Txs))
+ 	totalBytes := int64(0)
+@@ -207,7 +213,7 @@
+ func (application *Application) ProcessProposal(_ context.Context, request *abci.RequestProcessProposal) (*abci.ResponseProcessProposal, error) {
+ 	application.mu.Lock()
+ 	defer application.mu.Unlock()
+-	if _, _, _, err := application.verifyProposal(request.Txs, request.Height); err != nil {
++	if _,_,_,err:=application.checkedProposal(request.Txs,request.Height,request.ProposerAddress);err!=nil{
+ 		return &abci.ResponseProcessProposal{Status: abci.ResponseProcessProposal_REJECT}, nil
+ 	}
+ 	return &abci.ResponseProcessProposal{Status: abci.ResponseProcessProposal_ACCEPT}, nil
+@@ -216,7 +222,7 @@
+ func (application *Application) FinalizeBlock(_ context.Context, request *abci.RequestFinalizeBlock) (*abci.ResponseFinalizeBlock, error) {
+ 	application.mu.Lock()
+ 	defer application.mu.Unlock()
+-	state, raw, digest, err := application.verifyProposal(request.Txs, request.Height)
++	state,raw,digest,err:=application.checkedProposal(request.Txs,request.Height,request.ProposerAddress)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("FinalizeBlock received proposal not accepted by ProcessProposal: %w", err)
+ 	}
+@@ -307,13 +313,7 @@
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	temporary := application.statePath + ".tmp"
+-	if err := os.WriteFile(temporary, append(raw, '\n'), 0o600); err != nil {
+-		return nil, err
+-	}
+-	if err := os.Rename(temporary, application.statePath); err != nil {
+-		return nil, err
+-	}
++	if err:=docket.Atomic(application.statePath,append(raw,'\n'));err!=nil{return nil,err}
+ 	application.state = cloneState(*application.staged)
+ 	application.staged = nil
+ 	return &abci.ResponseCommit{}, nil
+@@ -360,6 +360,7 @@
+ 	}
+ 	state.AcceptedIDs = insertSorted(state.AcceptedIDs, exactID)
+ 	state.Nullifiers = insertSorted(state.Nullifiers, nullifier)
++	if claim.Amount<0 || state.Validators[validatorIndex].Work>int64(^uint64(0)>>1)-claim.Amount{return errors.New("work overflow")}
+ 	state.Validators[validatorIndex].Work += claim.Amount
+ 	state.Validators[validatorIndex].Weight = Baseline + min(state.Validators[validatorIndex].Work, WorkCap)
+ 	return nil
+@@ -431,6 +432,7 @@
+ }
+ 
+ func validateState(state State, config workpolicy.Config) error {
++	if err:=checkEpoch(state);err!=nil{return err}
+ 	publicKey, err := config.PublicKey()
+ 	if err != nil {
+ 		return err

@@ -1,0 +1,20 @@
+--- a/external/cometbft-v0.39.3/docket/storage.go
++++ b/external/cometbft-v0.39.3/docket/storage.go
+@@ -166,6 +166,7 @@
+ 			if bytes.Equal(Encode(e), Encode(t)) {
+ 				return nil
+ 			}
++			Trace("intent-collision", t.Height, t.Round, []Intent{e, t})
+ 			return errors.New("different intent in a used slot")
+ 		}
+ 	}
+--- a/external/cometbft-v0.39.3/docket/transport.go
++++ b/external/cometbft-v0.39.3/docket/transport.go
+@@ -227,6 +227,7 @@
+ 			}
+ 		}
+ 	}
++	Gate("proof-ready", x.Base.Height, int32(len(p.Path)))
+ 	select {
+ 	case ready <- p:
+ 	case <-ctx.Done():

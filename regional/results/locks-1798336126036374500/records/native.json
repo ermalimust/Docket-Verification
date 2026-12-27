@@ -1,0 +1,38 @@
+[
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_1.json.gz",
+    "votes": 89
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_2.json.gz",
+    "votes": 87
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_3.json.gz",
+    "votes": 89
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_4.json.gz",
+    "votes": 89
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_5.json.gz",
+    "votes": 89
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_6.json.gz",
+    "votes": 89
+  }
+]

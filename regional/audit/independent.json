@@ -1,0 +1,24 @@
+{
+  "long": {
+    "after_window": 10939,
+    "by": 308173,
+    "observed": 319112,
+    "ok_missing": 0,
+    "planned": 319488,
+    "rejected": 0,
+    "sent": 319112,
+    "unissued": 376,
+    "unknown": 0
+  },
+  "low": {
+    "after_window": 14,
+    "by": 242,
+    "observed": 256,
+    "ok_missing": 0,
+    "planned": 256,
+    "rejected": 0,
+    "sent": 256,
+    "unissued": 0,
+    "unknown": 0
+  }
+}

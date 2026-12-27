@@ -1,0 +1,5 @@
+﻿index,rep,rate,arm,observations,observed_ge_10s,p99_ms,max_ms,height,observation_s,previous_observation_gap_ms,user_items_in_block,block_bytes,observed_ge_10s_in_block,decided_round,creation_depth,timeout_signers_last,commit_signers
+1,1,8,P,64,0,639.897,639.897,32,8.140242,396.39,3,3105,0,0,,,4
+2,1,8,A,64,0,710.885,710.885,19,4.211233,398.722,3,3251,0,0,,,4
+3,1,8,D,64,0,611.658,611.658,13,1.987645,312.479,4,3981,0,0,,,4
+4,1,8,T,64,0,707.847,707.847,24,6.458094,408.79,4,4378,0,0,0,,4

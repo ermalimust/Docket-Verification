@@ -1,0 +1,7 @@
+﻿index,case,repeat,heights,creation,decision,votes,lock_resumed,interrupted,quarantined,signed,paired,proof_not_ready,proof_caller_closed,proof_dial,proof_peer_dial,proof_timeout,proof_other,rpc_failures
+1,lock-conflict,1,9,0,2,89,1,1,0,16,16,11,3,0,0,0,0,0
+2,lock-conflict,2,9,0,2,87,1,1,0,19,19,9,5,0,0,0,0,0
+3,lock-conflict,3,9,0,2,89,1,1,0,17,17,11,5,0,0,0,0,1
+4,lock-conflict,4,9,0,2,89,1,1,0,14,14,8,5,0,0,0,0,2
+5,lock-conflict,5,9,0,2,89,1,1,0,18,18,9,6,0,0,0,0,0
+6,lock-conflict,6,9,0,2,89,1,1,0,18,18,14,4,0,0,0,0,0

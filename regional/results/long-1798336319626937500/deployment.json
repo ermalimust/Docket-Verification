@@ -1,0 +1,162 @@
+{
+  "hosts": [
+    {
+      "cpu": 4,
+      "freeGiB": 35,
+      "handshakeMs": 730,
+      "host": "3f0e4f73be68ce5fc45efc40aca20ce5325c39f090f57437e126c3fb94273718",
+      "kernel": "6.8.0-151-generic",
+      "leaf": "8f72d26b29f247046f9b8cb14d5bec5d6b40e5c20bcea6b92449d802ae90f3f7",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "role": 0
+    },
+    {
+      "cpu": 4,
+      "freeGiB": 35,
+      "handshakeMs": 633,
+      "host": "90fa458399d775d238b27f9fa3f3fe1865ab901f2d9ecb8a248358f0ae66130c",
+      "kernel": "6.8.0-151-generic",
+      "leaf": "ebdc705ab861db8f3820b53dc1723358406d2172e0bef546df60caf06cfb0e41",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "role": 1
+    },
+    {
+      "cpu": 4,
+      "freeGiB": 35,
+      "handshakeMs": 927,
+      "host": "398a4c574811ee18f2287df6c524773a372166f2d6dad5f77f36869b5ecc8325",
+      "kernel": "6.8.0-151-generic",
+      "leaf": "c7672fb5b1d2c0439ba888c0469d7fe3dd51e5c7b7a0e8fc8c267d64cc7355e2",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "role": 2
+    },
+    {
+      "cpu": 4,
+      "freeGiB": 35,
+      "handshakeMs": 1094,
+      "host": "693647e75199ee2bf1ac6d9d35f686c1dd49a0ff6a86230319f8fc52571e688d",
+      "kernel": "6.8.0-151-generic",
+      "leaf": "9177da07a1a8c528a96c7394a86b7607d3ad1a2b32bf85e460213dba8bb33ba8",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "role": 3
+    },
+    {
+      "cpu": 4,
+      "freeGiB": 34,
+      "handshakeMs": 311,
+      "host": "a1310b5ec8a4e24fec3e9322b77d213af1379b94b6c70519f7dcb8737cf4bb64",
+      "kernel": "6.8.0-151-generic",
+      "leaf": "a773fb0f63cdeb4e55dcf023e0389b76f2b9bd126225fde594823cdfd63c76cd",
+      "platform": "Linux",
+      "python": "3.12.3",
+      "role": 4
+    }
+  ],
+  "mode": "five-host-ssh",
+  "staged": {
+    "A-D-app": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "af63c0470589b9c908b410cf0efe42e3ceb0c14101aaab82fcfc147908a3611b"
+    },
+    "T-app": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "daee8e0fcb2762ee79601b52145f4bdbaa7111cf34709a55b2d4cc2a1007d75f"
+    },
+    "bench.py": {
+      "roles": [
+        4
+      ],
+      "sha256": "08155c0c30c12e36f018bc9b0a167f2066d80cc8ab995a5e51b300d912575507"
+    },
+    "bridge": {
+      "roles": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sha256": "105f42c9879e506be3e7b6cf73299672cdddee9e4f1f930451ddb35ce1f47fa8"
+    },
+    "compare.py": {
+      "roles": [
+        4
+      ],
+      "sha256": "2deef82c69044f88eaabb77f360bf330048993196d888152ca4721e2da7dccd7"
+    },
+    "control": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6"
+    },
+    "evaluate.py": {
+      "roles": [
+        4
+      ],
+      "sha256": "9528d4be8bd891b48ea6922b4797b2f7cdb4b3837942059e8ca738759b16c0ee"
+    },
+    "native": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f"
+    },
+    "postread.py": {
+      "roles": [
+        4
+      ],
+      "sha256": "bd73fcd4ea716f856fcef086629a8d88cc6a492d977c398563ea62c16b295032"
+    },
+    "recovery": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "55dc936386cd77f2169b8a3f7ebaf2df5dd45b765e86c1d3c45f5f8d59ae55ec"
+    },
+    "revised": {
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "e681e1906719ff2d9414e4e5cc7fccff012ee2cb5dd2b3e0b8343c56f820b91f"
+    },
+    "run.py": {
+      "roles": [
+        4
+      ],
+      "sha256": "37f1d54c8900e5280bafed0cc8b6befd806b492477099a72d5820fd9f4c3fb23"
+    },
+    "sender": {
+      "roles": [
+        4
+      ],
+      "sha256": "b7c828754b38a7440dd95a1fb0676ce6add89bb23d42d5db1cd9c9cfdfece23c"
+    }
+  }
+}

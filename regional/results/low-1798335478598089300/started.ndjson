@@ -1,0 +1,4 @@
+{"index":1,"rep":1,"rate":8,"arm":"P","seconds":8,"file":"1-8-P.json.gz","start":"2026-12-27T01:38:13.794+00:00","fixture":"ae1180bdc85cbc13190247996f99b5f065386726c25dec8f86a0232e3dfc41b3"}
+{"index":2,"rep":1,"rate":8,"arm":"A","seconds":8,"file":"1-8-A.json.gz","start":"2026-12-27T01:38:27.588+00:00","fixture":"ae1180bdc85cbc13190247996f99b5f065386726c25dec8f86a0232e3dfc41b3"}
+{"index":3,"rep":1,"rate":8,"arm":"D","seconds":8,"file":"1-8-D.json.gz","start":"2026-12-27T01:38:41.285+00:00","fixture":"ae1180bdc85cbc13190247996f99b5f065386726c25dec8f86a0232e3dfc41b3"}
+{"index":4,"rep":1,"rate":8,"arm":"T","seconds":8,"file":"1-8-T.json.gz","start":"2026-12-27T01:38:55.055+00:00","fixture":"ae1180bdc85cbc13190247996f99b5f065386726c25dec8f86a0232e3dfc41b3"}

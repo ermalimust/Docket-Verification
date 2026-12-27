@@ -1,0 +1,200 @@
+[
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_after-commit_1.json.gz",
+    "votes": 72
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_after-finalize_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_after-store_1.json.gz",
+    "votes": 72
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_bad-guard_1.json.gz",
+    "votes": 73
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_bad-prefix_1.json.gz",
+    "votes": 81
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_bad-wal_1.json.gz",
+    "votes": 73
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_baseline_1.json.gz",
+    "votes": 72
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_cert-crash_1.json.gz",
+    "votes": 81
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_cohort-fast_1.json.gz",
+    "votes": 84
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_cycle_1.json.gz",
+    "votes": 104
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_gap-expiry_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_gap-lock_1.json.gz",
+    "votes": 70
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_gap-path_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_gap-prevote_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lag_1.json.gz",
+    "votes": 82
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_late_1.json.gz",
+    "votes": 72
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_link-outage_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_lock-conflict_1.json.gz",
+    "votes": 89
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_lock_1.json.gz",
+    "votes": 72
+  },
+  {
+    "commits": 9,
+    "envelopes": 12,
+    "file": "4_mixed-cohort_1.json.gz",
+    "votes": 93
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_no-guard_1.json.gz",
+    "votes": 73
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_no-quorum_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_no-wal_1.json.gz",
+    "votes": 73
+  },
+  {
+    "commits": 9,
+    "envelopes": 11,
+    "file": "4_offline_1.json.gz",
+    "votes": 82
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_one_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_post-timeout_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_reproposal-crash_1.json.gz",
+    "votes": 81
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_reproposal_1.json.gz",
+    "votes": 80
+  },
+  {
+    "commits": 61,
+    "envelopes": 0,
+    "file": "4_rolling_1.json.gz",
+    "votes": 0
+  },
+  {
+    "commits": 9,
+    "envelopes": 10,
+    "file": "4_signed_1.json.gz",
+    "votes": 81
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_two-cycles_1.json.gz",
+    "votes": 136
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_weighted_1.json.gz",
+    "votes": 112
+  },
+  {
+    "commits": 9,
+    "envelopes": 9,
+    "file": "4_wrong-hrs_1.json.gz",
+    "votes": 73
+  }
+]

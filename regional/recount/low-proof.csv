@@ -1,0 +1,5 @@
+﻿index,which,proof_ok,proof_not_ready,proof_failed,proof_caller_closed,closed_peer_ready,proof_dial,proof_peer_dial,proof_timeout,proof_other,proof_max_us,rpc_failures
+1,P,0,0,0,0,0,0,0,0,0,0,0
+2,A,0,0,0,0,0,0,0,0,0,0,0
+3,D,0,0,0,0,0,0,0,0,0,0,0
+4,T,0,0,0,0,0,0,0,0,0,0,0

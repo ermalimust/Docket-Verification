@@ -1,0 +1,60 @@
+{
+  "provider": "Alibaba Cloud ECS",
+  "roles": {
+    "v1": {
+      "Cpu": 4,
+      "Memory": 8192,
+      "InstanceType": "ecs.c8i.xlarge",
+      "ZoneId": "cn-beijing-l",
+      "RegionId": "cn-beijing",
+      "diskGiB": 40,
+      "performanceLevel": "PL0",
+      "privateOnly": true
+    },
+    "v2": {
+      "Cpu": 4,
+      "Memory": 8192,
+      "InstanceType": "ecs.c8i.xlarge",
+      "ZoneId": "cn-beijing-l",
+      "RegionId": "cn-beijing",
+      "diskGiB": 40,
+      "performanceLevel": "PL0",
+      "privateOnly": true
+    },
+    "v3": {
+      "Cpu": 4,
+      "Memory": 8192,
+      "InstanceType": "ecs.c8i.xlarge",
+      "ZoneId": "cn-shanghai-f",
+      "RegionId": "cn-shanghai",
+      "diskGiB": 40,
+      "performanceLevel": "PL0",
+      "privateOnly": true
+    },
+    "v4": {
+      "Cpu": 4,
+      "Memory": 8192,
+      "InstanceType": "ecs.c8i.xlarge",
+      "ZoneId": "cn-shenzhen-d",
+      "RegionId": "cn-shenzhen",
+      "diskGiB": 40,
+      "performanceLevel": "PL0",
+      "privateOnly": true
+    },
+    "loadgen": {
+      "Cpu": 4,
+      "Memory": 8192,
+      "InstanceType": "ecs.c8i.xlarge",
+      "ZoneId": "cn-beijing-l",
+      "RegionId": "cn-beijing",
+      "diskGiB": 40,
+      "performanceLevel": "PL0",
+      "privateOnly": true
+    }
+  },
+  "memory_units": "MiB",
+  "server_os": "Ubuntu 24.04 x86-64",
+  "disk_type": "ESSD",
+  "vpc_peer_links": 3,
+  "directed_routes": 6
+}

@@ -1,0 +1,5 @@
+﻿arm,rate,trials,complete,planned,sent,unissued,by,after_window,observed,unknown,rejected,unknown_seen,ok_missing,commits,queries_failed,late_rounds,at_least_10s,window_tps_lo,window_tps_hi,window_tps_median,sent_tps_lo,sent_tps_hi,sent_tps_median,p99_ms_lo,p99_ms_hi,p99_ms_median,all_p99_ms_lo,all_p99_ms_hi,all_p99_ms_median,max_ms_lo,max_ms_hi,max_ms_median
+P,8,1,1,64,64,0,60,4,64,0,0,0,0,26,0,0,0,7.5,7.5,7.5,8.0,8.0,8.0,639.897,639.897,639.897,639.897,639.897,639.897,639.897,639.897,639.897
+A,8,1,1,64,64,0,60,4,64,0,0,0,0,25,0,0,0,7.5,7.5,7.5,8.0,8.0,8.0,710.885,710.885,710.885,710.885,710.885,710.885,710.885,710.885,710.885
+D,8,1,1,64,64,0,60,4,64,0,0,0,0,25,0,0,0,7.5,7.5,7.5,8.0,8.0,8.0,611.658,611.658,611.658,611.658,611.658,611.658,611.658,611.658,611.658
+T,8,1,1,64,64,0,62,2,64,0,0,0,0,22,0,0,0,7.75,7.75,7.75,8.0,8.0,8.0,707.847,707.847,707.847,707.847,707.847,707.847,707.847,707.847,707.847

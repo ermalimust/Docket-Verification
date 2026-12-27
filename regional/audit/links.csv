@@ -1,0 +1,17 @@
+﻿source,destination,region_from,region_to,role,connect_ms,first_ms,warm_echo_n,min_ms,median_ms,max_ms,bulk_bytes,delivery_ms,bulk_Mbps,tcp_total_retrans
+v1,v2,cn-beijing,cn-beijing,certificate,0.288,0.274,16,0.106,0.108,0.166,4194304,6.068,5529.735,0
+v1,v3,cn-beijing,cn-shanghai,certificate,33.523,33.55,16,33.342,33.358,33.42,4194304,336.728,99.6485,0
+v1,v4,cn-beijing,cn-shenzhen,certificate,45.638,45.643,16,45.447,45.4555,45.506,4194304,457.703,73.3105,0
+v2,v1,cn-beijing,cn-beijing,certificate,0.271,0.28,16,0.091,0.0935,0.158,4194304,6.581,5098.6829,0
+v2,v3,cn-beijing,cn-shanghai,certificate,39.728,39.725,16,39.539,39.555,39.634,4194304,398.427,84.2173,0
+v2,v4,cn-beijing,cn-shenzhen,certificate,43.804,43.892,16,43.637,43.653,43.728,4194304,398.993,84.0978,0
+v3,v1,cn-shanghai,cn-beijing,certificate,39.934,39.907,16,39.744,39.7565,39.836,4194304,524.013,64.0336,0
+v3,v2,cn-shanghai,cn-beijing,certificate,27.052,26.967,16,26.839,26.858,26.912,4194304,325.629,103.045,0
+v3,v4,cn-shanghai,cn-shenzhen,certificate,30.459,30.445,16,30.25,30.2835,30.347,4194304,276.4,121.3981,0
+v4,v1,cn-shenzhen,cn-beijing,certificate,44.359,44.384,16,44.202,44.216,44.276,4194304,405.582,82.7316,0
+v4,v2,cn-shenzhen,cn-beijing,certificate,41.501,41.497,16,41.333,41.3445,41.412,4194304,378.033,88.7606,0
+v4,v3,cn-shenzhen,cn-shanghai,certificate,31.684,31.666,16,31.531,31.548,31.617,4194304,289.469,115.9172,0
+loadgen,v1,cn-beijing,cn-beijing,RPC,0.272,0.275,16,0.107,0.109,0.172,4194304,5.535,6062.228,0
+loadgen,v2,cn-beijing,cn-beijing,RPC,0.203,0.182,16,0.045,0.047,0.099,4194304,5.735,5850.8164,0
+loadgen,v3,cn-beijing,cn-shanghai,RPC,24.743,24.667,16,24.503,24.518,24.567,4194304,224.735,149.3067,0
+loadgen,v4,cn-beijing,cn-shenzhen,RPC,47.899,47.924,16,47.733,47.7445,47.8,4194304,435.215,77.0985,0

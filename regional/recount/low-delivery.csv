@@ -1,0 +1,5 @@
+﻿index,rep,rate,arm,plan,sent,ack_ok_before_window_end,observed_in_window,accepted_waiting_at_cutoff,unsent_after_late_reply,unsent_after_early_reply,unsent_without_predecessor,late_observed,accepted_unobserved,observation_coverage_pct,send_coverage_pct,completion_after_cutoff_ms,p50_ms,p95_ms,p99_ms,scheduled_p99_ms,dispatch_lag_ms,ack_ms,ok_waiting_first,ok_waiting_mid,ok_waiting_third,ok_waiting,block_bytes,last_event,blocks,marker_bytes,path_bytes,comparisons,matches,early_p50,late_p50,nonempty_paths,longest_path
+1,1,8,P,64,64,64,60,4,0,0,0,4,0,100.0,100.0,440.949,395.207,565.811,639.897,640.242,1.044,1.607,2,3,3,4,3100.0,0,24,0.0,0.0,0,0,382.175,408.859,,
+2,1,8,A,64,64,64,60,4,0,0,0,4,0,100.0,100.0,438.147,460.257,655.379,710.885,711.233,1.05,2.556,4,4,2,4,3249,12460,23,143,0,24,9,394.396,457.116,,
+3,1,8,D,64,64,64,60,4,0,0,0,4,0,100.0,100.0,318.891,421.968,584.292,611.658,612.645,1.038,4.399,1,4,3,4,3250,12460,23,143,0,24,24,400.354,434.051,,
+4,1,8,T,64,64,64,62,2,0,0,0,2,0,100.0,100.0,369.335,477.785,672.258,707.847,708.094,1.037,1.832,3,4,5,2,3648,12568,21,143,394,21,21,422.488,463.526,0,0

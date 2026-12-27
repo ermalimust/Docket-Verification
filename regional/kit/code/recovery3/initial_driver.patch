@@ -1,0 +1,20 @@
+--- a/run.py
++++ b/run.py
+@@ -23,7 +23,7 @@
+ class Trial:
+     def __init__(self,bins,out,case,n,home):
+         self.bin=bins;self.out=out;self.case=case;self.n=n;self.home=home
+-        self.ips=['127.0.0.'+str(i+1) for i in range(n)]
++        self.ips=['127.0.1.'+str(i+1) for i in range(n)]
+         self.base={k:v for k,v in os.environ.items() if k.upper() in {'SYSTEMROOT','WINDIR','TEMP','TMP','COMSPEC','PATHEXT','USERPROFILE','LOCALAPPDATA','PATH'}}
+         self.handles={};self.files=[];self.logs={};self.plans=[[] for _ in self.ips]
+         self.actions=[];self.cut=None;self.start=clock()
+@@ -121,7 +121,7 @@
+         for plan in self.plans:
+             for j in range(self.fail):plan.append(gates('silent',5,j,'drop','drop-'+str(j)))
+         if self.case=='offline':
+-            self.fail=1;self.target=self.order[0]
++            self.fail=1;self.target=self.order[(5-1)%self.n]
+             self.plans[self.target].append(gates('silent',5,0,'pause','absent'))
+         self.lockcase=self.case in {'lock','signed','cert-crash','no-wal','no-guard','bad-guard','bad-prefix','wrong-hrs','bad-wal','reproposal-crash','lock-conflict'}
+         self.negative=self.case in {'no-wal','no-guard','bad-guard','bad-prefix','wrong-hrs','bad-wal'}

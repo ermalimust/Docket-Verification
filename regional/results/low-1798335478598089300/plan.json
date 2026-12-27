@@ -1,0 +1,102 @@
+{
+  "binaries": {
+    "linux-amd64": {
+      "files": {
+        "A-D-app": "af63c0470589b9c908b410cf0efe42e3ceb0c14101aaab82fcfc147908a3611b",
+        "T-app": "daee8e0fcb2762ee79601b52145f4bdbaa7111cf34709a55b2d4cc2a1007d75f",
+        "audit": "419c7b7bb179994edfc311de6a900c115ef3e534dd12978d60d98b16eff1e530",
+        "blocks": "e81a9e2296fd063e3964391c3aeeb1c91154463a76dcf1487e3f886191f98fb9",
+        "bridge": "105f42c9879e506be3e7b6cf73299672cdddee9e4f1f930451ddb35ce1f47fa8",
+        "control": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6",
+        "keys": "6a4e8a33b01a57192592cce45d2c1805370da2566fff27b0049f3c7c57345c9a",
+        "native": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f",
+        "policytool": "f1959f4f8bf442230a21864e7c965c25457748625f96e9199d439682ee02d550",
+        "recovery": "55dc936386cd77f2169b8a3f7ebaf2df5dd45b765e86c1d3c45f5f8d59ae55ec",
+        "revised": "e681e1906719ff2d9414e4e5cc7fccff012ee2cb5dd2b3e0b8343c56f820b91f",
+        "sender": "b7c828754b38a7440dd95a1fb0676ce6add89bb23d42d5db1cd9c9cfdfece23c"
+      },
+      "go": "go version go1.26.5 windows/amd64",
+      "platform": "linux-amd64",
+      "source": {
+        "PIN.json": "475978821c42a517a0e86eb4a9eca675f410d9ec0e32da8db90d08b6f42a01ac",
+        "expected.json": "47142afff480644f0773c75519001e8d0bdfe34e1e45dad7d0504e1c9ad676d5",
+        "relay/checksums.json": "bfd5110652f96f30384a4f28d514905a5aeca7b46b4891eaf7f48f60a361ca07",
+        "relay/go.mod": "c2ffe81e1db89284c08024b330e9e401990db3d01d4a8517dea5d697fbc14487",
+        "relay/main.go": "6a2a63ea030b082f388a8d0d49924cba6277a675a5ee65cef6f943032db57f76"
+      }
+    }
+  },
+  "commit_ms": 100,
+  "controller": "linux-amd64",
+  "drivers": {
+    "PIN.json": "475978821c42a517a0e86eb4a9eca675f410d9ec0e32da8db90d08b6f42a01ac",
+    "expected.json": "47142afff480644f0773c75519001e8d0bdfe34e1e45dad7d0504e1c9ad676d5",
+    "lab/isolated.py": "15bdfb81362f27318c5f6be390202b3053acb0fa06b46f5e9d25a03e35d3f0fb",
+    "lab/test.sh": "cd624466be50101b55de234cea55030e3594216fb3a46b1748d9887f20e1908e",
+    "relay/checksums.json": "bfd5110652f96f30384a4f28d514905a5aeca7b46b4891eaf7f48f60a361ca07",
+    "relay/go.mod": "c2ffe81e1db89284c08024b330e9e401990db3d01d4a8517dea5d697fbc14487",
+    "relay/main.go": "6a2a63ea030b082f388a8d0d49924cba6277a675a5ee65cef6f943032db57f76",
+    "wan/agent.py": "02403a760debd2f40ea69485a47beb32e551a65eb0e5bfe1c8ef1de1ade1f5bf",
+    "wan/build.py": "0cbd3d4d1d8baa75542c12289c625deb2ce2d650e383d4b2de34c26ccdc8819a",
+    "wan/design.py": "8f1e2526347ec6e67eae8e4681d6d393fbbee522175d5618463ee2a98c0332df",
+    "wan/exercise.py": "a94b8a8586cdbc403e6b56da84c0c8caf1879b9cc9376937d4d829388876c4aa",
+    "wan/fleet.py": "aa66c03c2dde41cccb21640e39aa2c2ac954fbd028bc9af53300052c46b3e839",
+    "wan/pinned.py": "2d8aacf495a16a8292381d9822a375ef211bf4bcd8098d8a5ad42dd7502a78dd",
+    "wan/run5.py": "7328636ba38d71ee245e2309fce2dd2c2d57a1858dd88f91439adce23a0a1907",
+    "wan/topology.py": "71a8bdb00989f4fe4c979d576e057d577b961682b24cef91baa3cce78935f7ae"
+  },
+  "emulated_egress_ms": null,
+  "follow_seconds": 25,
+  "gomaxprocs": 2,
+  "lab_profile": null,
+  "measurements": true,
+  "mode": "five-host-ssh",
+  "order": [
+    {
+      "arm": "P",
+      "rate": 8,
+      "rep": 1,
+      "seconds": 8
+    },
+    {
+      "arm": "A",
+      "rate": 8,
+      "rep": 1,
+      "seconds": 8
+    },
+    {
+      "arm": "D",
+      "rate": 8,
+      "rep": 1,
+      "seconds": 8
+    },
+    {
+      "arm": "T",
+      "rate": 8,
+      "rep": 1,
+      "seconds": 8
+    }
+  ],
+  "q": 3,
+  "requested_regions": [
+    "beijing",
+    "beijing",
+    "shanghai",
+    "shenzhen",
+    "beijing"
+  ],
+  "roles": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "loadgen"
+  ],
+  "slots": 32,
+  "staged_at": "2026-12-27T01:38:01.713+00:00",
+  "suite": "low",
+  "target": "linux-amd64",
+  "validators": 4,
+  "version": 1,
+  "warm_height": 6
+}

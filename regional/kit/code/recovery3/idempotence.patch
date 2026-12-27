@@ -1,0 +1,81 @@
+--- a/external/cometbft-v0.39.3/consensus/docket_recovery.go
++++ b/external/cometbft-v0.39.3/consensus/docket_recovery.go
+@@ -30,6 +30,7 @@
+ 	cursor   int
+ 	retry    *docket.Intent
+ 	delayed  *docket.Body
++	expired  *recordedExpiry
+ 	pending  []delayedPeer
+ 	tail     *docket.Intent
+ }
+@@ -80,6 +81,7 @@
+ 	if e != nil {
+ 		return e
+ 	}
++	d.clearExpiry()
+ 	d.target = 0
+ 	d.x = x
+ 	d.path = x.Empty()
+@@ -166,7 +168,7 @@
+ 	}
+ 	d.path = p
+ 	d.pick = k
+-	d.delayed = nil
++	d.clearExpiry()
+ 	d.target = ti.Round
+ 	if !cs.replayMode {
+ 		docket.Gate("advance-before-intent", ti.Height, ti.Round)
+@@ -186,6 +188,32 @@
+ 		}
+ 	}
+ }
++
++// WAL replay can re-arm a native precommit-wait timer whose first expiry
++// has already been replayed. A late polka can change the local valid view
++// before the second callback. It does not create another timeout slot.
++type recordedExpiry struct {
++	body  docket.Body
++	first docket.Intent
++}
++
++func (d *recovery) clearExpiry() {
++	d.delayed = nil
++	d.expired = nil
++}
++func (d *recovery) repeatedExpiry(b docket.Body, t docket.Intent) (bool, error) {
++	if t.Kind != "timeout" || t.Height != b.Base.Height || t.Round != b.Round || t.Step != 0 ||
++		t.Prefix != b.Prefix || t.Proposer != b.Proposer || !bytes.Equal(t.Sign, docket.Hash("timeout", b)) {
++		return false, errors.New("timeout does not bind active context")
++	}
++	if d.expired == nil {
++		return false, nil
++	}
++	if d.expired.body != b || !bytes.Equal(d.expired.first.Sign, t.Sign) {
++		return false, errors.New("changed timeout after first expiry")
++	}
++	return true, nil
++}
+ func (cs *State) docketExpiry(ti timeoutInfo) {
+ 	d := cs.rec
+ 	if cs.Step == cstypes.RoundStepCommit || ti.Height != cs.Height || ti.Round != cs.Round || !cs.TriggeredTimeoutPrecommit || !cs.Votes.Precommits(cs.Round).HasTwoThirdsAny() {
+@@ -201,6 +229,12 @@
+ 	}
+ 	t := cs.docketView("timeout", 0, "", -1)
+ 	t.Sign = docket.Hash("timeout", b)
++	repeated, err := d.repeatedExpiry(b, t)
++	docket.Must(err)
++	if repeated {
++		docket.Trace("duplicate-expiry", cs.Height, cs.Round, map[string]any{"first": d.expired.first, "again": t, "replay": cs.replayMode})
++		return
++	}
+ 	if !cs.replayMode {
+ 		docket.Must(cs.wal.FlushAndSync())
+ 	}
+@@ -208,6 +242,7 @@
+ 		docket.Gate("timeout-before-intent", ti.Height, ti.Round)
+ 	}
+ 	cs.docketRecord(t)
++	d.expired = &recordedExpiry{body: b, first: t}
+ 	if cs.replayMode {
+ 		d.delayed = &b
+ 	} else {

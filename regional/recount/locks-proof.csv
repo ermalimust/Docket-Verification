@@ -1,0 +1,7 @@
+﻿index,which,proof_ok,proof_not_ready,proof_failed,proof_caller_closed,closed_peer_ready,proof_dial,proof_peer_dial,proof_timeout,proof_other,proof_max_us,rpc_failures
+1,lock-conflict,16,11,3,3,3,0,0,0,0,147640,0
+2,lock-conflict,19,9,5,5,2,0,0,0,0,142277,0
+3,lock-conflict,17,11,5,5,4,0,0,0,0,136072,1
+4,lock-conflict,14,8,5,5,5,0,0,0,0,102558,2
+5,lock-conflict,18,9,6,6,5,0,0,0,0,137691,0
+6,lock-conflict,18,14,4,4,3,0,0,0,0,93037,0
