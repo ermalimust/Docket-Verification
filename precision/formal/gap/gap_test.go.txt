@@ -1,0 +1,104 @@
+package docket
+
+// Compare native selector outputs and priorities with independent serial
+// scheduling from each settlement boundary. No consensus state is required.
+import (
+	"crypto/sha256"
+	"fmt"
+	"testing"
+)
+
+func TestBudgetGapWitnesses(t *testing.T) {
+	digest := sha256.New()
+	total := 0
+	for _, n := range []int{4, 7, 10, 13, 16} {
+		var ids []string
+		for i := 0; i < n; i++ {
+			ids = append(ids, fmt.Sprintf("%040X", i+1))
+		}
+		for d := 1; d <= n; d++ {
+			for c := 1; c <= 64; c++ {
+				g := min(n-d, 16*c)
+				extra := 16 * c / max(c, g)
+				u, v := 16, extra
+				for v > 0 {
+					u, v = v, u%v
+				}
+				preHeights, prefix := extra/u, 16/u-1
+				if g == 0 {
+					preHeights = 0
+				}
+				x := Instance{}
+				for i := 0; i < n; i++ {
+					w := int64(16)
+					if i >= d && i < d+g {
+						w += int64(extra)
+					}
+					x.Rows = append(x.Rows, Row{Address: ids[i], Weight: w})
+				}
+				for phase := 0; phase <= preHeights; phase++ {
+					count := g
+					if phase == 0 {
+						count += prefix * n
+					}
+					if phase == preHeights {
+						count = n + g + 1
+						if n == d {
+							count = 1
+						}
+					}
+					for step := 0; step < count; step++ {
+						p := x.Empty()
+						p.Round = int32(step)
+						pick, e := x.Replay(p)
+						Must(e)
+						winner := -1
+						for j, a := range ids {
+							if a == pick.Leader {
+								winner = j
+							}
+						}
+						if winner < 0 || len(pick.Rows) != n {
+							t.Fatal("selected member")
+						}
+						fmt.Fprintf(digest, "%d,%d,%d,%d,%d,%d", n, d, c, phase, step, winner)
+						for j, row := range pick.Rows {
+							if row.Address != ids[j] || row.Weight != x.Rows[j].Weight {
+								t.Fatal("weights")
+							}
+							fmt.Fprintf(digest, ",%d", row.Priority)
+							if phase == preHeights && step == n-1 && row.Priority != 0 {
+								t.Fatal("reset witness")
+							}
+						}
+						fmt.Fprintln(digest)
+						total++
+						if phase < preHeights {
+							if step >= count-g && winner != d+step-(count-g) {
+								t.Fatal("inconsistent heavy suffix")
+							}
+							if step+1 == count {
+								x.Rows = pick.Rows
+							}
+						} else if d == n {
+							if winner != 0 {
+								t.Fatal("all ready")
+							}
+						} else if step < d {
+							if winner != step {
+								t.Fatal("initial suffix")
+							}
+						} else if step < n+g {
+							if winner < d {
+								t.Fatal("outside interval")
+							}
+						} else if winner != 0 {
+							t.Fatal("first returning ready member")
+						}
+					}
+				}
+			}
+		}
+	}
+	t.Logf("gap-test=%d,%x", total, digest.Sum(nil))
+}

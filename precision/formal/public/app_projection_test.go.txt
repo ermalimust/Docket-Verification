@@ -1,0 +1,227 @@
+package app
+
+// Test-only Go overlay. All keys are generated in memory for this process.
+// Only native PUBLIC keys and normalized scheduler outputs reach the engine test.
+import (
+	"accuchain/tdsc/cometbft/workpolicy"
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	abci "github.com/cometbft/cometbft/abci/types"
+	ed "github.com/cometbft/cometbft/crypto/ed25519"
+	enc "github.com/cometbft/cometbft/crypto/encoding"
+	"github.com/cometbft/cometbft/docket"
+	"os"
+	"path/filepath"
+	"sort"
+	"testing"
+)
+
+type projectionRow struct {
+	Parent, Claim, Round, Height, Creator int
+	Accepted, Added                       int64
+	Earned, Weights, Priority             []int64
+	Exact, Used                           []int
+	Pick                                  docket.Pick
+}
+type projectionStored struct {
+	Snapshot, Digest []byte
+	Deltas           [][]byte
+}
+
+func TestJointHistoryProjection(t *testing.T) {
+	ctx := context.Background()
+	target := os.Getenv("DOCKET_PROJECTION_FILE")
+	if target == "" {
+		t.Fatal("independent audit driver required")
+	}
+	t.Setenv("DOCKET_EVENT_HISTORY", "")
+	r := docket.Rules{Version: docket.Version, Chain: "projection-test", Period: 2, Budget: 3, Mode: "work"}
+	var native []abci.ValidatorUpdate
+	keys := map[string][]byte{}
+	for i := 0; i < 4; i++ {
+		p := ed.GenPrivKey().PubKey()
+		pb, err := enc.PubKeyToProto(p)
+		docket.Must(err)
+		native = append(native, abci.ValidatorUpdate{PubKey: pb, Power: 1})
+		id := docket.Hex(p.Address())
+		k, _ := docket.Generate()
+		r.Members = append(r.Members, docket.Member{Address: id, Power: 1, Key: k})
+		keys[id] = p.Bytes()
+	}
+	sort.Slice(r.Members, func(i, j int) bool { return r.Members[i].Address < r.Members[j].Address })
+	docket.Must(r.Check())
+	previous := docket.Active
+	defer func() { docket.Active = previous }()
+	docket.Active = func() *docket.Rules { return &r }
+	public, signer, err := ed25519.GenerateKey(nil)
+	docket.Must(err)
+	cfg := workpolicy.NewConfig(public)
+	root := t.TempDir()
+	var tx [4][]byte
+	var exact [4]string
+	var job [4]string
+	for k := 1; k <= 3; k++ {
+		name := 1
+		n := 128
+		if k == 3 {
+			name = 2
+			n = 192
+		}
+		file := filepath.Join(root, fmt.Sprintf("fixture%d", k))
+		docket.Must(os.WriteFile(file, bytes.Repeat([]byte{byte(name)}, n), 0600))
+		task, err := workpolicy.BuildTask(file, fmt.Sprintf("audit-job-%d", name), 64)
+		docket.Must(err)
+		who := 0
+		if k > 1 {
+			who = 1
+		}
+		claim, err := workpolicy.IssueClaim(cfg, signer, task, r.Members[who].Address, fmt.Sprintf("audit-nonce-%d", k), 1, 1000)
+		docket.Must(err)
+		tx[k] = docket.Encode(claim)
+		exact[k], err = workpolicy.ExactID(claim)
+		docket.Must(err)
+		job[k] = workpolicy.Nullifier(cfg, claim.Commitment)
+		if claim.Amount != int64(n/64) {
+			t.Fatal("unexpected credit")
+		}
+	}
+	if job[1] != job[2] || job[1] == job[3] || exact[1] == exact[2] {
+		t.Fatal("identity fixture")
+	}
+	var result struct {
+		Keys map[string][]byte
+		Rows []projectionRow
+	}
+	result.Keys = keys
+	stored := []projectionStored{{}}
+	// Prefixes of length 0..3 have 1+8+64+512 distinct input sequences.
+	// Each gets all 4 claims x 2 round choices in isolated child directories.
+	for p := 0; p < 1+8+64+512; p++ {
+		seed := stored[p]
+		h := int64(len(seed.Deltas) + 1)
+		for x := 0; x <= 3; x++ {
+			for round := 0; round < 2; round++ {
+				index := 8*p + 2*x + round + 1
+				if index != len(result.Rows)+1 {
+					t.Fatal("prefix order")
+				}
+				dir := filepath.Join(root, fmt.Sprintf("s%d", index))
+				docket.Must(os.Mkdir(dir, 0700))
+				if h > 1 {
+					for i, b := range seed.Deltas {
+						docket.Must(os.WriteFile(filepath.Join(dir, fmt.Sprintf("batch-%012d.json", i+1)), b, 0600))
+					}
+					docket.Must(os.WriteFile(filepath.Join(dir, "head.json"), seed.Snapshot, 0600))
+				}
+				a, err := NewApplication(dir, cfg)
+				docket.Must(err)
+				hash := seed.Digest
+				if h == 1 {
+					init, err := a.InitChain(ctx, &abci.RequestInitChain{ChainId: r.Chain, Validators: native})
+					docket.Must(err)
+					if len(init.Validators) != 0 || init.ConsensusParams != nil {
+						t.Fatal("init change")
+					}
+					hash = init.AppHash
+				}
+				if a.state.Height != h-1 {
+					t.Fatal("read-back height")
+				}
+				prior := docket.Encode(a.state)
+				inst, err := docket.New(r, h, docket.ID("previous", p), hash, projection(a.state))
+				docket.Must(err)
+				packet := inst.Empty()
+				packet.Round = int32(round)
+				pick, err := inst.Replay(packet)
+				docket.Must(err)
+				author, err := hex.DecodeString(pick.Leader)
+				docket.Must(err)
+				txs := [][]byte{docket.Encode(packet)}
+				if x > 0 {
+					txs = append(txs, tx[x])
+				}
+				prep, err := a.PrepareProposal(ctx, &abci.RequestPrepareProposal{Height: h, MaxTxBytes: 1 << 20, ProposerAddress: author, Txs: txs})
+				docket.Must(err)
+				checked, err := a.ProcessProposal(ctx, &abci.RequestProcessProposal{Height: h, ProposerAddress: author, Txs: prep.Txs})
+				docket.Must(err)
+				if !checked.IsAccepted() {
+					t.Fatal("rejected candidate")
+				}
+				decided, err := a.FinalizeBlock(ctx, &abci.RequestFinalizeBlock{Height: h, ProposerAddress: author, Txs: prep.Txs})
+				docket.Must(err)
+				if len(decided.ValidatorUpdates) != 0 || decided.ConsensusParamUpdates != nil {
+					t.Fatal("authorization update")
+				}
+				if !bytes.Equal(prior, docket.Encode(a.state)) {
+					t.Fatal("precommit state mutated")
+				}
+				_, err = a.Commit(ctx, &abci.RequestCommit{})
+				docket.Must(err)
+				b, err := NewApplication(dir, cfg)
+				docket.Must(err)
+				fresh := docket.Encode(b.state)
+				if !bytes.Equal(fresh, docket.Encode(a.state)) || b.state.Height != h || len(prep.Txs) != 2+int(b.state.Added) {
+					t.Fatal("commit or replay")
+				}
+				info, err := b.Info(ctx, &abci.RequestInfo{})
+				docket.Must(err)
+				if info.LastBlockHeight != h || !bytes.Equal(info.LastBlockAppHash, decided.AppHash) {
+					t.Fatal("digest mismatch")
+				}
+				z := projectionRow{Parent: p, Claim: x, Round: round, Height: int(h), Pick: pick, Accepted: b.state.Total, Added: b.state.Added, Exact: []int{}, Used: []int{}}
+				for i, v := range b.state.Validators {
+					if v.Address != r.Members[i].Address {
+						t.Fatal("membership changed")
+					}
+					if v.Address == pick.Leader {
+						z.Creator = i + 1
+					}
+					z.Weights = append(z.Weights, v.Weight)
+					z.Earned = append(z.Earned, v.Work)
+					z.Priority = append(z.Priority, v.Priority)
+				}
+				for k := 1; k <= 3; k++ {
+					if b.exact[exact[k]] {
+						z.Exact = append(z.Exact, k)
+					}
+					reply, err := b.CheckTx(ctx, &abci.RequestCheckTx{Tx: tx[k]})
+					docket.Must(err)
+					if (reply.Code != 0) != b.spent[job[k]] {
+						t.Fatal("eligibility mismatch")
+					}
+				}
+				if b.spent[job[1]] {
+					z.Used = append(z.Used, 1)
+				}
+				if b.spent[job[3]] {
+					z.Used = append(z.Used, 2)
+				}
+				if len(z.Exact) != len(b.exact) || len(z.Used) != len(b.spent) {
+					t.Fatal("keyset")
+				}
+				result.Rows = append(result.Rows, z)
+				if h < 4 {
+					entry, err := os.ReadFile(b.jfile(h))
+					docket.Must(err)
+					child := projectionStored{Snapshot: fresh, Digest: decided.AppHash, Deltas: append(append([][]byte{}, seed.Deltas...), entry)}
+					stored = append(stored, child)
+				}
+			}
+		}
+	}
+	if len(result.Rows) != 4680 {
+		t.Fatal("incomplete enumeration")
+	}
+	out, err := json.Marshal(result)
+	docket.Must(err)
+	f, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0600)
+	docket.Must(err)
+	_, err = f.Write(out)
+	docket.Must(err)
+	docket.Must(f.Close())
+	t.Log("verified 4680 application edges")
+}

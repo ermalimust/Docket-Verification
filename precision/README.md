@@ -1,0 +1,96 @@
+# Docket with resolution 16 and sustained proposal omissions
+
+The [implementation](period.patch) uses a common bonus of 3 baseline units, 16 integer ticks per unit and a 20-block period by default. A new period starts with zero priorities. Job keys remain spent. A false claim can affect the next period directly and can have longer effects through omissions or duplicate exclusion. This implementation uses equal votes and a fixed committee. The experiment certificates and synthetic inputs are for isolated tests.
+
+The [earlier period version](../period/README.md) uses resolution 1. The [historical regional version](../regional/README.md) uses cumulative balances and a separate timeout certificate. Old timing observations are never counted as trials of the new implementation.
+
+**Study map.** The main campaign has 114 scheduled trials, including 3 calibration trials. The [omission comparison](tables/omission_pairs.csv) is a separate seven-voter experiment. The first two addresses suppress proposals at heights 21 through 40 while remaining able to vote. Inspect the [individual exposure windows](tables/omissions.csv) and [per-height paths](tables/paths.csv) together. The [echo records](rtt.json) were collected before workload injection. The [fixed-input calculation](rounding.json) applies both resolutions to observed credit vectors from each version without replaying an alternative network. The [interrupted local sequence](results/queue-interruption.json) is excluded in full from the 28 private-queue trials.
+
+**Incomplete observation.** The original 16-member joint stop ended while the controller was reading a WAL path, before any restart request. The [partial check](partial_check.py) verifies that five processes had been targeted for shutdown and that the eleven others had not been asked to stop. With a rebuilt Go tree it verifies all 32 signed target votes against the original genesis. This trace does not demonstrate recovery or support a throughput estimate. See the [redacted error](capture-error.json), [post-plan diagnostic](diagnostic.md) and [log observation change](observer.py). The [block-level readout](readgaps.json) locates requests at or above each run's empirical p99. These checks were added after seeing the incomplete trace or the latency observations.
+
+**Start with the results.** [Grouped estimates](aggregates.json) contain group sizes, counts, matched effects, replay denominators and the finite-window criteria. Use [the table guide](measurements.md) to read the fields.
+
+[Trial counts](tables/totals.csv), [trial-level observations](tables/attempts.csv), [matched pairs](tables/pairs.csv), [target votes](tables/turns.csv), [restarted members](tables/rejoins.csv), [request cohorts](tables/phases.csv), [within-run windows](tables/windows.csv), [settlement periods](tables/periods.csv), [follow-up cutoffs](tables/followup.csv), [private queues](tables/queues.csv), [earlier timing pairs](tables/previous.csv) and [two earlier local batches](earlier/tails.csv) are plain CSV files. Each row in the observation tables identifies its original trial by suite and index. Omitted controls or incomplete captures never count as successful trials. See [the capture guide](measurements.md) for the denominators.
+
+For the link calibration use `python -B precision/verify_rtt.py`. It checks both the frozen local file and the transmitted Python text. Loading the file in text mode converted a final CRLF on an empty line to LF before dispatch. The original `echo_rtt.py` self-check expects that transmitted byte sequence. The wrapper reproduces it in a temporary directory.
+
+The [frozen execution manifest](release.json) identifies the original drivers and the binaries for all measurements. The additional WAL observer derives a separate pair of driver hashes. Its records stay separate. The [analysis decisions](analysis-plan.md) preceded the first regional trial. The [extra rates](curve-design.md), local stress order and omission design were specified before this campaign. The [patch](period.patch) is against the pinned predecessor source obtained by the rebuild command below. No production credentials, executable validator binaries or private network inventories are required to check the records.
+
+## Reproducing the main observations
+
+Treat the network as the repetition. Each entry uses a new network. The three-region machines, the failure injections and the local queue application answer different questions.
+
+| Measurement | Records | Observation |
+| --- | --- | --- |
+| 512/s, four paired 32-second injections | [Read counts and delays](tables/attempts.csv), [matching](tables/pairs.csv) | Work read 0.19% to 1.24% fewer than Stock by the cutoff. Dispatch-to-read p99 increased by 124 to 205 ms. All scheduled items were read by 33 seconds. |
+| 1,024/s, two more 32-second pairs | [Pairing](tables/pairs.csv), [cutoff sensitivity](tables/followup.csv) | Work read 2.41% and 0.74% fewer during injection. The paired p99 values rose from 650 to 1,637 ms and from 648 to 1,321 ms. Ten requests were never sent in the second Work run. |
+| Work over 96 seconds | [Binned observations](tables/windows.csv), [run totals](tables/attempts.csv) | All 13 default-budget trials passed the finite test. At 1,024/s the two slopes of outstanding requests were positive at 0.46 and 2.89 requests per second. Eight of 196,608 scheduled items were unsent. No steady-state capacity follows. |
+| Activation at 512/s | [Settlements](tables/periods.csv), [rounding](rounding.json) | 267 of 322 Work blocks used unequal weights. Holding admitted claims fixed, 64 of 64 member-periods receive bonuses at resolution 16, versus 16 at resolution 1. |
+| Two non-proposing voters out of seven, 128/s | [Per-height traces](tables/paths.csv), [window sensitivity](tables/omissions.csv) | Each of two Work networks had 19 failed turns in 20 heights versus eight under Flat. Block rate fell from 0.429–0.432 to 0.211–0.212 per second. Both policies had four heights with two failures in each run. |
+| Primary stop trials | [Re-entry](tables/rejoins.csv), [vote history](tables/turns.csv) | 25 of 26 captures complete. Of 61 restarted voters, 57 repeated their signed precommit and four caught up. All later signed a commit. 1,728 of 403,156 acknowledged requests were unseen by follow-up. |
+| Separate 16-member joint restart, 512/s | [Observation plan](diagnostic.md), [restart records](tables/rejoins.csv) | All eleven first starters repeated the signed vote and five later starters caught up. The quorum took 2.12 seconds and all sixteen took 5.88 seconds. Of 22,731 acknowledgments, 342 were still unseen. |
+| Private queues in local four-member runs | [Actual tasks](tables/queues.csv) | With the mixed work seed, the beneficiary served seven of eight pending tasks under Work versus five under RR. Other members gave up two slots. |
+
+A failed observation never contributes an inferred client count or replay. The 512/s effects are computed within matched groups. The p99 includes observed requests. Deadline proportions include every scheduled request, including unsent and unseen requests. See [measurement definitions](measurements.md) before comparing different windows.
+
+The 114 primary trials produced 113 complete observations, with 13,732 blocks and 59,586 commit signatures in those prefixes. [Recounted totals](aggregates.json) distinguish 10,976 primary in-window blocks from the full prefixes. The four sustained omission trials and the one follow-up bring the complete regional record count to 118 of 119. These are three separate groups.
+
+### Outcome of the post-plan log check
+
+We used the original binaries and a new input set in the single additional regional trial. All 16 stopped processes had both an active log and a numbered segment. The local observer trial also found both kinds of file for every stopped voter. Neither reproduced the missing head. The forced-rotation check makes one possible explanation testable. It cannot establish why the original observation was interrupted.
+
+The regional target at height 21 carried 349 requests. The eleven first starters repeated the original vote. Of the remaining five, two reopened at committed height 25 and three at 26. All sixteen later signed commits. The 48-second trial scheduled 24,576 requests. Of these, 22,389 were read by follow-up and 22,040 met the two-second deadline. The 2,187 without a read had 1,332 missing transport replies, 513 RPC errors and 342 positive replies. Conditional p99 was 4.89 s. We exclude these figures from the statistics for the 25 original complete stop trials. See the [verification output](results/logcheck.json) and [recount](tables/attempts.csv).
+
+## Recount without a cloud account
+
+Use Python 3.11 or later from the root of a complete checkout. Keep file bytes and line endings unchanged. Use ordinary mode without `-O`. The standard library is enough for the first command.
+
+~~~text
+python -B precision/verify_all.py
+~~~
+
+This checks the file manifest, independently recounts the finite service cases, checks the stored model outputs, recomputes callback summaries and rebuilds the published CSVs from the stored records. Some of the CSVs also use the checked summaries in `results/`. This command skips native signature verification, recompilation and TLC. To save another set of CSVs in a new empty location run `python -B precision/recount.py --output ../new-tables` with a path that does not yet exist.
+
+## Rebuild and verify the signed records
+
+Use x86-64 Linux or Windows, Git, the Go 1.26.5 toolchain on PATH, and the pinned Python dependency in the root `requirements.txt`. We used Python 3.12.14 and cryptography 50.0.2 for analysis. The build uses the Go module cache and may need access to public Go dependencies the first time. The implementation is reconstructed from the archived release and the patch. Use a short new directory outside the repository and outside any sync folder. Logical paths such as `../docket-precision-build` below can be replaced with absolute paths.
+
+~~~text
+python -m pip install -r requirements.txt
+python -B precision/rebuild.py ../docket-precision-build
+python -B precision/verify_all.py --build ../docket-precision-build
+~~~
+
+The build compares the Linux and Windows hashes before accepting the output. The executable directory used on the five hosts is `bin/` under the new build. The independently compiled `blocks` and `audit` programs run locally during verification. The script checks the signed task fixtures and reconstructs ordered admissions, block bytes, part sets, native commits, proposed post-state markers, proposer choices and cut records. It then repeats the local queue, key-switch and storage checks. The [height 1190 test](durability.py) runs a temporary Go test overlay on the rebuilt application. Over 1,210 synthetic commits it checks the reopening of both indexes six times, one tentative successor replayed to the same bytes and four refusals to open inconsistent histories. It also checks the settlement at height 1200. This test does not start a validator network. Allow working space for the checkout, module and build caches and transient decompressed blocks. An individual campaign can be checked with `--build ../docket-precision-build --campaigns-only --only pilot`. See [local checks](math/readme.md) for a separate comparison using Go function bodies.
+
+## Rerun the bounded models
+
+Use Java 17 and the [official TLA+ tools 1.8.0](https://github.com/tlaplus/tlaplus/releases/tag/v1.8.0). The driver checks the supplied JAR hash. It does not download software. Replace `JAR` with the absolute path to that file.
+
+~~~text
+python -B precision/verify_all.py --models-only --build ../docket-precision-build --jar JAR
+~~~
+
+[Model boundaries](formal/public/README.md), [ready-set gap](formal/gap/README.md), [propagation check](formal/availability/verify_propagation.py) and [native envelope checks](formal/envelope/README.md) describe the abstraction and the deliberately changed controls. A negative control in TLC is a counterexample to a modified rule or property. It is not an observed deployment failure. The Go projection comparison supplies a predecessor and checks a finite graph. It does not verify every instruction, network interleaving or crash point of the integrated engine.
+
+See [deployment and new measurements](deployment.md) only to run new experiments. There is no need to rent machines to reproduce the archived results.
+
+
+## Interpretation and plots
+
+The four-validator study `compare` uses a 32-second injection window
+without detailed per-vote tracing. `loaded` uses the same offered rate
+with message gates and vote tracing. Its six unique conditions include
+two matched hold controls without exits and an unperturbed baseline. The additional seven- and sixteen-validator
+process groups share four physical validator hosts. Only the separate
+96-second trials enter the finite stability test. Consult the
+[deployment notes](deployment.md) for timing and placement and
+the [additional local pressure plan](pressure-plan.md) for the longer
+range of local offered rates.
+
+Use `python -B precision/figures.py NEW_DIRECTORY` from the root to produce
+the empirical plots after verification. This optional step requires
+Matplotlib and NumPy. The plotting program reads the stored tables and
+uses a new destination for editable SVG, vector PDF and raster previews.
+The article's motivating diagram is part of the manuscript source.
+

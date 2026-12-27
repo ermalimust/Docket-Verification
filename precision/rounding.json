@@ -1,0 +1,875 @@
+{
+  "cumulative": {
+    "all": 3524,
+    "in_window": 3013,
+    "initial": 7,
+    "unequal": 4,
+    "full": 147
+  },
+  "rho1": {
+    "counts": {
+      "blocks": 324,
+      "post": 269,
+      "unequal": 269,
+      "full_periods": 12,
+      "settlements": 16,
+      "recipients1": 16,
+      "recipients16": 64,
+      "issued1": 16,
+      "available1": 48,
+      "issued16": 744,
+      "available16": 768
+    },
+    "periods": [
+      {
+        "group": 1,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          848,
+          848,
+          848,
+          2544
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 48,
+        "slots": 8
+      },
+      {
+        "group": 1,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1372,
+          1372,
+          1370,
+          4116
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 1,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1366,
+          1368,
+          1368,
+          4104
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 1,
+        "first": 81,
+        "in_window": 6,
+        "admitted": [
+          1378,
+          1376,
+          1376,
+          4128
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          7,
+          7,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 3
+      },
+      {
+        "group": 2,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          812,
+          812,
+          810,
+          2436
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 2,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1312,
+          1312,
+          1314,
+          3942
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 8
+      },
+      {
+        "group": 2,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1356,
+          1356,
+          1356,
+          4064
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 2,
+        "first": 81,
+        "in_window": 8,
+        "admitted": [
+          1362,
+          1362,
+          1362,
+          4084
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 3
+      },
+      {
+        "group": 3,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          816,
+          814,
+          816,
+          2448
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          7,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 3,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1348,
+          1350,
+          1348,
+          4044
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          8,
+          7,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 3,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1424,
+          1424,
+          1424,
+          4272
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 48,
+        "slots": 8
+      },
+      {
+        "group": 3,
+        "first": 81,
+        "in_window": 7,
+        "admitted": [
+          1386,
+          1386,
+          1386,
+          4164
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 3
+      },
+      {
+        "group": 4,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          840,
+          840,
+          840,
+          2520
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 48,
+        "slots": 8
+      },
+      {
+        "group": 4,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1338,
+          1338,
+          1338,
+          4020
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 4,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1304,
+          1304,
+          1304,
+          3908
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 8
+      },
+      {
+        "group": 4,
+        "first": 81,
+        "in_window": 8,
+        "admitted": [
+          1354,
+          1354,
+          1354,
+          4064
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 3
+      }
+    ]
+  },
+  "rho16": {
+    "counts": {
+      "blocks": 322,
+      "post": 267,
+      "unequal": 267,
+      "full_periods": 12,
+      "settlements": 16,
+      "recipients1": 16,
+      "recipients16": 64,
+      "issued1": 16,
+      "available1": 48,
+      "issued16": 737,
+      "available16": 768
+    },
+    "periods": [
+      {
+        "group": 1,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          810,
+          810,
+          810,
+          2436
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 1,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1362,
+          1362,
+          1362,
+          4082
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 7
+      },
+      {
+        "group": 1,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1354,
+          1354,
+          1354,
+          4064
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 1,
+        "first": 81,
+        "in_window": 7,
+        "admitted": [
+          1350,
+          1350,
+          1350,
+          4046
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 2
+      },
+      {
+        "group": 2,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          856,
+          856,
+          854,
+          2568
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 47,
+        "slots": 7
+      },
+      {
+        "group": 2,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1380,
+          1380,
+          1382,
+          4146
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 7
+      },
+      {
+        "group": 2,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1470,
+          1470,
+          1470,
+          4410
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 48,
+        "slots": 7
+      },
+      {
+        "group": 2,
+        "first": 81,
+        "in_window": 4,
+        "admitted": [
+          1356,
+          1354,
+          1354,
+          4062
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          7,
+          7,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 1
+      },
+      {
+        "group": 3,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          892,
+          892,
+          892,
+          2676
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 48,
+        "slots": 7
+      },
+      {
+        "group": 3,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1386,
+          1386,
+          1386,
+          4162
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 3,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1376,
+          1374,
+          1374,
+          4124
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 7
+      },
+      {
+        "group": 3,
+        "first": 81,
+        "in_window": 5,
+        "admitted": [
+          1366,
+          1368,
+          1368,
+          4100
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          8,
+          8,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 2
+      },
+      {
+        "group": 4,
+        "first": 21,
+        "in_window": 20,
+        "admitted": [
+          804,
+          804,
+          804,
+          2414
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 4,
+        "first": 41,
+        "in_window": 20,
+        "admitted": [
+          1262,
+          1262,
+          1262,
+          3790
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          7,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 45,
+        "slots": 8
+      },
+      {
+        "group": 4,
+        "first": 61,
+        "in_window": 20,
+        "admitted": [
+          1270,
+          1270,
+          1268,
+          3804
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          8,
+          8,
+          7,
+          23
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 7
+      },
+      {
+        "group": 4,
+        "first": 81,
+        "in_window": 11,
+        "admitted": [
+          1312,
+          1312,
+          1314,
+          3942
+        ],
+        "bonus1": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus16": [
+          7,
+          7,
+          8,
+          24
+        ],
+        "issued1": 1,
+        "issued16": 46,
+        "slots": 4
+      }
+    ]
+  }
+}

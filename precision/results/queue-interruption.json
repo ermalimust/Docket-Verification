@@ -1,0 +1,253 @@
+{
+  "started": 10,
+  "completed": 9,
+  "incomplete": "3-2-recent.json.gz",
+  "included_in_primary": 0,
+  "native": {
+    "runs": 9,
+    "blocks": 360,
+    "commit_signatures": 1828
+  },
+  "measured": [
+    {
+      "status": "complete",
+      "group": 1,
+      "n": 4,
+      "mode": "work",
+      "items": [
+        7,
+        4,
+        5,
+        4
+      ],
+      "wins": [
+        7,
+        4,
+        5,
+        4
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 319
+      }
+    },
+    {
+      "status": "complete",
+      "group": 1,
+      "n": 4,
+      "mode": "rr",
+      "items": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "wins": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 320
+      }
+    },
+    {
+      "status": "complete",
+      "group": 1,
+      "n": 4,
+      "mode": "history",
+      "items": [
+        5,
+        2,
+        7,
+        6
+      ],
+      "wins": [
+        5,
+        2,
+        7,
+        6
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 320
+      }
+    },
+    {
+      "status": "complete",
+      "group": 1,
+      "n": 4,
+      "mode": "recent",
+      "items": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "wins": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 320
+      }
+    },
+    {
+      "status": "complete",
+      "group": 2,
+      "n": 7,
+      "mode": "work",
+      "items": [
+        5,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "wins": [
+        5,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 560
+      }
+    },
+    {
+      "status": "complete",
+      "group": 2,
+      "n": 7,
+      "mode": "rr",
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "wins": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 560
+      }
+    },
+    {
+      "status": "complete",
+      "group": 2,
+      "n": 7,
+      "mode": "history",
+      "items": [
+        1,
+        1,
+        4,
+        3,
+        3,
+        4,
+        4
+      ],
+      "wins": [
+        1,
+        1,
+        4,
+        3,
+        3,
+        4,
+        4
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 560
+      }
+    },
+    {
+      "status": "complete",
+      "group": 2,
+      "n": 7,
+      "mode": "recent",
+      "items": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wins": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 560
+      }
+    },
+    {
+      "status": "complete",
+      "group": 3,
+      "n": 4,
+      "mode": "rr",
+      "items": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "wins": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "native": {
+        "commits": 40,
+        "envelopes": 40,
+        "file": "row.json.gz",
+        "votes": 320
+      }
+    }
+  ]
+}

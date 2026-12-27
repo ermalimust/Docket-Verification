@@ -1,0 +1,9037 @@
+{
+  "regional": {
+    "attempts": 119,
+    "runs": 118,
+    "blocks": 14883,
+    "commit_signatures": 69050,
+    "window_counts": {
+      "planned": 2494464,
+      "sent": 2494446,
+      "seen_in": 2414286,
+      "observed": 2446235,
+      "unseen": 48229,
+      "blocks": 12009,
+      "active_work_unequal": 7521
+    }
+  },
+  "primary": {
+    "attempts": 114,
+    "runs": 113,
+    "blocks": 13732,
+    "commit_signatures": 59586,
+    "window_counts": {
+      "planned": 2396160,
+      "sent": 2396142,
+      "seen_in": 2318783,
+      "observed": 2350118,
+      "unseen": 46042,
+      "blocks": 10976,
+      "active_work_unequal": 7152
+    }
+  },
+  "omissions": {
+    "attempts": 4,
+    "runs": 4,
+    "blocks": 981,
+    "commit_signatures": 6837,
+    "window_counts": {
+      "planned": 73728,
+      "sent": 73728,
+      "seen_in": 73508,
+      "observed": 73728,
+      "unseen": 0,
+      "blocks": 951,
+      "active_work_unequal": 301
+    }
+  },
+  "diagnostic": {
+    "attempts": 1,
+    "runs": 1,
+    "blocks": 170,
+    "commit_signatures": 2627,
+    "window_counts": {
+      "planned": 24576,
+      "sent": 24576,
+      "seen_in": 21995,
+      "observed": 22389,
+      "unseen": 2187,
+      "blocks": 82,
+      "active_work_unequal": 68
+    }
+  },
+  "severe": {
+    "localquiet/fixed/flat": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          0.3125,
+          0.3125,
+          0.3125
+        ],
+        "p99_ms": [
+          10581.407,
+          10581.407,
+          10581.407
+        ],
+        "share2": [
+          0.217773,
+          0.217773,
+          0.217773
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          32.0,
+          32.0,
+          32.0
+        ]
+      },
+      "counts": {
+        "planned": 4096,
+        "sent": 4096,
+        "seen": 4096,
+        "within2": 892
+      }
+    },
+    "localquiet/fixed/work": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        "p99_ms": [
+          10288.77,
+          10288.77,
+          10288.77
+        ],
+        "share2": [
+          0.196533,
+          0.196533,
+          0.196533
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          32.0,
+          32.0,
+          32.0
+        ]
+      },
+      "counts": {
+        "planned": 4096,
+        "sent": 4096,
+        "seen": 4096,
+        "within2": 805
+      }
+    },
+    "localquiet/injection/flat": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          1.833333,
+          1.833333,
+          1.833333
+        ],
+        "p99_ms": [
+          10354.323,
+          10354.323,
+          10354.323
+        ],
+        "share2": [
+          0.757975,
+          0.757975,
+          0.757975
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          144.0,
+          144.0,
+          144.0
+        ]
+      },
+      "counts": {
+        "planned": 18432,
+        "sent": 18432,
+        "seen": 18432,
+        "within2": 13971
+      }
+    },
+    "localquiet/injection/work": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          1.097222,
+          1.097222,
+          1.097222
+        ],
+        "p99_ms": [
+          10148.576,
+          10148.576,
+          10148.576
+        ],
+        "share2": [
+          0.507921,
+          0.507921,
+          0.507921
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          144.0,
+          144.0,
+          144.0
+        ]
+      },
+      "counts": {
+        "planned": 18432,
+        "sent": 18432,
+        "seen": 18432,
+        "within2": 9362
+      }
+    },
+    "localquiet/period/flat": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          0.409745,
+          0.409745,
+          0.409745
+        ],
+        "p99_ms": [
+          10550.409,
+          10550.409,
+          10550.409
+        ],
+        "share2": [
+          0.292254,
+          0.292254,
+          0.292254
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          48.810888,
+          48.810888,
+          48.810888
+        ]
+      },
+      "counts": {
+        "planned": 6248,
+        "sent": 6248,
+        "seen": 6248,
+        "within2": 1826
+      }
+    },
+    "localquiet/period/work": {
+      "attempts": 1,
+      "complete": 1,
+      "summaries": {
+        "block_rate": [
+          0.210649,
+          0.210649,
+          0.210649
+        ],
+        "p99_ms": [
+          10210.38,
+          10210.38,
+          10210.38
+        ],
+        "share2": [
+          0.256315,
+          0.256315,
+          0.256315
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          94.944786,
+          94.944786,
+          94.944786
+        ]
+      },
+      "counts": {
+        "planned": 12153,
+        "sent": 12153,
+        "seen": 12153,
+        "within2": 3115
+      }
+    },
+    "quiet/fixed/flat": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          0.3125,
+          0.3125,
+          0.3125
+        ],
+        "p99_ms": [
+          10326.891,
+          10320.586,
+          10333.196
+        ],
+        "share2": [
+          0.21228049999999998,
+          0.211426,
+          0.213135
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          32.0,
+          32.0,
+          32.0
+        ]
+      },
+      "counts": {
+        "planned": 8192,
+        "sent": 8192,
+        "seen": 8192,
+        "within2": 1739
+      }
+    },
+    "quiet/fixed/work": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        "p99_ms": [
+          10211.6905,
+          10205.9,
+          10217.481
+        ],
+        "share2": [
+          0.19836399999999998,
+          0.198242,
+          0.198486
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          32.0,
+          32.0,
+          32.0
+        ]
+      },
+      "counts": {
+        "planned": 8192,
+        "sent": 8192,
+        "seen": 8192,
+        "within2": 1625
+      }
+    },
+    "quiet/injection/flat": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          2.1597225,
+          2.138889,
+          2.180556
+        ],
+        "p99_ms": [
+          10129.199499999999,
+          10125.848,
+          10132.551
+        ],
+        "share2": [
+          0.7641605,
+          0.764052,
+          0.764269
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          144.0,
+          144.0,
+          144.0
+        ]
+      },
+      "counts": {
+        "planned": 36864,
+        "sent": 36864,
+        "seen": 36864,
+        "within2": 28170
+      }
+    },
+    "quiet/injection/work": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          1.142361,
+          1.111111,
+          1.173611
+        ],
+        "p99_ms": [
+          10121.135999999999,
+          10096.669,
+          10145.603
+        ],
+        "share2": [
+          0.5093315,
+          0.507216,
+          0.511447
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          144.0,
+          144.0,
+          144.0
+        ]
+      },
+      "counts": {
+        "planned": 36864,
+        "sent": 36864,
+        "seen": 36864,
+        "within2": 18776
+      }
+    },
+    "quiet/period/flat": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          0.430398,
+          0.428777,
+          0.432019
+        ],
+        "p99_ms": [
+          10323.3215,
+          10322.183,
+          10324.46
+        ],
+        "share2": [
+          0.2752915,
+          0.272359,
+          0.278224
+        ],
+        "failed": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "affected": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "seconds": [
+          46.469280999999995,
+          46.294308,
+          46.644254
+        ]
+      },
+      "counts": {
+        "planned": 11896,
+        "sent": 11896,
+        "seen": 11896,
+        "within2": 3275
+      }
+    },
+    "quiet/period/work": {
+      "attempts": 2,
+      "complete": 2,
+      "summaries": {
+        "block_rate": [
+          0.21145350000000002,
+          0.211117,
+          0.21179
+        ],
+        "p99_ms": [
+          10181.0595,
+          10167.146,
+          10194.973
+        ],
+        "share2": [
+          0.2556505,
+          0.254,
+          0.257301
+        ],
+        "failed": [
+          19.0,
+          19.0,
+          19.0
+        ],
+        "affected": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "seconds": [
+          94.5835295,
+          94.433033,
+          94.734026
+        ]
+      },
+      "counts": {
+        "planned": 24213,
+        "sent": 24213,
+        "seen": 24213,
+        "within2": 6190
+      }
+    }
+  },
+  "trials": {
+    "compare/app": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64578,
+        "blocks": 342,
+        "nonzero": 0,
+        "settled": 287,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          505.0,
+          501.8125,
+          506.25
+        ],
+        "lag_ms_50": [
+          492.1155,
+          472.19,
+          512.882
+        ],
+        "lag_ms_99": [
+          717.4314999999999,
+          707.454,
+          735.694
+        ],
+        "scheduled_ms_99": [
+          717.7635,
+          707.982,
+          735.782
+        ],
+        "late_dispatch_p99_ms": [
+          1.0415,
+          1.04,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.6875,
+          2.53125,
+          2.78125
+        ],
+        "block_median_B": [
+          142591.0,
+          139031.0,
+          149252.0
+        ],
+        "bytes_per_observed_item": [
+          735.53106655,
+          735.3496077,
+          735.7311741
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/full": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64196,
+        "blocks": 316,
+        "nonzero": 0,
+        "settled": 261,
+        "active_work_unequal": 261
+      },
+      "summaries": {
+        "throughput": [
+          500.203125,
+          499.125,
+          506.59375
+        ],
+        "lag_ms_50": [
+          554.154,
+          535.246,
+          566.346
+        ],
+        "lag_ms_99": [
+          829.0135,
+          806.477,
+          862.139
+        ],
+        "scheduled_ms_99": [
+          829.2660000000001,
+          806.923,
+          862.254
+        ],
+        "late_dispatch_p99_ms": [
+          3.331,
+          1.054,
+          6.085
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.453125,
+          2.40625,
+          2.5625
+        ],
+        "block_median_B": [
+          150014.5,
+          147097.0,
+          151842.0
+        ],
+        "bytes_per_observed_item": [
+          737.13043315,
+          736.9929965,
+          737.333539
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/history": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64492,
+        "blocks": 315,
+        "nonzero": 0,
+        "settled": 259,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          504.09375,
+          501.0,
+          506.1875
+        ],
+        "lag_ms_50": [
+          543.569,
+          524.518,
+          552.977
+        ],
+        "lag_ms_99": [
+          783.6445,
+          738.143,
+          812.935
+        ],
+        "scheduled_ms_99": [
+          784.1955,
+          738.93,
+          813.773
+        ],
+        "late_dispatch_p99_ms": [
+          1.0415,
+          1.041,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.46875,
+          2.40625,
+          2.5
+        ],
+        "block_median_B": [
+          152569.5,
+          146732.0,
+          154762.0
+        ],
+        "bytes_per_observed_item": [
+          737.1223415,
+          736.9973802,
+          737.2205554
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/recent": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64380,
+        "blocks": 332,
+        "nonzero": 0,
+        "settled": 278,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          502.546875,
+          501.5625,
+          505.21875
+        ],
+        "lag_ms_50": [
+          520.9590000000001,
+          512.073,
+          533.649
+        ],
+        "lag_ms_99": [
+          748.081,
+          729.807,
+          770.58
+        ],
+        "scheduled_ms_99": [
+          748.7940000000001,
+          730.293,
+          770.791
+        ],
+        "late_dispatch_p99_ms": [
+          1.0434999999999999,
+          1.043,
+          1.044
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.609375,
+          2.53125,
+          2.625
+        ],
+        "block_median_B": [
+          143807.0,
+          140157.0,
+          148191.0
+        ],
+        "bytes_per_observed_item": [
+          737.5458469499999,
+          737.3438472,
+          737.6207347
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/rr": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64403,
+        "blocks": 316,
+        "nonzero": 0,
+        "settled": 261,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          503.3125,
+          501.21875,
+          504.75
+        ],
+        "lag_ms_50": [
+          531.4929999999999,
+          515.418,
+          568.405
+        ],
+        "lag_ms_99": [
+          768.3785,
+          737.851,
+          839.207
+        ],
+        "scheduled_ms_99": [
+          768.8275,
+          738.536,
+          839.556
+        ],
+        "late_dispatch_p99_ms": [
+          1.041,
+          1.04,
+          1.042
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.5,
+          2.34375,
+          2.53125
+        ],
+        "block_median_B": [
+          151842.0,
+          147827.0,
+          158412.0
+        ],
+        "bytes_per_observed_item": [
+          737.23383435,
+          736.7579026,
+          737.2902187
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/stock": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64700,
+        "blocks": 393,
+        "nonzero": 0,
+        "settled": 337,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          505.96875,
+          502.46875,
+          507.46875
+        ],
+        "lag_ms_50": [
+          402.27,
+          377.577,
+          443.897
+        ],
+        "lag_ms_99": [
+          604.2995000000001,
+          581.231,
+          657.297
+        ],
+        "scheduled_ms_99": [
+          604.8645,
+          581.807,
+          657.712
+        ],
+        "late_dispatch_p99_ms": [
+          1.04,
+          1.04,
+          1.042
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.078125,
+          2.90625,
+          3.21875
+        ],
+        "block_median_B": [
+          123556.0,
+          117716.0,
+          128666.0
+        ],
+        "bytes_per_observed_item": [
+          735.5363564500001,
+          735.2101525,
+          735.7624238
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "compare/work": {
+      "attempts": 4,
+      "complete": 4,
+      "offer": 512,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64323,
+        "blocks": 322,
+        "nonzero": 0,
+        "settled": 267,
+        "active_work_unequal": 267
+      },
+      "summaries": {
+        "throughput": [
+          502.6875,
+          499.625,
+          505.09375
+        ],
+        "lag_ms_50": [
+          523.9065,
+          482.313,
+          550.13
+        ],
+        "lag_ms_99": [
+          764.605,
+          740.576,
+          799.757
+        ],
+        "scheduled_ms_99": [
+          765.163,
+          741.025,
+          800.32
+        ],
+        "late_dispatch_p99_ms": [
+          1.041,
+          1.039,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.484375,
+          2.4375,
+          2.65625
+        ],
+        "block_median_B": [
+          150014.5,
+          142347.0,
+          153301.5
+        ],
+        "bytes_per_observed_item": [
+          737.1713903,
+          737.0869402,
+          737.6230555
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/stock1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 65536,
+        "sent": 65536,
+        "observed": 65536,
+        "positive": 65536,
+        "by_2s": 65536,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 64927,
+        "blocks": 194,
+        "nonzero": 0,
+        "settled": 168,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          1014.484375,
+          1014.3125,
+          1014.65625
+        ],
+        "lag_ms_50": [
+          418.06550000000004,
+          411.384,
+          424.747
+        ],
+        "lag_ms_99": [
+          649.077,
+          647.881,
+          650.273
+        ],
+        "scheduled_ms_99": [
+          649.4145,
+          648.435,
+          650.394
+        ],
+        "late_dispatch_p99_ms": [
+          1.047,
+          1.047,
+          1.047
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.03125,
+          3.0,
+          3.0625
+        ],
+        "block_median_B": [
+          243823.5,
+          239991.0,
+          247656.0
+        ],
+        "bytes_per_observed_item": [
+          732.72087485,
+          732.699036,
+          732.7427137
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/stock128": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 128,
+      "counts": {
+        "planned": 8192,
+        "sent": 8192,
+        "observed": 8192,
+        "positive": 8192,
+        "by_2s": 8192,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 8072,
+        "blocks": 193,
+        "nonzero": 0,
+        "settled": 165,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          126.125,
+          126.03125,
+          126.21875
+        ],
+        "lag_ms_50": [
+          421.57349999999997,
+          391.021,
+          452.126
+        ],
+        "lag_ms_99": [
+          624.383,
+          594.317,
+          654.449
+        ],
+        "scheduled_ms_99": [
+          625.123,
+          595.143,
+          655.103
+        ],
+        "late_dispatch_p99_ms": [
+          1.0434999999999999,
+          1.042,
+          1.045
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.015625,
+          2.84375,
+          3.1875
+        ],
+        "block_median_B": [
+          31941.0,
+          30116.0,
+          33766.0
+        ],
+        "bytes_per_observed_item": [
+          751.867272,
+          750.6372427,
+          753.0973013
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/stock256": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 256,
+      "counts": {
+        "planned": 16384,
+        "sent": 16384,
+        "observed": 16384,
+        "positive": 16384,
+        "by_2s": 16384,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 16190,
+        "blocks": 193,
+        "nonzero": 0,
+        "settled": 165,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          252.96875,
+          252.0,
+          253.9375
+        ],
+        "lag_ms_50": [
+          419.8355,
+          414.128,
+          425.543
+        ],
+        "lag_ms_99": [
+          641.0685000000001,
+          623.738,
+          658.399
+        ],
+        "scheduled_ms_99": [
+          641.7545,
+          624.386,
+          659.123
+        ],
+        "late_dispatch_p99_ms": [
+          1.0405,
+          1.039,
+          1.042
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.015625,
+          3.0,
+          3.03125
+        ],
+        "block_median_B": [
+          62598.5,
+          60776.0,
+          64421.0
+        ],
+        "bytes_per_observed_item": [
+          740.8873223,
+          740.7946099,
+          740.9800347
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/stock768": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 768,
+      "counts": {
+        "planned": 49152,
+        "sent": 49152,
+        "observed": 49152,
+        "positive": 49152,
+        "by_2s": 49152,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 48502,
+        "blocks": 197,
+        "nonzero": 0,
+        "settled": 170,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          757.84375,
+          757.1875,
+          758.5
+        ],
+        "lag_ms_50": [
+          399.1945,
+          384.339,
+          414.05
+        ],
+        "lag_ms_99": [
+          624.405,
+          612.485,
+          636.325
+        ],
+        "scheduled_ms_99": [
+          624.9315,
+          612.951,
+          636.912
+        ],
+        "late_dispatch_p99_ms": [
+          1.0365,
+          1.036,
+          1.037
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.078125,
+          3.0625,
+          3.09375
+        ],
+        "block_median_B": [
+          177529.25,
+          171647.0,
+          183411.5
+        ],
+        "bytes_per_observed_item": [
+          733.6856883,
+          733.6796721,
+          733.6917045
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/work1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 65536,
+        "sent": 65526,
+        "observed": 65526,
+        "positive": 65526,
+        "by_2s": 65526,
+        "unsent": 10,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 63904,
+        "blocks": 101,
+        "nonzero": 0,
+        "settled": 75,
+        "active_work_unequal": 75
+      },
+      "summaries": {
+        "throughput": [
+          998.5,
+          990.1875,
+          1006.8125
+        ],
+        "lag_ms_50": [
+          960.601,
+          866.932,
+          1054.27
+        ],
+        "lag_ms_99": [
+          1478.9904999999999,
+          1320.899,
+          1637.082
+        ],
+        "scheduled_ms_99": [
+          1513.8555000000001,
+          1342.489,
+          1685.222
+        ],
+        "late_dispatch_p99_ms": [
+          189.626,
+          132.804,
+          246.448
+        ],
+        "by_2s_pct": [
+          99.9847412,
+          99.9694824,
+          100.0
+        ],
+        "block_rate": [
+          1.578125,
+          1.4375,
+          1.71875
+        ],
+        "block_median_B": [
+          484677.5,
+          440833.0,
+          528522.0
+        ],
+        "bytes_per_observed_item": [
+          732.2680536,
+          732.0813924,
+          732.4547148
+        ],
+        "final_pct": [
+          99.9847412,
+          99.9694824,
+          100.0
+        ]
+      }
+    },
+    "curve/work128": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 128,
+      "counts": {
+        "planned": 8192,
+        "sent": 8192,
+        "observed": 8192,
+        "positive": 8192,
+        "by_2s": 8192,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 8092,
+        "blocks": 170,
+        "nonzero": 0,
+        "settled": 142,
+        "active_work_unequal": 142
+      },
+      "summaries": {
+        "throughput": [
+          126.4375,
+          125.84375,
+          127.03125
+        ],
+        "lag_ms_50": [
+          474.725,
+          465.412,
+          484.038
+        ],
+        "lag_ms_99": [
+          714.929,
+          714.029,
+          715.829
+        ],
+        "scheduled_ms_99": [
+          715.374,
+          714.262,
+          716.486
+        ],
+        "late_dispatch_p99_ms": [
+          1.043,
+          1.043,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.65625,
+          2.625,
+          2.6875
+        ],
+        "block_median_B": [
+          36683.25,
+          35772.0,
+          37594.5
+        ],
+        "bytes_per_observed_item": [
+          760.5965224500001,
+          760.0686347,
+          761.1244102
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/work256": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 256,
+      "counts": {
+        "planned": 16384,
+        "sent": 16384,
+        "observed": 16384,
+        "positive": 16384,
+        "by_2s": 16384,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 16136,
+        "blocks": 178,
+        "nonzero": 0,
+        "settled": 150,
+        "active_work_unequal": 150
+      },
+      "summaries": {
+        "throughput": [
+          252.125,
+          251.875,
+          252.375
+        ],
+        "lag_ms_50": [
+          458.6565,
+          452.464,
+          464.849
+        ],
+        "lag_ms_99": [
+          673.895,
+          670.168,
+          677.622
+        ],
+        "scheduled_ms_99": [
+          674.405,
+          670.761,
+          678.049
+        ],
+        "late_dispatch_p99_ms": [
+          1.0415,
+          1.038,
+          1.045
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.78125,
+          2.78125,
+          2.78125
+        ],
+        "block_median_B": [
+          68620.0,
+          67888.0,
+          69352.0
+        ],
+        "bytes_per_observed_item": [
+          746.0513129,
+          746.0503722,
+          746.0522536
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "curve/work768": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 768,
+      "counts": {
+        "planned": 49152,
+        "sent": 49152,
+        "observed": 49152,
+        "positive": 49152,
+        "by_2s": 49152,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 48361,
+        "blocks": 141,
+        "nonzero": 0,
+        "settled": 114,
+        "active_work_unequal": 114
+      },
+      "summaries": {
+        "throughput": [
+          755.640625,
+          755.0,
+          756.28125
+        ],
+        "lag_ms_50": [
+          629.4225,
+          620.667,
+          638.178
+        ],
+        "lag_ms_99": [
+          1053.4245,
+          1027.63,
+          1079.219
+        ],
+        "scheduled_ms_99": [
+          1059.6905000000002,
+          1028.239,
+          1091.142
+        ],
+        "late_dispatch_p99_ms": [
+          102.21499999999999,
+          7.861,
+          196.569
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.203125,
+          2.1875,
+          2.21875
+        ],
+        "block_median_B": [
+          252763.75,
+          251852.0,
+          253675.5
+        ],
+        "bytes_per_observed_item": [
+          734.2459275,
+          734.214206,
+          734.277649
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "large/clean": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24576,
+        "observed": 24576,
+        "positive": 24576,
+        "by_2s": 24576,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 24068,
+        "blocks": 89,
+        "nonzero": 0,
+        "settled": 75,
+        "active_work_unequal": 75
+      },
+      "summaries": {
+        "throughput": [
+          501.416667,
+          501.416667,
+          501.416667
+        ],
+        "lag_ms_50": [
+          805.725,
+          805.725,
+          805.725
+        ],
+        "lag_ms_99": [
+          1377.891,
+          1377.891,
+          1377.891
+        ],
+        "scheduled_ms_99": [
+          1380.157,
+          1380.157,
+          1380.157
+        ],
+        "late_dispatch_p99_ms": [
+          58.637,
+          58.637,
+          58.637
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          1.8541667,
+          1.8541667,
+          1.8541667
+        ],
+        "block_median_B": [
+          196897.0,
+          196897.0,
+          196897.0
+        ],
+        "bytes_per_observed_item": [
+          739.9306133,
+          739.9306133,
+          739.9306133
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "large/joint": {
+      "attempts": 1,
+      "complete": 0,
+      "offer": 512,
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "observed": 0,
+        "positive": 0,
+        "by_2s": 0,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 0,
+        "blocks": 0,
+        "nonzero": 0,
+        "settled": 0,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": null,
+        "lag_ms_50": null,
+        "lag_ms_99": null,
+        "scheduled_ms_99": null,
+        "late_dispatch_p99_ms": null,
+        "by_2s_pct": null,
+        "block_rate": null,
+        "block_median_B": null,
+        "bytes_per_observed_item": null,
+        "final_pct": null
+      }
+    },
+    "large/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24576,
+        "observed": 24576,
+        "positive": 24576,
+        "by_2s": 19571,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 24093,
+        "blocks": 71,
+        "nonzero": 0,
+        "settled": 57,
+        "active_work_unequal": 57
+      },
+      "summaries": {
+        "throughput": [
+          501.9375,
+          501.9375,
+          501.9375
+        ],
+        "lag_ms_50": [
+          930.043,
+          930.043,
+          930.043
+        ],
+        "lag_ms_99": [
+          6271.488,
+          6271.488,
+          6271.488
+        ],
+        "scheduled_ms_99": [
+          6276.577,
+          6276.577,
+          6276.577
+        ],
+        "late_dispatch_p99_ms": [
+          814.617,
+          814.617,
+          814.617
+        ],
+        "by_2s_pct": [
+          79.6346029,
+          79.6346029,
+          79.6346029
+        ],
+        "block_rate": [
+          1.4791667,
+          1.4791667,
+          1.4791667
+        ],
+        "block_median_B": [
+          204944.0,
+          204944.0,
+          204944.0
+        ],
+        "bytes_per_observed_item": [
+          737.8651476,
+          737.8651476,
+          737.8651476
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "loaded/clean": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 98304,
+        "positive": 98304,
+        "by_2s": 98304,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 96573,
+        "blocks": 484,
+        "nonzero": 0,
+        "settled": 400,
+        "active_work_unequal": 400
+      },
+      "summaries": {
+        "throughput": [
+          503.515625,
+          500.625,
+          504.3125
+        ],
+        "lag_ms_50": [
+          521.705,
+          486.375,
+          528.253
+        ],
+        "lag_ms_99": [
+          753.7090000000001,
+          702.906,
+          775.8
+        ],
+        "scheduled_ms_99": [
+          754.2555,
+          703.506,
+          776.555
+        ],
+        "late_dispatch_p99_ms": [
+          1.042,
+          1.041,
+          1.044
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.5,
+          2.46875,
+          2.625
+        ],
+        "block_median_B": [
+          149830.75,
+          144907.0,
+          152572.0
+        ],
+        "bytes_per_observed_item": [
+          737.23036555,
+          737.1394225,
+          737.6100801
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "loaded/conflict": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 87558,
+        "positive": 87638,
+        "by_2s": 56388,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 10666,
+        "transport": 0,
+        "ack_unseen": 80,
+        "poll_errors": 0,
+        "seen_in": 85949,
+        "blocks": 292,
+        "nonzero": 6,
+        "settled": 208,
+        "active_work_unequal": 208
+      },
+      "summaries": {
+        "throughput": [
+          447.328125,
+          445.0625,
+          451.65625
+        ],
+        "lag_ms_50": [
+          630.284,
+          610.725,
+          652.895
+        ],
+        "lag_ms_99": [
+          12647.4225,
+          12524.724,
+          12802.851
+        ],
+        "scheduled_ms_99": [
+          12647.880000000001,
+          12524.736,
+          12802.878
+        ],
+        "late_dispatch_p99_ms": [
+          91.64699999999999,
+          85.014,
+          98.628
+        ],
+        "by_2s_pct": [
+          57.4371338,
+          56.9702148,
+          57.6721191
+        ],
+        "block_rate": [
+          1.515625,
+          1.5,
+          1.5625
+        ],
+        "block_median_B": [
+          152024.5,
+          145635.5,
+          155124.5
+        ],
+        "bytes_per_observed_item": [
+          734.9432902,
+          734.832284,
+          735.0866191
+        ],
+        "final_pct": [
+          89.07165524999999,
+          88.5986328,
+          89.4897461
+        ]
+      }
+    },
+    "loaded/held": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 98304,
+        "positive": 98304,
+        "by_2s": 92838,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 96847,
+        "blocks": 440,
+        "nonzero": 0,
+        "settled": 356,
+        "active_work_unequal": 356
+      },
+      "summaries": {
+        "throughput": [
+          504.015625,
+          502.5,
+          506.40625
+        ],
+        "lag_ms_50": [
+          550.4575,
+          528.875,
+          560.982
+        ],
+        "lag_ms_99": [
+          3050.9195,
+          3026.637,
+          3117.268
+        ],
+        "scheduled_ms_99": [
+          3051.5205,
+          3027.432,
+          3117.982
+        ],
+        "late_dispatch_p99_ms": [
+          1.056,
+          1.055,
+          34.929
+        ],
+        "by_2s_pct": [
+          94.49157715000001,
+          94.2138672,
+          94.6228027
+        ],
+        "block_rate": [
+          2.28125,
+          2.28125,
+          2.34375
+        ],
+        "block_median_B": [
+          151842.0,
+          148192.0,
+          153302.0
+        ],
+        "bytes_per_observed_item": [
+          736.568134,
+          736.498426,
+          736.7361956
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "loaded/joint": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 86372,
+        "positive": 87502,
+        "by_2s": 82614,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 3074,
+        "transport": 7728,
+        "ack_unseen": 1130,
+        "poll_errors": 1396,
+        "seen_in": 84689,
+        "blocks": 387,
+        "nonzero": 0,
+        "settled": 303,
+        "active_work_unequal": 303
+      },
+      "summaries": {
+        "throughput": [
+          440.90625,
+          438.34375,
+          444.90625
+        ],
+        "lag_ms_50": [
+          559.986,
+          525.341,
+          593.651
+        ],
+        "lag_ms_99": [
+          4349.2495,
+          4183.134,
+          4938.377
+        ],
+        "scheduled_ms_99": [
+          4349.7080000000005,
+          4184.152,
+          4938.806
+        ],
+        "late_dispatch_p99_ms": [
+          1.045,
+          1.044,
+          10.023
+        ],
+        "by_2s_pct": [
+          85.5560303,
+          78.4240723,
+          86.114502
+        ],
+        "block_rate": [
+          2.03125,
+          1.875,
+          2.15625
+        ],
+        "block_median_B": [
+          151818.5,
+          144537.0,
+          157270.5
+        ],
+        "bytes_per_observed_item": [
+          736.6919975000001,
+          736.176213,
+          737.0413711
+        ],
+        "final_pct": [
+          87.85095215000001,
+          87.6525879,
+          88.0432129
+        ]
+      }
+    },
+    "loaded/single": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 98304,
+        "positive": 98304,
+        "by_2s": 84534,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 96949,
+        "blocks": 394,
+        "nonzero": 0,
+        "settled": 310,
+        "active_work_unequal": 310
+      },
+      "summaries": {
+        "throughput": [
+          504.671875,
+          503.53125,
+          506.625
+        ],
+        "lag_ms_50": [
+          581.5605,
+          567.274,
+          617.573
+        ],
+        "lag_ms_99": [
+          5234.309499999999,
+          4981.348,
+          5423.144
+        ],
+        "scheduled_ms_99": [
+          5234.9825,
+          4981.519,
+          5423.996
+        ],
+        "late_dispatch_p99_ms": [
+          70.857,
+          68.026,
+          88.949
+        ],
+        "by_2s_pct": [
+          86.17248535,
+          84.5458984,
+          87.6525879
+        ],
+        "block_rate": [
+          2.078125,
+          1.96875,
+          2.09375
+        ],
+        "block_median_B": [
+          152161.0,
+          143082.0,
+          157682.0
+        ],
+        "bytes_per_observed_item": [
+          735.9821317999999,
+          735.6824077,
+          736.0403401
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "loaded/split": {
+      "attempts": 6,
+      "complete": 6,
+      "offer": 512,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 84668,
+        "positive": 84763,
+        "by_2s": 53455,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 13541,
+        "transport": 0,
+        "ack_unseen": 95,
+        "poll_errors": 0,
+        "seen_in": 83083,
+        "blocks": 282,
+        "nonzero": 6,
+        "settled": 198,
+        "active_work_unequal": 198
+      },
+      "summaries": {
+        "throughput": [
+          448.96875,
+          353.59375,
+          450.53125
+        ],
+        "lag_ms_50": [
+          621.4385,
+          609.595,
+          692.161
+        ],
+        "lag_ms_99": [
+          12625.582999999999,
+          12533.661,
+          18508.326
+        ],
+        "scheduled_ms_99": [
+          12625.7545,
+          12534.575,
+          18509.23
+        ],
+        "late_dispatch_p99_ms": [
+          197.01850000000002,
+          93.201,
+          294.84
+        ],
+        "by_2s_pct": [
+          57.39746095,
+          39.1662598,
+          57.7270508
+        ],
+        "block_rate": [
+          1.546875,
+          1.0625,
+          1.59375
+        ],
+        "block_median_B": [
+          148555.75,
+          144539.5,
+          152937.0
+        ],
+        "bytes_per_observed_item": [
+          735.01398505,
+          734.3806452,
+          735.1419158
+        ],
+        "final_pct": [
+          89.15405275,
+          70.9228516,
+          89.3981934
+        ]
+      }
+    },
+    "local2/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 2560,
+        "sent": 2560,
+        "observed": 2560,
+        "positive": 2560,
+        "by_2s": 2168,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 2483,
+        "blocks": 42,
+        "nonzero": 0,
+        "settled": 28,
+        "active_work_unequal": 28
+      },
+      "summaries": {
+        "throughput": [
+          124.15,
+          124.15,
+          124.15
+        ],
+        "lag_ms_50": [
+          537.114,
+          537.114,
+          537.114
+        ],
+        "lag_ms_99": [
+          4501.518,
+          4501.518,
+          4501.518
+        ],
+        "scheduled_ms_99": [
+          4502.244,
+          4502.244,
+          4502.244
+        ],
+        "late_dispatch_p99_ms": [
+          1.004,
+          1.004,
+          1.004
+        ],
+        "by_2s_pct": [
+          84.6875,
+          84.6875,
+          84.6875
+        ],
+        "block_rate": [
+          2.1,
+          2.1,
+          2.1
+        ],
+        "block_median_B": [
+          36820.0,
+          36820.0,
+          36820.0
+        ],
+        "bytes_per_observed_item": [
+          759.9258961,
+          759.9258961,
+          759.9258961
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "local4/conflict": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 12288,
+        "sent": 12288,
+        "observed": 10000,
+        "positive": 10020,
+        "by_2s": 4752,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 2268,
+        "transport": 0,
+        "ack_unseen": 20,
+        "poll_errors": 0,
+        "seen_in": 9653,
+        "blocks": 23,
+        "nonzero": 1,
+        "settled": 9,
+        "active_work_unequal": 9
+      },
+      "summaries": {
+        "throughput": [
+          402.208333,
+          402.208333,
+          402.208333
+        ],
+        "lag_ms_50": [
+          4555.783,
+          4555.783,
+          4555.783
+        ],
+        "lag_ms_99": [
+          13600.433,
+          13600.433,
+          13600.433
+        ],
+        "scheduled_ms_99": [
+          13600.874,
+          13600.874,
+          13600.874
+        ],
+        "late_dispatch_p99_ms": [
+          411.974,
+          411.974,
+          411.974
+        ],
+        "by_2s_pct": [
+          38.671875,
+          38.671875,
+          38.671875
+        ],
+        "block_rate": [
+          0.9583333,
+          0.9583333,
+          0.9583333
+        ],
+        "block_median_B": [
+          175843.0,
+          175843.0,
+          175843.0
+        ],
+        "bytes_per_observed_item": [
+          733.4241169,
+          733.4241169,
+          733.4241169
+        ],
+        "final_pct": [
+          81.3802083,
+          81.3802083,
+          81.3802083
+        ]
+      }
+    },
+    "local4/joint": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 12288,
+        "sent": 12288,
+        "observed": 10195,
+        "positive": 10412,
+        "by_2s": 9985,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 512,
+        "transport": 1364,
+        "ack_unseen": 217,
+        "poll_errors": 243,
+        "seen_in": 9805,
+        "blocks": 40,
+        "nonzero": 0,
+        "settled": 26,
+        "active_work_unequal": 26
+      },
+      "summaries": {
+        "throughput": [
+          408.541667,
+          408.541667,
+          408.541667
+        ],
+        "lag_ms_50": [
+          670.518,
+          670.518,
+          670.518
+        ],
+        "lag_ms_99": [
+          4515.31,
+          4515.31,
+          4515.31
+        ],
+        "scheduled_ms_99": [
+          4515.34,
+          4515.34,
+          4515.34
+        ],
+        "late_dispatch_p99_ms": [
+          13.407,
+          13.407,
+          13.407
+        ],
+        "by_2s_pct": [
+          81.258138,
+          81.258138,
+          81.258138
+        ],
+        "block_rate": [
+          1.6666667,
+          1.6666667,
+          1.6666667
+        ],
+        "block_median_B": [
+          176252.5,
+          176252.5,
+          176252.5
+        ],
+        "bytes_per_observed_item": [
+          735.8122387,
+          735.8122387,
+          735.8122387
+        ],
+        "final_pct": [
+          82.9671224,
+          82.9671224,
+          82.9671224
+        ]
+      }
+    },
+    "local4/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 12288,
+        "sent": 12288,
+        "observed": 12288,
+        "positive": 12288,
+        "by_2s": 9305,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 11908,
+        "blocks": 36,
+        "nonzero": 0,
+        "settled": 22,
+        "active_work_unequal": 22
+      },
+      "summaries": {
+        "throughput": [
+          496.166667,
+          496.166667,
+          496.166667
+        ],
+        "lag_ms_50": [
+          799.783,
+          799.783,
+          799.783
+        ],
+        "lag_ms_99": [
+          5869.322,
+          5869.322,
+          5869.322
+        ],
+        "scheduled_ms_99": [
+          5869.739,
+          5869.739,
+          5869.739
+        ],
+        "late_dispatch_p99_ms": [
+          167.437,
+          167.437,
+          167.437
+        ],
+        "by_2s_pct": [
+          75.7242839,
+          75.7242839,
+          75.7242839
+        ],
+        "block_rate": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "block_median_B": [
+          185785.5,
+          185785.5,
+          185785.5
+        ],
+        "bytes_per_observed_item": [
+          734.2953477,
+          734.2953477,
+          734.2953477
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "local5/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 4608,
+        "sent": 4607,
+        "observed": 4607,
+        "positive": 4607,
+        "by_2s": 4120,
+        "unsent": 1,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 4527,
+        "blocks": 58,
+        "nonzero": 0,
+        "settled": 44,
+        "active_work_unequal": 44
+      },
+      "summaries": {
+        "throughput": [
+          125.75,
+          125.75,
+          125.75
+        ],
+        "lag_ms_50": [
+          857.184,
+          857.184,
+          857.184
+        ],
+        "lag_ms_99": [
+          4929.201,
+          4929.201,
+          4929.201
+        ],
+        "scheduled_ms_99": [
+          4929.32,
+          4929.32,
+          4929.32
+        ],
+        "late_dispatch_p99_ms": [
+          3.04,
+          3.04,
+          3.04
+        ],
+        "by_2s_pct": [
+          89.4097222,
+          89.4097222,
+          89.4097222
+        ],
+        "block_rate": [
+          1.6111111,
+          1.6111111,
+          1.6111111
+        ],
+        "block_median_B": [
+          53515.5,
+          53515.5,
+          53515.5
+        ],
+        "bytes_per_observed_item": [
+          761.9304175,
+          761.9304175,
+          761.9304175
+        ],
+        "final_pct": [
+          99.9782986,
+          99.9782986,
+          99.9782986
+        ]
+      }
+    },
+    "localquiet/flat": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 18432,
+        "sent": 18432,
+        "observed": 18432,
+        "positive": 18432,
+        "by_2s": 13971,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 18375,
+        "blocks": 264,
+        "nonzero": 4,
+        "settled": 250,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          127.604167,
+          127.604167,
+          127.604167
+        ],
+        "lag_ms_50": [
+          604.526,
+          604.526,
+          604.526
+        ],
+        "lag_ms_99": [
+          10354.323,
+          10354.323,
+          10354.323
+        ],
+        "scheduled_ms_99": [
+          10354.466,
+          10354.466,
+          10354.466
+        ],
+        "late_dispatch_p99_ms": [
+          1.042,
+          1.042,
+          1.042
+        ],
+        "by_2s_pct": [
+          75.797526,
+          75.797526,
+          75.797526
+        ],
+        "block_rate": [
+          1.8333333,
+          1.8333333,
+          1.8333333
+        ],
+        "block_median_B": [
+          36824.0,
+          36824.0,
+          36824.0
+        ],
+        "bytes_per_observed_item": [
+          755.158966,
+          755.158966,
+          755.158966
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "localquiet/work": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 18432,
+        "sent": 18432,
+        "observed": 18432,
+        "positive": 18432,
+        "by_2s": 9362,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 18387,
+        "blocks": 158,
+        "nonzero": 15,
+        "settled": 144,
+        "active_work_unequal": 144
+      },
+      "summaries": {
+        "throughput": [
+          127.6875,
+          127.6875,
+          127.6875
+        ],
+        "lag_ms_50": [
+          1923.822,
+          1923.822,
+          1923.822
+        ],
+        "lag_ms_99": [
+          10148.576,
+          10148.576,
+          10148.576
+        ],
+        "scheduled_ms_99": [
+          10148.965,
+          10148.965,
+          10148.965
+        ],
+        "late_dispatch_p99_ms": [
+          0.96,
+          0.96,
+          0.96
+        ],
+        "by_2s_pct": [
+          50.7921007,
+          50.7921007,
+          50.7921007
+        ],
+        "block_rate": [
+          1.0972222,
+          1.0972222,
+          1.0972222
+        ],
+        "block_median_B": [
+          35359.0,
+          35359.0,
+          35359.0
+        ],
+        "bytes_per_observed_item": [
+          745.1703921,
+          745.1703921,
+          745.1703921
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "localwal/joint": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 6144,
+        "sent": 6121,
+        "observed": 5075,
+        "positive": 5556,
+        "by_2s": 0,
+        "unsent": 23,
+        "negative": 0,
+        "rpc": 129,
+        "transport": 436,
+        "ack_unseen": 481,
+        "poll_errors": 284,
+        "seen_in": 4456,
+        "blocks": 14,
+        "nonzero": 0,
+        "settled": 0,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          92.833333,
+          92.833333,
+          92.833333
+        ],
+        "lag_ms_50": [
+          4180.407,
+          4180.407,
+          4180.407
+        ],
+        "lag_ms_99": [
+          13477.137,
+          13477.137,
+          13477.137
+        ],
+        "scheduled_ms_99": [
+          13853.73,
+          13853.73,
+          13853.73
+        ],
+        "late_dispatch_p99_ms": [
+          351.883,
+          351.883,
+          351.883
+        ],
+        "by_2s_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate": [
+          0.2916667,
+          0.2916667,
+          0.2916667
+        ],
+        "block_median_B": [
+          239804.5,
+          239804.5,
+          239804.5
+        ],
+        "bytes_per_observed_item": [
+          737.8741023,
+          737.8741023,
+          737.8741023
+        ],
+        "final_pct": [
+          82.6009115,
+          82.6009115,
+          82.6009115
+        ]
+      }
+    },
+    "logcheck/joint": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24576,
+        "observed": 22389,
+        "positive": 22731,
+        "by_2s": 22040,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 513,
+        "transport": 1332,
+        "ack_unseen": 342,
+        "poll_errors": 240,
+        "seen_in": 21995,
+        "blocks": 82,
+        "nonzero": 0,
+        "settled": 68,
+        "active_work_unequal": 68
+      },
+      "summaries": {
+        "throughput": [
+          458.229167,
+          458.229167,
+          458.229167
+        ],
+        "lag_ms_50": [
+          794.682,
+          794.682,
+          794.682
+        ],
+        "lag_ms_99": [
+          4892.751,
+          4892.751,
+          4892.751
+        ],
+        "scheduled_ms_99": [
+          4893.753,
+          4893.753,
+          4893.753
+        ],
+        "late_dispatch_p99_ms": [
+          129.073,
+          129.073,
+          129.073
+        ],
+        "by_2s_pct": [
+          89.6809896,
+          89.6809896,
+          89.6809896
+        ],
+        "block_rate": [
+          1.7083333,
+          1.7083333,
+          1.7083333
+        ],
+        "block_median_B": [
+          193264.0,
+          193264.0,
+          193264.0
+        ],
+        "bytes_per_observed_item": [
+          739.8080018,
+          739.8080018,
+          739.8080018
+        ],
+        "final_pct": [
+          91.1010742,
+          91.1010742,
+          91.1010742
+        ]
+      }
+    },
+    "medium/clean": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 55296,
+        "sent": 55296,
+        "observed": 55296,
+        "positive": 55296,
+        "by_2s": 55296,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 54328,
+        "blocks": 273,
+        "nonzero": 0,
+        "settled": 231,
+        "active_work_unequal": 231
+      },
+      "summaries": {
+        "throughput": [
+          502.972222,
+          502.5,
+          503.638889
+        ],
+        "lag_ms_50": [
+          516.344,
+          509.572,
+          528.854
+        ],
+        "lag_ms_99": [
+          748.112,
+          738.031,
+          765.99
+        ],
+        "scheduled_ms_99": [
+          748.424,
+          738.684,
+          766.542
+        ],
+        "late_dispatch_p99_ms": [
+          1.042,
+          1.042,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.5555556,
+          2.4722222,
+          2.5555556
+        ],
+        "block_median_B": [
+          148502.5,
+          147050.0,
+          151422.0
+        ],
+        "bytes_per_observed_item": [
+          738.9948707,
+          738.7232172,
+          739.0089468
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "medium/joint": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 55296,
+        "sent": 55296,
+        "observed": 49322,
+        "positive": 49840,
+        "by_2s": 44282,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 1537,
+        "transport": 3919,
+        "ack_unseen": 518,
+        "poll_errors": 708,
+        "seen_in": 48531,
+        "blocks": 208,
+        "nonzero": 1,
+        "settled": 166,
+        "active_work_unequal": 166
+      },
+      "summaries": {
+        "throughput": [
+          449.166667,
+          446.416667,
+          452.5
+        ],
+        "lag_ms_50": [
+          582.447,
+          535.123,
+          633.828
+        ],
+        "lag_ms_99": [
+          4367.583,
+          4093.914,
+          7017.873
+        ],
+        "scheduled_ms_99": [
+          4368.014,
+          4094.966,
+          7018.673
+        ],
+        "late_dispatch_p99_ms": [
+          74.251,
+          1.042,
+          195.419
+        ],
+        "by_2s_pct": [
+          80.875651,
+          71.1697049,
+          88.1998698
+        ],
+        "block_rate": [
+          1.9166667,
+          1.6666667,
+          2.1944444
+        ],
+        "block_median_B": [
+          153620.0,
+          152160.0,
+          156902.5
+        ],
+        "bytes_per_observed_item": [
+          737.5607616,
+          736.5363018,
+          738.5587477
+        ],
+        "final_pct": [
+          89.1981337,
+          89.1547309,
+          89.2361111
+        ]
+      }
+    },
+    "medium/single": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 55296,
+        "sent": 55296,
+        "observed": 55296,
+        "positive": 55296,
+        "by_2s": 48217,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 54396,
+        "blocks": 229,
+        "nonzero": 0,
+        "settled": 187,
+        "active_work_unequal": 187
+      },
+      "summaries": {
+        "throughput": [
+          502.861111,
+          502.527778,
+          505.611111
+        ],
+        "lag_ms_50": [
+          572.062,
+          554.082,
+          577.711
+        ],
+        "lag_ms_99": [
+          5250.363,
+          5214.615,
+          5312.697
+        ],
+        "scheduled_ms_99": [
+          5250.582,
+          5215.141,
+          5313.677
+        ],
+        "late_dispatch_p99_ms": [
+          141.963,
+          137.653,
+          227.511
+        ],
+        "by_2s_pct": [
+          87.2938368,
+          86.859809,
+          87.4403212
+        ],
+        "block_rate": [
+          2.1111111,
+          2.1111111,
+          2.1388889
+        ],
+        "block_median_B": [
+          149560.5,
+          149232.0,
+          151430.0
+        ],
+        "bytes_per_observed_item": [
+          737.4500028,
+          737.4451748,
+          737.4956598
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "medium/skip": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 55296,
+        "sent": 55296,
+        "observed": 55296,
+        "positive": 55296,
+        "by_2s": 48674,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 54670,
+        "blocks": 228,
+        "nonzero": 3,
+        "settled": 186,
+        "active_work_unequal": 186
+      },
+      "summaries": {
+        "throughput": [
+          506.444444,
+          504.833333,
+          507.333333
+        ],
+        "lag_ms_50": [
+          567.567,
+          560.316,
+          569.391
+        ],
+        "lag_ms_99": [
+          5610.645,
+          5571.833,
+          5667.551
+        ],
+        "scheduled_ms_99": [
+          5610.86,
+          5572.863,
+          5667.556
+        ],
+        "late_dispatch_p99_ms": [
+          123.652,
+          119.568,
+          160.392
+        ],
+        "by_2s_pct": [
+          88.0642361,
+          87.8092448,
+          88.1998698
+        ],
+        "block_rate": [
+          2.1111111,
+          2.1111111,
+          2.1111111
+        ],
+        "block_median_B": [
+          150647.0,
+          149601.0,
+          152882.0
+        ],
+        "bytes_per_observed_item": [
+          737.3753714,
+          737.3717639,
+          737.3818441
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "overload/load1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 196608,
+        "sent": 196600,
+        "observed": 196600,
+        "positive": 196600,
+        "by_2s": 196600,
+        "unsent": 8,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 194737,
+        "blocks": 296,
+        "nonzero": 0,
+        "settled": 272,
+        "active_work_unequal": 272
+      },
+      "summaries": {
+        "throughput": [
+          1014.2552085,
+          1011.5625,
+          1016.947917
+        ],
+        "lag_ms_50": [
+          966.218,
+          931.776,
+          1000.66
+        ],
+        "lag_ms_99": [
+          1444.6745,
+          1354.177,
+          1535.172
+        ],
+        "scheduled_ms_99": [
+          1486.9315000000001,
+          1378.625,
+          1595.238
+        ],
+        "late_dispatch_p99_ms": [
+          221.90749999999997,
+          160.148,
+          283.667
+        ],
+        "by_2s_pct": [
+          99.995931,
+          99.991862,
+          100.0
+        ],
+        "block_rate": [
+          1.5416667,
+          1.4791667,
+          1.6041667
+        ],
+        "block_median_B": [
+          491474.75,
+          477424.0,
+          505525.5
+        ],
+        "bytes_per_observed_item": [
+          732.1901156,
+          732.1079909,
+          732.2722403
+        ],
+        "final_pct": [
+          99.995931,
+          99.991862,
+          100.0
+        ]
+      },
+      "passes": 2,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          1027.6597219999999,
+          1024.986111,
+          1030.333333
+        ],
+        "slope": [
+          1.6766765,
+          0.462757,
+          2.890596
+        ],
+        "slope_ack": [
+          1.216508,
+          0.336487,
+          2.096529
+        ],
+        "first24": [
+          931.7835,
+          893.06,
+          970.507
+        ],
+        "last24": [
+          989.1385,
+          908.494,
+          1069.783
+        ]
+      },
+      "rise_ms": [
+        57.35500000000002,
+        15.434000000000083,
+        99.27599999999995
+      ]
+    },
+    "overload/load768": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 768,
+      "counts": {
+        "planned": 147456,
+        "sent": 147456,
+        "observed": 147456,
+        "positive": 147456,
+        "by_2s": 147456,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 146416,
+        "blocks": 412,
+        "nonzero": 0,
+        "settled": 387,
+        "active_work_unequal": 387
+      },
+      "summaries": {
+        "throughput": [
+          762.5833335,
+          761.729167,
+          763.4375
+        ],
+        "lag_ms_50": [
+          636.8465,
+          636.625,
+          637.068
+        ],
+        "lag_ms_99": [
+          1008.518,
+          1006.501,
+          1010.535
+        ],
+        "scheduled_ms_99": [
+          1070.624,
+          1062.637,
+          1078.611
+        ],
+        "late_dispatch_p99_ms": [
+          176.1425,
+          152.723,
+          199.562
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.1458333,
+          2.1458333,
+          2.1458333
+        ],
+        "block_median_B": [
+          258059.5,
+          256964.0,
+          259155.0
+        ],
+        "bytes_per_observed_item": [
+          734.0847923,
+          734.084498,
+          734.0850866
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "passes": 2,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          766.0277775,
+          765.986111,
+          766.069444
+        ],
+        "slope": [
+          -0.3181445,
+          -0.865576,
+          0.229287
+        ],
+        "slope_ack": [
+          -0.23651750000000002,
+          -0.740654,
+          0.267619
+        ],
+        "first24": [
+          637.139,
+          615.421,
+          658.857
+        ],
+        "last24": [
+          628.4100000000001,
+          619.899,
+          636.921
+        ]
+      },
+      "rise_ms": [
+        -8.728999999999985,
+        -38.95799999999997,
+        21.5
+      ]
+    },
+    "pilot/conflict": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 16384,
+        "sent": 16384,
+        "observed": 14640,
+        "positive": 14658,
+        "by_2s": 9434,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 1726,
+        "transport": 0,
+        "ack_unseen": 18,
+        "poll_errors": 0,
+        "seen_in": 14396,
+        "blocks": 49,
+        "nonzero": 1,
+        "settled": 35,
+        "active_work_unequal": 35
+      },
+      "summaries": {
+        "throughput": [
+          449.875,
+          449.875,
+          449.875
+        ],
+        "lag_ms_50": [
+          628.363,
+          628.363,
+          628.363
+        ],
+        "lag_ms_99": [
+          12570.682,
+          12570.682,
+          12570.682
+        ],
+        "scheduled_ms_99": [
+          12570.824,
+          12570.824,
+          12570.824
+        ],
+        "late_dispatch_p99_ms": [
+          91.714,
+          91.714,
+          91.714
+        ],
+        "by_2s_pct": [
+          57.5805664,
+          57.5805664,
+          57.5805664
+        ],
+        "block_rate": [
+          1.53125,
+          1.53125,
+          1.53125
+        ],
+        "block_median_B": [
+          151837.0,
+          151837.0,
+          151837.0
+        ],
+        "bytes_per_observed_item": [
+          734.9519311,
+          734.9519311,
+          734.9519311
+        ],
+        "final_pct": [
+          89.3554688,
+          89.3554688,
+          89.3554688
+        ]
+      }
+    },
+    "pilot/joint": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 16384,
+        "sent": 16384,
+        "observed": 14392,
+        "positive": 14591,
+        "by_2s": 14173,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 512,
+        "transport": 1281,
+        "ack_unseen": 199,
+        "poll_errors": 230,
+        "seen_in": 14090,
+        "blocks": 65,
+        "nonzero": 0,
+        "settled": 51,
+        "active_work_unequal": 51
+      },
+      "summaries": {
+        "throughput": [
+          440.3125,
+          440.3125,
+          440.3125
+        ],
+        "lag_ms_50": [
+          548.567,
+          548.567,
+          548.567
+        ],
+        "lag_ms_99": [
+          4426.302,
+          4426.302,
+          4426.302
+        ],
+        "scheduled_ms_99": [
+          4426.96,
+          4426.96,
+          4426.96
+        ],
+        "late_dispatch_p99_ms": [
+          1.052,
+          1.052,
+          1.052
+        ],
+        "by_2s_pct": [
+          86.505127,
+          86.505127,
+          86.505127
+        ],
+        "block_rate": [
+          2.03125,
+          2.03125,
+          2.03125
+        ],
+        "block_median_B": [
+          151112.0,
+          151112.0,
+          151112.0
+        ],
+        "bytes_per_observed_item": [
+          736.7197303,
+          736.7197303,
+          736.7197303
+        ],
+        "final_pct": [
+          87.8417969,
+          87.8417969,
+          87.8417969
+        ]
+      }
+    },
+    "pilot/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 512,
+      "counts": {
+        "planned": 16384,
+        "sent": 16384,
+        "observed": 16384,
+        "positive": 16384,
+        "by_2s": 14168,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 16111,
+        "blocks": 65,
+        "nonzero": 0,
+        "settled": 51,
+        "active_work_unequal": 51
+      },
+      "summaries": {
+        "throughput": [
+          503.46875,
+          503.46875,
+          503.46875
+        ],
+        "lag_ms_50": [
+          594.362,
+          594.362,
+          594.362
+        ],
+        "lag_ms_99": [
+          5174.974,
+          5174.974,
+          5174.974
+        ],
+        "scheduled_ms_99": [
+          5175.328,
+          5175.328,
+          5175.328
+        ],
+        "late_dispatch_p99_ms": [
+          69.973,
+          69.973,
+          69.973
+        ],
+        "by_2s_pct": [
+          86.4746094,
+          86.4746094,
+          86.4746094
+        ],
+        "block_rate": [
+          2.03125,
+          2.03125,
+          2.03125
+        ],
+        "block_median_B": [
+          154761.0,
+          154761.0,
+          154761.0
+        ],
+        "bytes_per_observed_item": [
+          735.8696543,
+          735.8696543,
+          735.8696543
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "precisioncheck/recent": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 96,
+      "counts": {
+        "planned": 960,
+        "sent": 960,
+        "observed": 960,
+        "positive": 960,
+        "by_2s": 960,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 901,
+        "blocks": 27,
+        "nonzero": 0,
+        "settled": 27,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          90.1,
+          90.1,
+          90.1
+        ],
+        "lag_ms_50": [
+          470.68,
+          470.68,
+          470.68
+        ],
+        "lag_ms_99": [
+          701.607,
+          701.607,
+          701.607
+        ],
+        "scheduled_ms_99": [
+          701.695,
+          701.695,
+          701.695
+        ],
+        "late_dispatch_p99_ms": [
+          1.058,
+          1.058,
+          1.058
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.7,
+          2.7,
+          2.7
+        ],
+        "block_median_B": [
+          27011.0,
+          27011.0,
+          27011.0
+        ],
+        "bytes_per_observed_item": [
+          773.6692564,
+          773.6692564,
+          773.6692564
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "precisioncheck/single": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 128,
+      "counts": {
+        "planned": 2048,
+        "sent": 2048,
+        "observed": 2048,
+        "positive": 2048,
+        "by_2s": 1669,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 2001,
+        "blocks": 31,
+        "nonzero": 0,
+        "settled": 27,
+        "active_work_unequal": 27
+      },
+      "summaries": {
+        "throughput": [
+          125.0625,
+          125.0625,
+          125.0625
+        ],
+        "lag_ms_50": [
+          579.613,
+          579.613,
+          579.613
+        ],
+        "lag_ms_99": [
+          4411.3,
+          4411.3,
+          4411.3
+        ],
+        "scheduled_ms_99": [
+          4411.403,
+          4411.403,
+          4411.403
+        ],
+        "late_dispatch_p99_ms": [
+          0.985,
+          0.985,
+          0.985
+        ],
+        "by_2s_pct": [
+          81.4941406,
+          81.4941406,
+          81.4941406
+        ],
+        "block_rate": [
+          1.9375,
+          1.9375,
+          1.9375
+        ],
+        "block_median_B": [
+          37962.0,
+          37962.0,
+          37962.0
+        ],
+        "bytes_per_observed_item": [
+          752.2713643,
+          752.2713643,
+          752.2713643
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "precisioncheck/validate": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 96,
+      "counts": {
+        "planned": 960,
+        "sent": 960,
+        "observed": 960,
+        "positive": 960,
+        "by_2s": 960,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 926,
+        "blocks": 36,
+        "nonzero": 0,
+        "settled": 36,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          92.6,
+          92.6,
+          92.6
+        ],
+        "lag_ms_50": [
+          331.77,
+          331.77,
+          331.77
+        ],
+        "lag_ms_99": [
+          502.14,
+          502.14,
+          502.14
+        ],
+        "scheduled_ms_99": [
+          502.367,
+          502.367,
+          502.367
+        ],
+        "late_dispatch_p99_ms": [
+          1.022,
+          1.022,
+          1.022
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.6,
+          3.6,
+          3.6
+        ],
+        "block_median_B": [
+          20042.0,
+          20042.0,
+          20042.0
+        ],
+        "bytes_per_observed_item": [
+          771.137149,
+          771.137149,
+          771.137149
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "precisioncheck/work": {
+      "attempts": 1,
+      "complete": 1,
+      "offer": 96,
+      "counts": {
+        "planned": 960,
+        "sent": 960,
+        "observed": 960,
+        "positive": 960,
+        "by_2s": 960,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 939,
+        "blocks": 29,
+        "nonzero": 0,
+        "settled": 29,
+        "active_work_unequal": 20
+      },
+      "summaries": {
+        "throughput": [
+          93.9,
+          93.9,
+          93.9
+        ],
+        "lag_ms_50": [
+          441.721,
+          441.721,
+          441.721
+        ],
+        "lag_ms_99": [
+          670.266,
+          670.266,
+          670.266
+        ],
+        "scheduled_ms_99": [
+          670.417,
+          670.417,
+          670.417
+        ],
+        "late_dispatch_p99_ms": [
+          0.996,
+          0.996,
+          0.996
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.9,
+          2.9,
+          2.9
+        ],
+        "block_median_B": [
+          25552.0,
+          25552.0,
+          25552.0
+        ],
+        "bytes_per_observed_item": [
+          774.6325879,
+          774.6325879,
+          774.6325879
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "pressure/app1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 49152,
+        "sent": 47786,
+        "observed": 43429,
+        "positive": 43488,
+        "by_2s": 26374,
+        "unsent": 1366,
+        "negative": 0,
+        "rpc": 4298,
+        "transport": 0,
+        "ack_unseen": 59,
+        "poll_errors": 0,
+        "seen_in": 40281,
+        "blocks": 69,
+        "nonzero": 0,
+        "settled": 69,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          839.1875,
+          677.5,
+          1000.875
+        ],
+        "lag_ms_50": [
+          2408.4089999999997,
+          611.195,
+          4205.623
+        ],
+        "lag_ms_99": [
+          3711.4300000000003,
+          1077.461,
+          6345.399
+        ],
+        "scheduled_ms_99": [
+          4169.918000000001,
+          1189.758,
+          7150.078
+        ],
+        "late_dispatch_p99_ms": [
+          994.7165,
+          119.025,
+          1870.408
+        ],
+        "by_2s_pct": [
+          53.6580404,
+          7.6009115,
+          99.7151693
+        ],
+        "block_rate": [
+          1.4375,
+          0.4583333,
+          2.4166667
+        ],
+        "block_median_B": [
+          758757.5,
+          305472.0,
+          1212043.0
+        ],
+        "bytes_per_observed_item": [
+          731.5633611000001,
+          730.6951415,
+          732.4315807
+        ],
+        "final_pct": [
+          88.35652669999999,
+          76.9978841,
+          99.7151693
+        ]
+      }
+    },
+    "pressure/app2048": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 2048,
+      "counts": {
+        "planned": 98304,
+        "sent": 97854,
+        "observed": 54244,
+        "positive": 54348,
+        "by_2s": 5216,
+        "unsent": 450,
+        "negative": 0,
+        "rpc": 43506,
+        "transport": 0,
+        "ack_unseen": 104,
+        "poll_errors": 0,
+        "seen_in": 47412,
+        "blocks": 24,
+        "nonzero": 0,
+        "settled": 24,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          987.75,
+          653.583333,
+          1321.916667
+        ],
+        "lag_ms_50": [
+          4003.031,
+          2651.857,
+          5354.205
+        ],
+        "lag_ms_99": [
+          5120.845499999999,
+          3893.996,
+          6347.695
+        ],
+        "scheduled_ms_99": [
+          5420.6005,
+          3894.265,
+          6946.936
+        ],
+        "late_dispatch_p99_ms": [
+          1483.7179999999998,
+          560.754,
+          2406.682
+        ],
+        "by_2s_pct": [
+          5.3059896,
+          1.3956706,
+          9.2163086
+        ],
+        "block_rate": [
+          0.5,
+          0.3333333,
+          0.6666667
+        ],
+        "block_median_B": [
+          1499364.5,
+          1350787.0,
+          1647942.0
+        ],
+        "bytes_per_observed_item": [
+          730.5222757500001,
+          730.5207086,
+          730.5238429
+        ],
+        "final_pct": [
+          55.17985025,
+          41.1417643,
+          69.2179362
+        ]
+      }
+    },
+    "pressure/app4096": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 4096,
+      "counts": {
+        "planned": 196608,
+        "sent": 193075,
+        "observed": 55432,
+        "positive": 55755,
+        "by_2s": 4377,
+        "unsent": 3533,
+        "negative": 0,
+        "rpc": 137320,
+        "transport": 0,
+        "ack_unseen": 323,
+        "poll_errors": 0,
+        "seen_in": 46207,
+        "blocks": 24,
+        "nonzero": 1,
+        "settled": 24,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          962.6458335,
+          572.125,
+          1353.166667
+        ],
+        "lag_ms_50": [
+          3839.7285,
+          2516.049,
+          5163.408
+        ],
+        "lag_ms_99": [
+          8131.906,
+          5293.448,
+          10970.364
+        ],
+        "scheduled_ms_99": [
+          8438.184,
+          5438.674,
+          11437.694
+        ],
+        "late_dispatch_p99_ms": [
+          2193.9610000000002,
+          792.252,
+          3595.67
+        ],
+        "by_2s_pct": [
+          2.2262573,
+          1.9337972,
+          2.5187174
+        ],
+        "block_rate": [
+          0.5,
+          0.375,
+          0.625
+        ],
+        "block_median_B": [
+          1072292.5,
+          830253.0,
+          1314332.0
+        ],
+        "bytes_per_observed_item": [
+          730.5672071,
+          730.4710248,
+          730.6633894
+        ],
+        "final_pct": [
+          28.1941732,
+          18.3492025,
+          38.0391439
+        ]
+      }
+    },
+    "pressure/app512": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24566,
+        "observed": 24566,
+        "positive": 24566,
+        "by_2s": 24566,
+        "unsent": 10,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 23702,
+        "blocks": 81,
+        "nonzero": 0,
+        "settled": 81,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          493.7916665,
+          491.833333,
+          495.75
+        ],
+        "lag_ms_50": [
+          879.2105,
+          844.874,
+          913.547
+        ],
+        "lag_ms_99": [
+          1317.4475,
+          1231.984,
+          1402.911
+        ],
+        "scheduled_ms_99": [
+          1318.359,
+          1233.291,
+          1403.427
+        ],
+        "late_dispatch_p99_ms": [
+          164.1065,
+          151.895,
+          176.318
+        ],
+        "by_2s_pct": [
+          99.9593099,
+          99.9186198,
+          100.0
+        ],
+        "block_rate": [
+          1.6875,
+          1.625,
+          1.75
+        ],
+        "block_median_B": [
+          228595.0,
+          219608.0,
+          237582.0
+        ],
+        "bytes_per_observed_item": [
+          733.5128476,
+          733.3797277,
+          733.6459675
+        ],
+        "final_pct": [
+          99.9593099,
+          99.9186198,
+          100.0
+        ]
+      }
+    },
+    "pressure/stock1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 49152,
+        "sent": 49152,
+        "observed": 49152,
+        "positive": 49152,
+        "by_2s": 49152,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 48273,
+        "blocks": 168,
+        "nonzero": 0,
+        "settled": 168,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          1005.6875,
+          1005.166667,
+          1006.208333
+        ],
+        "lag_ms_50": [
+          359.2545,
+          330.487,
+          388.022
+        ],
+        "lag_ms_99": [
+          578.701,
+          564.36,
+          593.042
+        ],
+        "scheduled_ms_99": [
+          579.1785,
+          564.874,
+          593.483
+        ],
+        "late_dispatch_p99_ms": [
+          2.7325,
+          1.619,
+          3.846
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.5,
+          3.375,
+          3.625
+        ],
+        "block_median_B": [
+          212616.0,
+          205316.0,
+          219916.0
+        ],
+        "bytes_per_observed_item": [
+          733.1633618,
+          733.0419499,
+          733.2847737
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "pressure/stock2048": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 2048,
+      "counts": {
+        "planned": 98304,
+        "sent": 98304,
+        "observed": 98304,
+        "positive": 98304,
+        "by_2s": 98304,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 97014,
+        "blocks": 151,
+        "nonzero": 0,
+        "settled": 151,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          2021.125,
+          2006.75,
+          2035.5
+        ],
+        "lag_ms_50": [
+          416.46299999999997,
+          362.25,
+          470.676
+        ],
+        "lag_ms_99": [
+          680.2715000000001,
+          626.414,
+          734.129
+        ],
+        "scheduled_ms_99": [
+          680.63,
+          626.61,
+          734.65
+        ],
+        "late_dispatch_p99_ms": [
+          5.3635,
+          0.93,
+          9.797
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.14583335,
+          2.875,
+          3.4166667
+        ],
+        "block_median_B": [
+          478333.5,
+          427231.0,
+          529436.0
+        ],
+        "bytes_per_observed_item": [
+          731.41564195,
+          731.3012749,
+          731.530009
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "pressure/stock4096": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 4096,
+      "counts": {
+        "planned": 196608,
+        "sent": 189237,
+        "observed": 161358,
+        "positive": 161717,
+        "by_2s": 158948,
+        "unsent": 7371,
+        "negative": 0,
+        "rpc": 27520,
+        "transport": 0,
+        "ack_unseen": 359,
+        "poll_errors": 0,
+        "seen_in": 156353,
+        "blocks": 72,
+        "nonzero": 0,
+        "settled": 72,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          3257.3541665000002,
+          3112.333333,
+          3402.375
+        ],
+        "lag_ms_50": [
+          1163.99,
+          1128.538,
+          1199.442
+        ],
+        "lag_ms_99": [
+          1708.1495,
+          1576.328,
+          1839.971
+        ],
+        "scheduled_ms_99": [
+          1874.078,
+          1627.866,
+          2120.29
+        ],
+        "late_dispatch_p99_ms": [
+          788.905,
+          446.733,
+          1131.077
+        ],
+        "by_2s_pct": [
+          80.84513345,
+          75.3875732,
+          86.3026937
+        ],
+        "block_rate": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "block_median_B": [
+          1644691.5,
+          1528804.5,
+          1760578.5
+        ],
+        "bytes_per_observed_item": [
+          730.4139343500001,
+          730.4001617,
+          730.427707
+        ],
+        "final_pct": [
+          82.07092285,
+          77.839152,
+          86.3026937
+        ]
+      }
+    },
+    "pressure/stock512": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24576,
+        "observed": 24576,
+        "positive": 24576,
+        "by_2s": 24576,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 24209,
+        "blocks": 178,
+        "nonzero": 0,
+        "settled": 178,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          504.3541665,
+          502.625,
+          506.083333
+        ],
+        "lag_ms_50": [
+          316.41150000000005,
+          284.908,
+          347.915
+        ],
+        "lag_ms_99": [
+          518.9565,
+          501.468,
+          536.445
+        ],
+        "scheduled_ms_99": [
+          519.703,
+          502.199,
+          537.207
+        ],
+        "late_dispatch_p99_ms": [
+          1.4180000000000001,
+          1.212,
+          1.624
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          3.7083333,
+          3.4583333,
+          3.9583333
+        ],
+        "block_median_B": [
+          101655.0,
+          95816.0,
+          107494.0
+        ],
+        "bytes_per_observed_item": [
+          736.7137361,
+          736.2780403,
+          737.1494319
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "pressure/work1024": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 1024,
+      "counts": {
+        "planned": 49152,
+        "sent": 46246,
+        "observed": 33099,
+        "positive": 33213,
+        "by_2s": 1931,
+        "unsent": 2906,
+        "negative": 0,
+        "rpc": 13033,
+        "transport": 0,
+        "ack_unseen": 114,
+        "poll_errors": 0,
+        "seen_in": 26941,
+        "blocks": 18,
+        "nonzero": 0,
+        "settled": 18,
+        "active_work_unequal": 10
+      },
+      "summaries": {
+        "throughput": [
+          561.270833,
+          478.583333,
+          643.958333
+        ],
+        "lag_ms_50": [
+          5575.675499999999,
+          5059.504,
+          6091.847
+        ],
+        "lag_ms_99": [
+          9695.4445,
+          9426.408,
+          9964.481
+        ],
+        "scheduled_ms_99": [
+          10695.46,
+          10014.88,
+          11376.04
+        ],
+        "late_dispatch_p99_ms": [
+          2246.674,
+          1922.65,
+          2570.698
+        ],
+        "by_2s_pct": [
+          3.92862955,
+          3.5441081,
+          4.313151
+        ],
+        "block_rate": [
+          0.375,
+          0.3333333,
+          0.4166667
+        ],
+        "block_median_B": [
+          1301523.25,
+          1187986.0,
+          1415060.5
+        ],
+        "bytes_per_observed_item": [
+          730.9520371000001,
+          730.9102556,
+          730.9938186
+        ],
+        "final_pct": [
+          67.3400879,
+          59.8429362,
+          74.8372396
+        ]
+      }
+    },
+    "pressure/work2048": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 2048,
+      "counts": {
+        "planned": 98304,
+        "sent": 97497,
+        "observed": 50224,
+        "positive": 50414,
+        "by_2s": 3801,
+        "unsent": 807,
+        "negative": 0,
+        "rpc": 47083,
+        "transport": 0,
+        "ack_unseen": 190,
+        "poll_errors": 0,
+        "seen_in": 41910,
+        "blocks": 22,
+        "nonzero": 0,
+        "settled": 22,
+        "active_work_unequal": 4
+      },
+      "summaries": {
+        "throughput": [
+          873.125,
+          486.041667,
+          1260.208333
+        ],
+        "lag_ms_50": [
+          4410.286,
+          2818.323,
+          6002.249
+        ],
+        "lag_ms_99": [
+          5462.053,
+          3502.94,
+          7421.166
+        ],
+        "scheduled_ms_99": [
+          6343.657499999999,
+          3709.63,
+          8977.685
+        ],
+        "late_dispatch_p99_ms": [
+          1899.567,
+          454.499,
+          3344.635
+        ],
+        "by_2s_pct": [
+          3.86657715,
+          0.7527669,
+          6.9803874
+        ],
+        "block_rate": [
+          0.45833335,
+          0.2916667,
+          0.625
+        ],
+        "block_median_B": [
+          1539890.5,
+          1375959.0,
+          1703822.0
+        ],
+        "bytes_per_observed_item": [
+          730.7788012000001,
+          730.7038519,
+          730.8537505
+        ],
+        "final_pct": [
+          51.0904948,
+          33.9050293,
+          68.2759603
+        ]
+      }
+    },
+    "pressure/work4096": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 4096,
+      "counts": {
+        "planned": 196608,
+        "sent": 188901,
+        "observed": 31122,
+        "positive": 31303,
+        "by_2s": 1711,
+        "unsent": 7707,
+        "negative": 0,
+        "rpc": 157598,
+        "transport": 0,
+        "ack_unseen": 181,
+        "poll_errors": 0,
+        "seen_in": 22492,
+        "blocks": 14,
+        "nonzero": 1,
+        "settled": 14,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          468.58333300000004,
+          421.083333,
+          516.083333
+        ],
+        "lag_ms_50": [
+          6948.594,
+          6858.383,
+          7038.805
+        ],
+        "lag_ms_99": [
+          10422.373,
+          7764.322,
+          13080.424
+        ],
+        "scheduled_ms_99": [
+          11218.7465,
+          8644.835,
+          13792.658
+        ],
+        "late_dispatch_p99_ms": [
+          2105.6415,
+          1839.233,
+          2372.05
+        ],
+        "by_2s_pct": [
+          0.87025965,
+          0.664266,
+          1.0762533
+        ],
+        "block_rate": [
+          0.2916667,
+          0.2916667,
+          0.2916667
+        ],
+        "block_median_B": [
+          939512.0,
+          612472.0,
+          1266552.0
+        ],
+        "bytes_per_observed_item": [
+          730.8953148,
+          730.8047796,
+          730.98585
+        ],
+        "final_pct": [
+          15.8294678,
+          13.9729818,
+          17.6859538
+        ]
+      }
+    },
+    "pressure/work512": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 512,
+      "counts": {
+        "planned": 24576,
+        "sent": 24333,
+        "observed": 24333,
+        "positive": 24333,
+        "by_2s": 13896,
+        "unsent": 243,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 21982,
+        "blocks": 41,
+        "nonzero": 0,
+        "settled": 41,
+        "active_work_unequal": 32
+      },
+      "summaries": {
+        "throughput": [
+          457.9583335,
+          445.875,
+          470.041667
+        ],
+        "lag_ms_50": [
+          1866.6855,
+          1693.477,
+          2039.894
+        ],
+        "lag_ms_99": [
+          2829.0755,
+          2563.548,
+          3094.603
+        ],
+        "scheduled_ms_99": [
+          2940.456,
+          2579.637,
+          3301.275
+        ],
+        "late_dispatch_p99_ms": [
+          488.081,
+          337.282,
+          638.88
+        ],
+        "by_2s_pct": [
+          56.54296875,
+          46.2646484,
+          66.8212891
+        ],
+        "block_rate": [
+          0.8541667,
+          0.7916667,
+          0.9166667
+        ],
+        "block_median_B": [
+          477514.5,
+          445576.0,
+          509453.0
+        ],
+        "bytes_per_observed_item": [
+          732.63308575,
+          732.5201383,
+          732.7460332
+        ],
+        "final_pct": [
+          99.01123045,
+          98.0224609,
+          100.0
+        ]
+      }
+    },
+    "quiet/flat": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 128,
+      "counts": {
+        "planned": 36864,
+        "sent": 36864,
+        "observed": 36864,
+        "positive": 36864,
+        "by_2s": 28170,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 36757,
+        "blocks": 622,
+        "nonzero": 8,
+        "settled": 594,
+        "active_work_unequal": 0
+      },
+      "summaries": {
+        "throughput": [
+          127.62847199999999,
+          127.548611,
+          127.708333
+        ],
+        "lag_ms_50": [
+          498.259,
+          489.234,
+          507.284
+        ],
+        "lag_ms_99": [
+          10129.199499999999,
+          10125.848,
+          10132.551
+        ],
+        "scheduled_ms_99": [
+          10129.818,
+          10126.353,
+          10133.283
+        ],
+        "late_dispatch_p99_ms": [
+          1.0390000000000001,
+          1.038,
+          1.04
+        ],
+        "by_2s_pct": [
+          76.41601560000001,
+          76.4051649,
+          76.4268663
+        ],
+        "block_rate": [
+          2.1597222499999997,
+          2.1388889,
+          2.1805556
+        ],
+        "block_median_B": [
+          33169.5,
+          32444.0,
+          33895.0
+        ],
+        "bytes_per_observed_item": [
+          760.0944612999999,
+          759.7852094,
+          760.4037132
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "quiet/work": {
+      "attempts": 2,
+      "complete": 2,
+      "offer": 128,
+      "counts": {
+        "planned": 36864,
+        "sent": 36864,
+        "observed": 36864,
+        "positive": 36864,
+        "by_2s": 18776,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 36751,
+        "blocks": 329,
+        "nonzero": 30,
+        "settled": 301,
+        "active_work_unequal": 301
+      },
+      "summaries": {
+        "throughput": [
+          127.607639,
+          127.541667,
+          127.673611
+        ],
+        "lag_ms_50": [
+          1909.679,
+          1889.633,
+          1929.725
+        ],
+        "lag_ms_99": [
+          10121.135999999999,
+          10096.669,
+          10145.603
+        ],
+        "scheduled_ms_99": [
+          10121.375,
+          10096.896,
+          10145.854
+        ],
+        "late_dispatch_p99_ms": [
+          1.0445,
+          1.042,
+          1.047
+        ],
+        "by_2s_pct": [
+          50.93315975,
+          50.7215712,
+          51.1447483
+        ],
+        "block_rate": [
+          1.1423611,
+          1.1111111,
+          1.1736111
+        ],
+        "block_median_B": [
+          33901.5,
+          33171.0,
+          34632.0
+        ],
+        "bytes_per_observed_item": [
+          745.8982699000001,
+          745.4605385,
+          746.3360013
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "skew/share": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 147456,
+        "sent": 147456,
+        "observed": 147456,
+        "positive": 147456,
+        "by_2s": 147456,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 146830,
+        "blocks": 732,
+        "nonzero": 0,
+        "settled": 513,
+        "active_work_unequal": 513
+      },
+      "summaries": {
+        "throughput": [
+          510.020833,
+          509.270833,
+          510.1875
+        ],
+        "lag_ms_50": [
+          518.479,
+          511.349,
+          526.612
+        ],
+        "lag_ms_99": [
+          787.321,
+          778.394,
+          789.186
+        ],
+        "scheduled_ms_99": [
+          787.542,
+          778.75,
+          790.219
+        ],
+        "late_dispatch_p99_ms": [
+          1.043,
+          1.043,
+          1.044
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.5520833,
+          2.5104167,
+          2.5625
+        ],
+        "block_median_B": [
+          147462.0,
+          147054.5,
+          151111.0
+        ],
+        "bytes_per_observed_item": [
+          737.2899161,
+          737.1889624,
+          737.2995793
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "passes": 3,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          513.222222,
+          511.680556,
+          513.763889
+        ],
+        "slope": [
+          0.297757,
+          0.269841,
+          0.395337
+        ],
+        "slope_ack": [
+          0.297102,
+          0.254979,
+          0.390476
+        ],
+        "first24": [
+          502.754,
+          498.372,
+          511.245
+        ],
+        "last24": [
+          533.077,
+          530.72,
+          554.881
+        ]
+      },
+      "rise_ms": [
+        34.704999999999984,
+        27.966000000000008,
+        43.63599999999997
+      ]
+    },
+    "steady/load128": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 128,
+      "counts": {
+        "planned": 36864,
+        "sent": 36864,
+        "observed": 36864,
+        "positive": 36864,
+        "by_2s": 36864,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 36699,
+        "blocks": 764,
+        "nonzero": 0,
+        "settled": 722,
+        "active_work_unequal": 722
+      },
+      "summaries": {
+        "throughput": [
+          127.395833,
+          127.28125,
+          127.604167
+        ],
+        "lag_ms_50": [
+          487.783,
+          450.509,
+          504.381
+        ],
+        "lag_ms_99": [
+          722.04,
+          697.828,
+          741.222
+        ],
+        "scheduled_ms_99": [
+          722.849,
+          698.35,
+          741.564
+        ],
+        "late_dispatch_p99_ms": [
+          1.042,
+          1.042,
+          1.044
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.6354167,
+          2.5833333,
+          2.7395833
+        ],
+        "block_median_B": [
+          37232.0,
+          35046.0,
+          37966.0
+        ],
+        "bytes_per_observed_item": [
+          760.2571545,
+          759.4436735,
+          761.433096
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "passes": 3,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          128.111111,
+          127.791667,
+          128.194444
+        ],
+        "slope": [
+          -0.009524,
+          -0.094326,
+          0.034743
+        ],
+        "slope_ack": [
+          -0.00871,
+          -0.094226,
+          0.034981
+        ],
+        "first24": [
+          498.216,
+          452.262,
+          506.123
+        ],
+        "last24": [
+          461.412,
+          438.968,
+          507.408
+        ]
+      },
+      "rise_ms": [
+        -13.293999999999983,
+        -44.71100000000001,
+        9.192000000000007
+      ]
+    },
+    "steady/load256": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 256,
+      "counts": {
+        "planned": 73728,
+        "sent": 73728,
+        "observed": 73728,
+        "positive": 73728,
+        "by_2s": 73728,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 73443,
+        "blocks": 781,
+        "nonzero": 0,
+        "settled": 742,
+        "active_work_unequal": 742
+      },
+      "summaries": {
+        "throughput": [
+          255.104167,
+          254.645833,
+          255.28125
+        ],
+        "lag_ms_50": [
+          472.242,
+          452.761,
+          481.918
+        ],
+        "lag_ms_99": [
+          710.466,
+          669.39,
+          739.939
+        ],
+        "scheduled_ms_99": [
+          711.018,
+          670.051,
+          740.534
+        ],
+        "late_dispatch_p99_ms": [
+          1.041,
+          1.041,
+          1.046
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.71875,
+          2.625,
+          2.7916667
+        ],
+        "block_median_B": [
+          69356.0,
+          68576.5,
+          72276.0
+        ],
+        "bytes_per_observed_item": [
+          745.4326111,
+          745.0106574,
+          745.9810194
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "passes": 3,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          256.638889,
+          256.111111,
+          257.125
+        ],
+        "slope": [
+          -0.080874,
+          -0.270753,
+          0.269326
+        ],
+        "slope_ack": [
+          -0.081925,
+          -0.268631,
+          0.268135
+        ],
+        "first24": [
+          461.687,
+          456.497,
+          501.344
+        ],
+        "last24": [
+          448.1,
+          443.358,
+          509.899
+        ]
+      },
+      "rise_ms": [
+        -13.13900000000001,
+        -53.24399999999997,
+        48.21199999999999
+      ]
+    },
+    "steady/load512": {
+      "attempts": 3,
+      "complete": 3,
+      "offer": 512,
+      "counts": {
+        "planned": 147456,
+        "sent": 147456,
+        "observed": 147456,
+        "positive": 147456,
+        "by_2s": 147456,
+        "unsent": 0,
+        "negative": 0,
+        "rpc": 0,
+        "transport": 0,
+        "ack_unseen": 0,
+        "poll_errors": 0,
+        "seen_in": 146629,
+        "blocks": 732,
+        "nonzero": 0,
+        "settled": 693,
+        "active_work_unequal": 693
+      },
+      "summaries": {
+        "throughput": [
+          509.020833,
+          508.875,
+          509.489583
+        ],
+        "lag_ms_50": [
+          507.641,
+          500.84,
+          513.931
+        ],
+        "lag_ms_99": [
+          762.151,
+          742.224,
+          770.841
+        ],
+        "scheduled_ms_99": [
+          762.621,
+          742.696,
+          771.335
+        ],
+        "late_dispatch_p99_ms": [
+          1.042,
+          1.042,
+          1.043
+        ],
+        "by_2s_pct": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "block_rate": [
+          2.5416667,
+          2.53125,
+          2.5520833
+        ],
+        "block_median_B": [
+          148559.0,
+          147373.0,
+          151116.0
+        ],
+        "bytes_per_observed_item": [
+          737.2696307,
+          737.2694077,
+          737.296075
+        ],
+        "final_pct": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "passes": 3,
+      "failed_by_criterion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "over_time": {
+        "rate72": [
+          512.013889,
+          511.638889,
+          513.263889
+        ],
+        "slope": [
+          0.266688,
+          0.252044,
+          0.440476
+        ],
+        "slope_ack": [
+          0.267064,
+          0.251588,
+          0.443194
+        ],
+        "first24": [
+          502.837,
+          467.431,
+          511.594
+        ],
+        "last24": [
+          523.753,
+          523.296,
+          528.844
+        ]
+      },
+      "rise_ms": [
+        20.45900000000006,
+        17.250000000000057,
+        56.32200000000006
+      ]
+    }
+  },
+  "paired": {
+    "compare/app to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -0.53125,
+          -6.625,
+          -0.28125
+        ],
+        "lag_ms_50_test_minus_base": [
+          24.105999999999998,
+          0.907,
+          61.834
+        ],
+        "lag_ms_99_test_minus_base": [
+          47.6655,
+          17.425,
+          78.776
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.15625,
+          -0.28125,
+          -0.03125
+        ],
+        "block_median_B_test_minus_base": [
+          4094.5,
+          1125.0,
+          12898.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          1.7723718000000002,
+          1.4732365,
+          1.8918813
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          16.0,
+          9.0,
+          212.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.1056406,
+          0.0556517,
+          1.308642
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.30201389999999995,
+          -0.6851053,
+          0.9436336
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.008447549999999998,
+          -0.1416666,
+          0.7652
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.18029125000000001,
+          -0.1702126,
+          1.4235376
+        ],
+        "rate_at_1_decrease_pct": [
+          0.1056406,
+          0.0556517,
+          1.308642
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.1070402,
+          -0.3368241,
+          0.1098633
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/full to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          1.71875,
+          -5.4375,
+          5.96875
+        ],
+        "lag_ms_50_test_minus_base": [
+          -18.1415,
+          -84.033,
+          -9.328
+        ],
+        "lag_ms_99_test_minus_base": [
+          -62.939499999999995,
+          -103.721,
+          -27.5
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          0.0,
+          -0.0625,
+          0.25
+        ],
+        "block_median_B_test_minus_base": [
+          1462.25,
+          -9495.0,
+          3280.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.0011772999999999992,
+          -0.1670389,
+          0.630059
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -55.0,
+          -191.0,
+          183.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          -0.3441087,
+          -1.1958427,
+          1.0733453
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.74150815,
+          0.2786574,
+          2.2919781
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.48067485,
+          -0.9218136,
+          1.4048425
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.18925,
+          -1.0731776,
+          0.121385
+        ],
+        "rate_at_1_decrease_pct": [
+          -0.3441087,
+          -1.1958427,
+          1.0733453
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.0,
+          -1.0734115,
+          0.1098633
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/history to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -0.609375,
+          -5.03125,
+          0.96875
+        ],
+        "lag_ms_50_test_minus_base": [
+          -27.280499999999996,
+          -55.428,
+          25.612
+        ],
+        "lag_ms_99_test_minus_base": [
+          -20.241500000000002,
+          -69.955,
+          61.614
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          0.046875,
+          -0.03125,
+          0.15625
+        ],
+        "block_median_B_test_minus_base": [
+          -2555.0,
+          -4385.0,
+          -1460.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.14069435,
+          -0.1028792,
+          0.4116482
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          19.5,
+          -31.0,
+          168.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.1217265,
+          -0.1921646,
+          0.9939499
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.58728885,
+          -1.0054728,
+          1.5562249
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.39005095,
+          -0.1913479,
+          1.184363
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.3723484,
+          -0.4409044,
+          0.5403867
+        ],
+        "rate_at_1_decrease_pct": [
+          0.1217265,
+          -0.1921646,
+          0.9939499
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.2418031,
+          -0.7068658,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/recent to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -1.3125,
+          -1.9375,
+          2.78125
+        ],
+        "lag_ms_50_test_minus_base": [
+          2.9475,
+          -29.76,
+          16.481
+        ],
+        "lag_ms_99_test_minus_base": [
+          21.175,
+          -1.01,
+          31.654
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.09375,
+          -0.15625,
+          0.03125
+        ],
+        "block_median_B_test_minus_base": [
+          7669.75,
+          -5844.0,
+          10220.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.31090059999999997,
+          -0.4379819,
+          0.0562837
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          41.0,
+          -85.0,
+          62.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.26056815,
+          -0.5536892,
+          0.3862928
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.031242700000000012,
+          -0.5320497,
+          0.8937563
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.23411215000000002,
+          -0.6954918,
+          1.080858
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.13932085,
+          -0.8280982,
+          0.6724237
+        ],
+        "rate_at_1_decrease_pct": [
+          0.26056815,
+          -0.5536892,
+          0.3862928
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.34623255,
+          -0.6147793,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/rr to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -1.0625,
+          -3.3125,
+          2.9375
+        ],
+        "lag_ms_50_test_minus_base": [
+          -18.005,
+          -39.988,
+          9.445
+        ],
+        "lag_ms_99_test_minus_base": [
+          -6.873,
+          -52.977,
+          22.451
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          0.03125,
+          -0.03125,
+          0.15625
+        ],
+        "block_median_B_test_minus_base": [
+          -2922.75,
+          -10225.0,
+          1825.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.1319617,
+          -0.1327439,
+          0.4058068
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          34.0,
+          -94.0,
+          110.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.2116125,
+          -0.5849773,
+          0.6566314
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.49930565000000005,
+          -0.7234421,
+          0.5956153
+        ],
+        "rate_at_0.75_decrease_pct": [
+          -0.1086521,
+          -0.3004758,
+          0.1499126
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.22702695,
+          -0.3909303,
+          0.8083959
+        ],
+        "rate_at_1_decrease_pct": [
+          0.2116125,
+          -0.5849773,
+          0.6566314
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.06110975,
+          -0.1956947,
+          0.1098633
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/stock to app/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -0.65625,
+          -2.84375,
+          0.34375
+        ],
+        "lag_ms_50_test_minus_base": [
+          90.266,
+          61.796,
+          100.961
+        ],
+        "lag_ms_99_test_minus_base": [
+          113.132,
+          78.397,
+          126.223
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.4375,
+          -0.46875,
+          -0.25
+        ],
+        "block_median_B_test_minus_base": [
+          20541.0,
+          16113.0,
+          22776.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.009674799999999999,
+          -0.1213015,
+          0.2382768
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          21.5,
+          -11.0,
+          91.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.1301454,
+          -0.0679474,
+          0.5603793
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.9545406000000001,
+          0.6554071,
+          1.3971051
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.215962,
+          0.149738,
+          0.6851576
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.011704549999999994,
+          -0.2485795,
+          0.5039392
+        ],
+        "rate_at_1_decrease_pct": [
+          0.1301454,
+          -0.0679474,
+          0.5603793
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.1068115,
+          0.0,
+          0.3356934
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "compare/stock to work/512": {
+      "assigned": 4,
+      "matched": 4,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -2.28125,
+          -6.28125,
+          -0.9375
+        ],
+        "lag_ms_50_test_minus_base": [
+          105.4845,
+          97.718,
+          145.555
+        ],
+        "lag_ms_99_test_minus_base": [
+          146.8265,
+          123.764,
+          204.999
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.515625,
+          -0.75,
+          -0.4375
+        ],
+        "block_median_B_test_minus_base": [
+          22806.0,
+          20986.0,
+          35585.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          1.8740143,
+          1.351935,
+          1.9075236
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          72.5,
+          30.0,
+          201.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.4508219,
+          0.1852652,
+          1.2415838
+        ],
+        "rate_at_0.5_decrease_pct": [
+          1.5030687500000002,
+          -0.025208,
+          1.8338323
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.42614969999999996,
+          0.0499044,
+          1.0039828
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.30882185,
+          -0.3909303,
+          1.6176676
+        ],
+        "rate_at_1_decrease_pct": [
+          0.4508219,
+          0.1852652,
+          1.2415838
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.1098633
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "curve/stock to work/1024": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -15.984375,
+          -24.46875,
+          -7.5
+        ],
+        "lag_ms_50_test_minus_base": [
+          542.5355,
+          455.548,
+          629.523
+        ],
+        "lag_ms_99_test_minus_base": [
+          829.9135,
+          673.018,
+          986.809
+        ],
+        "unseen_test_minus_base": [
+          5.0,
+          0.0,
+          10.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -0.0152588,
+          -0.0305176,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -1.453125,
+          -1.5625,
+          -1.34375
+        ],
+        "block_median_B_test_minus_base": [
+          240854.0,
+          200842.0,
+          280866.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.45282124999999995,
+          -0.6176436,
+          -0.2879989
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          490.5,
+          198.0,
+          783.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          1.57547405,
+          0.7394171,
+          2.411531
+        ],
+        "rate_at_0.5_decrease_pct": [
+          4.07116165,
+          3.1224426,
+          5.0198807
+        ],
+        "rate_at_0.75_decrease_pct": [
+          3.05204485,
+          2.4709723,
+          3.6331174
+        ],
+        "rate_at_0.875_decrease_pct": [
+          2.50052095,
+          0.6439448,
+          4.3570971
+        ],
+        "rate_at_1_decrease_pct": [
+          1.57547405,
+          0.7394171,
+          2.411531
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.6195106,
+          0.1220778,
+          1.1169434
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0152588,
+          0.0,
+          0.0305176
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0152588,
+          0.0,
+          0.0305176
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0152588,
+          0.0,
+          0.0305176
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0152588,
+          0.0,
+          0.0305176
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0152588,
+          0.0,
+          0.0305176
+        ]
+      }
+    },
+    "curve/stock to work/128": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          0.3125,
+          -0.375,
+          1.0
+        ],
+        "lag_ms_50_test_minus_base": [
+          53.1515,
+          31.912,
+          74.391
+        ],
+        "lag_ms_99_test_minus_base": [
+          90.546,
+          61.38,
+          119.712
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.359375,
+          -0.5,
+          -0.21875
+        ],
+        "block_median_B_test_minus_base": [
+          4742.25,
+          3828.5,
+          5656.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          8.7292504,
+          8.0271089,
+          9.4313919
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -10.0,
+          -32.0,
+          12.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          -0.2481754,
+          -0.793454,
+          0.2971032
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.99530105,
+          0.3024194,
+          1.6881827
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.08067550000000001,
+          -0.2668443,
+          0.4281953
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.339271,
+          0.339271,
+          0.339271
+        ],
+        "rate_at_1_decrease_pct": [
+          -0.2481754,
+          -0.793454,
+          0.2971032
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "curve/stock to work/256": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -0.84375,
+          -1.5625,
+          -0.125
+        ],
+        "lag_ms_50_test_minus_base": [
+          38.821,
+          38.336,
+          39.306
+        ],
+        "lag_ms_99_test_minus_base": [
+          32.8265,
+          11.769,
+          53.884
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.234375,
+          -0.25,
+          -0.21875
+        ],
+        "block_median_B_test_minus_base": [
+          6021.5,
+          4931.0,
+          7112.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          5.1639906,
+          5.0703375,
+          5.2576437
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          27.0,
+          4.0,
+          50.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.33245605,
+          0.0496032,
+          0.6153089
+        ],
+        "rate_at_0.5_decrease_pct": [
+          1.351636,
+          0.5476724,
+          2.1555996
+        ],
+        "rate_at_0.75_decrease_pct": [
+          -0.06727624999999998,
+          -0.4474644,
+          0.3129119
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.07934844999999999,
+          -0.5116546,
+          0.3529577
+        ],
+        "rate_at_1_decrease_pct": [
+          0.33245605,
+          0.0496032,
+          0.6153089
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.29907229999999996,
+          0.2197266,
+          0.378418
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "curve/stock to work/768": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -2.203125,
+          -3.5,
+          -0.90625
+        ],
+        "lag_ms_50_test_minus_base": [
+          230.228,
+          224.128,
+          236.328
+        ],
+        "lag_ms_99_test_minus_base": [
+          429.0195,
+          391.305,
+          466.734
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "block_rate_test_minus_base": [
+          -0.875,
+          -0.875,
+          -0.875
+        ],
+        "block_median_B_test_minus_base": [
+          75234.5,
+          70264.0,
+          80205.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.56023925,
+          0.5225015,
+          0.597977
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          50.0,
+          7.0,
+          93.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.29056165,
+          0.1196863,
+          0.461437
+        ],
+        "rate_at_0.5_decrease_pct": [
+          2.08437785,
+          2.0724954,
+          2.0962603
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.6754724999999999,
+          0.3245682,
+          1.0263768
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.81884935,
+          0.6672346,
+          0.9704641
+        ],
+        "rate_at_1_decrease_pct": [
+          0.29056165,
+          0.1196863,
+          0.461437
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.11897114999999998,
+          -0.4413928,
+          0.2034505
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "loaded/clean to conflict/512": {
+      "assigned": 6,
+      "matched": 6,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -56.671875,
+          -57.125,
+          -51.8125
+        ],
+        "lag_ms_50_test_minus_base": [
+          105.6965,
+          92.869,
+          166.52
+        ],
+        "lag_ms_99_test_minus_base": [
+          11896.883,
+          11821.818,
+          12027.051
+        ],
+        "unseen_test_minus_base": [
+          1790.5,
+          1722.0,
+          1868.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -42.5628662,
+          -43.0297852,
+          -42.3278809
+        ],
+        "block_rate_test_minus_base": [
+          -0.984375,
+          -1.125,
+          -0.9375
+        ],
+        "block_median_B_test_minus_base": [
+          731.25,
+          -4377.0,
+          10217.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -2.2831962,
+          -2.7777961,
+          -2.15066
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -7.5,
+          -55.0,
+          63.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          13.5,
+          2.0,
+          23.0
+        ],
+        "throughput_decrease_pct": [
+          11.24373465,
+          10.2911055,
+          11.3752334
+        ],
+        "rate_at_0.5_decrease_pct": [
+          63.66471515,
+          62.6939084,
+          67.0882905
+        ],
+        "rate_at_0.75_decrease_pct": [
+          14.54549265,
+          13.7836031,
+          15.1550517
+        ],
+        "rate_at_0.875_decrease_pct": [
+          12.5250563,
+          12.2773127,
+          12.9117165
+        ],
+        "rate_at_1_decrease_pct": [
+          11.24373465,
+          10.2911055,
+          11.3752334
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          11.027345700000001,
+          10.5102539,
+          11.5427099
+        ],
+        "read_plus_1s_decrease_pct": [
+          10.92834475,
+          10.5102539,
+          11.4013672
+        ],
+        "read_plus_2s_decrease_pct": [
+          10.92834475,
+          10.5102539,
+          11.4013672
+        ],
+        "read_plus_5s_decrease_pct": [
+          10.92834475,
+          10.5102539,
+          11.4013672
+        ],
+        "read_plus_10s_decrease_pct": [
+          10.92834475,
+          10.5102539,
+          11.4013672
+        ],
+        "read_plus_25s_decrease_pct": [
+          10.92834475,
+          10.5102539,
+          11.4013672
+        ],
+        "cut_restored_test_minus_base": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "loaded/clean to joint/512": {
+      "assigned": 6,
+      "matched": 6,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -61.8125,
+          -65.40625,
+          -58.5625
+        ],
+        "lag_ms_50_test_minus_base": [
+          43.3665,
+          8.74,
+          65.783
+        ],
+        "lag_ms_99_test_minus_base": [
+          3592.0515,
+          3472.886,
+          4162.577
+        ],
+        "unseen_test_minus_base": [
+          1990.5,
+          1959.0,
+          2023.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -14.4439697,
+          -21.5759277,
+          -13.885498
+        ],
+        "block_rate_test_minus_base": [
+          -0.484375,
+          -0.625,
+          -0.34375
+        ],
+        "block_median_B_test_minus_base": [
+          1276.5,
+          -5475.0,
+          9813.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.6139284,
+          -1.0522219,
+          -0.1517306
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          184.0,
+          81.0,
+          305.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          188.0,
+          165.0,
+          215.0
+        ],
+        "throughput_decrease_pct": [
+          12.26580665,
+          11.6318044,
+          12.983871
+        ],
+        "rate_at_0.5_decrease_pct": [
+          25.0447215,
+          23.5590869,
+          26.5497808
+        ],
+        "rate_at_0.75_decrease_pct": [
+          15.8531033,
+          15.3634544,
+          17.8103634
+        ],
+        "rate_at_0.875_decrease_pct": [
+          13.62288785,
+          13.0693212,
+          14.3570002
+        ],
+        "rate_at_1_decrease_pct": [
+          12.26580665,
+          11.6318044,
+          12.983871
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          12.05996075,
+          11.5979381,
+          12.7075195
+        ],
+        "read_plus_1s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_2s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_5s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_10s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_25s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "cut_restored_test_minus_base": [
+          4.0,
+          4.0,
+          4.0
+        ]
+      }
+    },
+    "loaded/clean to single/512": {
+      "assigned": 6,
+      "matched": 6,
+      "summaries": {
+        "throughput_test_minus_base": [
+          2.234375,
+          -0.21875,
+          4.375
+        ],
+        "lag_ms_50_test_minus_base": [
+          64.806,
+          44.786,
+          90.607
+        ],
+        "lag_ms_99_test_minus_base": [
+          4480.281,
+          4278.442,
+          4647.344
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -13.82751465,
+          -15.4541016,
+          -12.3474121
+        ],
+        "block_rate_test_minus_base": [
+          -0.453125,
+          -0.53125,
+          -0.40625
+        ],
+        "block_median_B_test_minus_base": [
+          4562.0,
+          -6565.0,
+          7576.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -1.32573935,
+          -1.6000862,
+          -1.2136927
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -76.5,
+          -140.0,
+          13.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          -0.44409585,
+          -0.8739076,
+          0.0434243
+        ],
+        "rate_at_0.5_decrease_pct": [
+          0.2450951,
+          -1.0720141,
+          0.6240448
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.0378569,
+          -1.0472521,
+          1.2768763
+        ],
+        "rate_at_0.875_decrease_pct": [
+          0.1429272,
+          -0.5299341,
+          1.1098544
+        ],
+        "rate_at_1_decrease_pct": [
+          -0.44409585,
+          -0.8739076,
+          0.0434243
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          -0.2081323,
+          -0.4598688,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cut_restored_test_minus_base": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "loaded/held to joint/512": {
+      "assigned": 6,
+      "matched": 6,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -64.28125,
+          -65.34375,
+          -60.03125
+        ],
+        "lag_ms_50_test_minus_base": [
+          21.183,
+          -35.641,
+          42.565
+        ],
+        "lag_ms_99_test_minus_base": [
+          1274.4054999999998,
+          1145.914,
+          1893.198
+        ],
+        "unseen_test_minus_base": [
+          1990.5,
+          1959.0,
+          2023.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -8.9630127,
+          -16.0583496,
+          -8.0993652
+        ],
+        "block_rate_test_minus_base": [
+          -0.28125,
+          -0.40625,
+          -0.125
+        ],
+        "block_median_B_test_minus_base": [
+          1801.5,
+          -8765.0,
+          5428.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.03447655,
+          -0.3826178,
+          0.4892658
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          241.0,
+          127.0,
+          301.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          188.0,
+          165.0,
+          215.0
+        ],
+        "throughput_decrease_pct": [
+          12.74583685,
+          11.9465174,
+          12.9730736
+        ],
+        "rate_at_0.5_decrease_pct": [
+          24.8270178,
+          23.8663484,
+          25.7500949
+        ],
+        "rate_at_0.75_decrease_pct": [
+          16.14721255,
+          15.3211008,
+          17.3268147
+        ],
+        "rate_at_0.875_decrease_pct": [
+          14.03278655,
+          13.3677197,
+          14.5154403
+        ],
+        "rate_at_1_decrease_pct": [
+          12.74583685,
+          11.9465174,
+          12.9730736
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          12.28195985,
+          11.9628906,
+          12.4708482
+        ],
+        "read_plus_1s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_2s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_5s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_10s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "read_plus_25s_decrease_pct": [
+          12.14904785,
+          11.9567871,
+          12.3474121
+        ],
+        "cut_restored_test_minus_base": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "cut_gate_to_all_test_minus_base": [
+          3411561.0,
+          3264404.0,
+          4150967.0
+        ]
+      }
+    },
+    "loaded/split to conflict/512": {
+      "assigned": 6,
+      "matched": 6,
+      "summaries": {
+        "throughput_test_minus_base": [
+          0.328125,
+          -4.71875,
+          94.0625
+        ],
+        "lag_ms_50_test_minus_base": [
+          -3.4475,
+          -49.224,
+          27.968
+        ],
+        "lag_ms_99_test_minus_base": [
+          6.658500000000004,
+          -5913.807,
+          163.013
+        ],
+        "unseen_test_minus_base": [
+          4.0,
+          -3003.0,
+          86.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          0.01220700000000001,
+          -0.4394531,
+          18.2922363
+        ],
+        "block_rate_test_minus_base": [
+          -0.015625,
+          -0.0625,
+          0.4375
+        ],
+        "block_median_B_test_minus_base": [
+          3101.25,
+          -5471.5,
+          6937.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.03469065,
+          -0.2358998,
+          0.4821123
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -14.0,
+          -29.0,
+          48.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          -1.5,
+          -18.0,
+          11.0
+        ],
+        "throughput_decrease_pct": [
+          -0.0755448,
+          -26.6018559,
+          1.0491211
+        ],
+        "rate_at_0.5_decrease_pct": [
+          -3.2977382,
+          -10.5750675,
+          6.3101604
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.057910600000000007,
+          -270.9019319,
+          0.8475402
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.4138505,
+          -31.9645558,
+          0.5682279
+        ],
+        "rate_at_1_decrease_pct": [
+          -0.0755448,
+          -26.6018559,
+          1.0491211
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.5001565,
+          -25.8433735,
+          1.0502471
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.027071399999999995,
+          -25.8433735,
+          0.5889604
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.027071399999999995,
+          -25.8433735,
+          0.5889604
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.027071399999999995,
+          -25.8433735,
+          0.5889604
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.027071399999999995,
+          -25.8433735,
+          0.5889604
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.027071399999999995,
+          -25.8433735,
+          0.5889604
+        ],
+        "cut_restored_test_minus_base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cut_gate_to_all_test_minus_base": [
+          67569.0,
+          -5997380.0,
+          311725.0
+        ]
+      }
+    },
+    "localquiet/flat to work/128": {
+      "assigned": 1,
+      "matched": 1,
+      "summaries": {
+        "throughput_test_minus_base": [
+          0.083333,
+          0.083333,
+          0.083333
+        ],
+        "lag_ms_50_test_minus_base": [
+          1319.296,
+          1319.296,
+          1319.296
+        ],
+        "lag_ms_99_test_minus_base": [
+          -205.747,
+          -205.747,
+          -205.747
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -25.0054253,
+          -25.0054253,
+          -25.0054253
+        ],
+        "block_rate_test_minus_base": [
+          -0.7361111,
+          -0.7361111,
+          -0.7361111
+        ],
+        "block_median_B_test_minus_base": [
+          -1465.0,
+          -1465.0,
+          -1465.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -9.9885739,
+          -9.9885739,
+          -9.9885739
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -12.0,
+          -12.0,
+          -12.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          -0.0653061,
+          -0.0653061,
+          -0.0653061
+        ],
+        "rate_at_0.5_decrease_pct": [
+          2.4025339,
+          2.4025339,
+          2.4025339
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.1524608,
+          0.1524608,
+          0.1524608
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.012444,
+          -0.012444,
+          -0.012444
+        ],
+        "rate_at_1_decrease_pct": [
+          -0.0653059,
+          -0.0653059,
+          -0.0653059
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cut_restored_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pressure/app to work/1024": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -277.91666699999996,
+          -522.291667,
+          -33.541667
+        ],
+        "lag_ms_50_test_minus_base": [
+          3167.2665,
+          853.881,
+          5480.652
+        ],
+        "lag_ms_99_test_minus_base": [
+          5984.0145,
+          3081.009,
+          8887.02
+        ],
+        "unseen_test_minus_base": [
+          5165.0,
+          531.0,
+          9799.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -49.7294108,
+          -96.1710612,
+          -3.2877604
+        ],
+        "block_rate_test_minus_base": [
+          -1.0625,
+          -2.0833333,
+          -0.0416667
+        ],
+        "block_median_B_test_minus_base": [
+          542765.75,
+          203017.5,
+          882514.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.611324,
+          -1.4377621,
+          0.2151141
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          1532.5,
+          270.0,
+          2795.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          27.5,
+          -4.0,
+          59.0
+        ],
+        "throughput_decrease_pct": [
+          28.567152800000002,
+          4.9507995,
+          52.1835061
+        ],
+        "rate_at_0.5_decrease_pct": [
+          38.2701279,
+          15.2775766,
+          61.2626792
+        ],
+        "rate_at_0.75_decrease_pct": [
+          25.426760700000003,
+          3.6856129,
+          47.1679085
+        ],
+        "rate_at_0.875_decrease_pct": [
+          28.797399249999998,
+          2.8573501,
+          54.7374484
+        ],
+        "rate_at_1_decrease_pct": [
+          28.56715285,
+          4.9507996,
+          52.1835061
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          28.9751133,
+          4.9507995,
+          52.9994271
+        ],
+        "read_plus_1s_decrease_pct": [
+          29.04032265,
+          4.9507995,
+          53.1298458
+        ],
+        "read_plus_2s_decrease_pct": [
+          35.43713535,
+          17.7444249,
+          53.1298458
+        ],
+        "read_plus_5s_decrease_pct": [
+          21.3961174,
+          2.806109,
+          39.9861258
+        ],
+        "read_plus_10s_decrease_pct": [
+          21.3961174,
+          2.806109,
+          39.9861258
+        ],
+        "read_plus_25s_decrease_pct": [
+          21.3961174,
+          2.806109,
+          39.9861258
+        ]
+      }
+    },
+    "pressure/app to work/2048": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -114.625,
+          -167.541666,
+          -61.708334
+        ],
+        "lag_ms_50_test_minus_base": [
+          407.255,
+          166.466,
+          648.044
+        ],
+        "lag_ms_99_test_minus_base": [
+          341.2075,
+          -391.056,
+          1073.471
+        ],
+        "unseen_test_minus_base": [
+          2010.0,
+          463.0,
+          3557.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -1.4394124,
+          -2.2359212,
+          -0.6429036
+        ],
+        "block_rate_test_minus_base": [
+          -0.0416667,
+          -0.0416667,
+          -0.0416667
+        ],
+        "block_median_B_test_minus_base": [
+          40526.0,
+          25172.0,
+          55880.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.25652545000000004,
+          0.1831433,
+          0.3299076
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          785.0,
+          476.0,
+          1094.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          43.0,
+          10.0,
+          76.0
+        ],
+        "throughput_decrease_pct": [
+          15.1512096,
+          4.6680956,
+          25.6343236
+        ],
+        "rate_at_0.5_decrease_pct": [
+          4.885149299999999,
+          -1.7758195,
+          11.5461181
+        ],
+        "rate_at_0.75_decrease_pct": [
+          8.2495026,
+          -5.4634999,
+          21.9625051
+        ],
+        "rate_at_0.875_decrease_pct": [
+          6.2409934499999995,
+          5.5414204,
+          6.9405665
+        ],
+        "rate_at_1_decrease_pct": [
+          15.15120955,
+          4.6680956,
+          25.6343235
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          5.21559825,
+          4.6680956,
+          5.7631009
+        ],
+        "read_plus_1s_decrease_pct": [
+          1.0108450500000001,
+          -3.7414108,
+          5.7631009
+        ],
+        "read_plus_2s_decrease_pct": [
+          8.5304563,
+          1.3608841,
+          15.7000285
+        ],
+        "read_plus_5s_decrease_pct": [
+          9.4753189,
+          1.3608841,
+          17.5897537
+        ],
+        "read_plus_10s_decrease_pct": [
+          9.4753189,
+          1.3608841,
+          17.5897537
+        ],
+        "read_plus_25s_decrease_pct": [
+          9.4753189,
+          1.3608841,
+          17.5897537
+        ]
+      }
+    },
+    "pressure/app to work/4096": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -494.0625005,
+          -932.083334,
+          -56.041667
+        ],
+        "lag_ms_50_test_minus_base": [
+          3108.8655,
+          1694.975,
+          4522.756
+        ],
+        "lag_ms_99_test_minus_base": [
+          2290.4669999999996,
+          -3206.042,
+          7786.976
+        ],
+        "unseen_test_minus_base": [
+          12155.0,
+          652.0,
+          23658.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -1.3559977,
+          -1.4424642,
+          -1.2695312
+        ],
+        "block_rate_test_minus_base": [
+          -0.2083333,
+          -0.3333333,
+          -0.0833333
+        ],
+        "block_median_B_test_minus_base": [
+          -132780.5,
+          -701860.0,
+          436299.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.3281077,
+          0.1413902,
+          0.5148252
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          -352.5,
+          -1457.0,
+          752.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          -71.0,
+          -169.0,
+          27.0
+        ],
+        "throughput_decrease_pct": [
+          39.33849465,
+          9.7953536,
+          68.8816357
+        ],
+        "rate_at_0.5_decrease_pct": [
+          49.23981275,
+          10.4546175,
+          88.025008
+        ],
+        "rate_at_0.75_decrease_pct": [
+          23.559409199999997,
+          -20.2641679,
+          67.3829863
+        ],
+        "rate_at_0.875_decrease_pct": [
+          41.90252315,
+          10.4865138,
+          73.3185325
+        ],
+        "rate_at_1_decrease_pct": [
+          39.33849465,
+          9.7953536,
+          68.8816357
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          39.33849465,
+          9.7953536,
+          68.8816357
+        ],
+        "read_plus_1s_decrease_pct": [
+          39.33849465,
+          9.7953536,
+          68.8816357
+        ],
+        "read_plus_2s_decrease_pct": [
+          37.61623495,
+          9.7953536,
+          65.4371163
+        ],
+        "read_plus_5s_decrease_pct": [
+          38.2444605,
+          13.2220867,
+          63.2668343
+        ],
+        "read_plus_10s_decrease_pct": [
+          33.44071285,
+          3.6145914,
+          63.2668343
+        ],
+        "read_plus_25s_decrease_pct": [
+          33.44071285,
+          3.6145914,
+          63.2668343
+        ]
+      }
+    },
+    "pressure/app to work/512": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -35.833332999999996,
+          -49.875,
+          -21.791666
+        ],
+        "lag_ms_50_test_minus_base": [
+          987.4749999999999,
+          848.603,
+          1126.347
+        ],
+        "lag_ms_99_test_minus_base": [
+          1511.6280000000002,
+          1331.564,
+          1691.692
+        ],
+        "unseen_test_minus_base": [
+          116.5,
+          -10.0,
+          243.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -43.41634115,
+          -53.6539714,
+          -33.1787109
+        ],
+        "block_rate_test_minus_base": [
+          -0.8333333,
+          -0.8333333,
+          -0.8333333
+        ],
+        "block_median_B_test_minus_base": [
+          248919.5,
+          225968.0,
+          271871.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.87976185,
+          -0.8999343,
+          -0.8595894
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          742.5,
+          249.0,
+          1236.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          7.24560795,
+          4.4307015,
+          10.0605144
+        ],
+        "rate_at_0.5_decrease_pct": [
+          4.9608056000000005,
+          2.6424591,
+          7.2791521
+        ],
+        "rate_at_0.75_decrease_pct": [
+          6.1504202,
+          3.8329124,
+          8.467928
+        ],
+        "rate_at_0.875_decrease_pct": [
+          2.9777724,
+          2.9299738,
+          3.025571
+        ],
+        "rate_at_1_decrease_pct": [
+          7.245607850000001,
+          4.4307013,
+          10.0605144
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          6.3867872,
+          5.9203005,
+          6.8532739
+        ],
+        "read_plus_1s_decrease_pct": [
+          4.4621442,
+          2.7587891,
+          6.1654993
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.9480463,
+          -0.0814465,
+          1.9775391
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.9480463,
+          -0.0814465,
+          1.9775391
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.9480463,
+          -0.0814465,
+          1.9775391
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.9480463,
+          -0.0814465,
+          1.9775391
+        ]
+      }
+    },
+    "pressure/stock to work/1024": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -444.416667,
+          -526.583334,
+          -362.25
+        ],
+        "lag_ms_50_test_minus_base": [
+          5216.421,
+          4729.017,
+          5703.825
+        ],
+        "lag_ms_99_test_minus_base": [
+          9116.7435,
+          8862.048,
+          9371.439
+        ],
+        "unseen_test_minus_base": [
+          8026.5,
+          6184.0,
+          9869.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -96.07137044999999,
+          -96.4558919,
+          -95.686849
+        ],
+        "block_rate_test_minus_base": [
+          -3.125,
+          -3.2083333,
+          -3.0416667
+        ],
+        "block_median_B_test_minus_base": [
+          1088907.25,
+          968070.0,
+          1209744.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -2.21132475,
+          -2.3745181,
+          -2.0481314
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          2668.0,
+          2537.0,
+          2799.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          57.0,
+          55.0,
+          59.0
+        ],
+        "throughput_decrease_pct": [
+          44.1945772,
+          36.0014907,
+          52.3876637
+        ],
+        "rate_at_0.5_decrease_pct": [
+          56.90477775,
+          50.9771031,
+          62.8324524
+        ],
+        "rate_at_0.75_decrease_pct": [
+          43.98068835,
+          40.0033193,
+          47.9580574
+        ],
+        "rate_at_0.875_decrease_pct": [
+          45.79107245,
+          36.8577354,
+          54.7244095
+        ],
+        "rate_at_1_decrease_pct": [
+          44.1945773,
+          36.0014908,
+          52.3876638
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          45.1883952,
+          37.113444,
+          53.2633464
+        ],
+        "read_plus_1s_decrease_pct": [
+          45.1883952,
+          37.113444,
+          53.2633464
+        ],
+        "read_plus_2s_decrease_pct": [
+          45.1883952,
+          37.113444,
+          53.2633464
+        ],
+        "read_plus_5s_decrease_pct": [
+          32.6599121,
+          25.1627604,
+          40.1570638
+        ],
+        "read_plus_10s_decrease_pct": [
+          32.6599121,
+          25.1627604,
+          40.1570638
+        ],
+        "read_plus_25s_decrease_pct": [
+          32.6599121,
+          25.1627604,
+          40.1570638
+        ]
+      }
+    },
+    "pressure/stock to work/2048": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -1148.0,
+          -1520.708333,
+          -775.291667
+        ],
+        "lag_ms_50_test_minus_base": [
+          3993.8230000000003,
+          2456.073,
+          5531.573
+        ],
+        "lag_ms_99_test_minus_base": [
+          4781.7815,
+          2876.526,
+          6687.037
+        ],
+        "unseen_test_minus_base": [
+          24040.0,
+          15593.0,
+          32487.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -96.13342285,
+          -99.2472331,
+          -93.0196126
+        ],
+        "block_rate_test_minus_base": [
+          -2.6875,
+          -2.7916667,
+          -2.5833333
+        ],
+        "block_median_B_test_minus_base": [
+          1061557.0,
+          846523.0,
+          1276591.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -0.6368407,
+          -0.8261571,
+          -0.4475243
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          3592.5,
+          3095.0,
+          4090.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          95.0,
+          78.0,
+          112.0
+        ],
+        "throughput_decrease_pct": [
+          56.93408625,
+          38.0885122,
+          75.7796603
+        ],
+        "rate_at_0.5_decrease_pct": [
+          53.9411587,
+          36.2693867,
+          71.6129307
+        ],
+        "rate_at_0.75_decrease_pct": [
+          54.7384163,
+          36.5273276,
+          72.949505
+        ],
+        "rate_at_0.875_decrease_pct": [
+          56.403877050000006,
+          40.7686352,
+          72.0391189
+        ],
+        "rate_at_1_decrease_pct": [
+          56.934086300000004,
+          38.0885123,
+          75.7796603
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          54.196167,
+          38.46639,
+          69.925944
+        ],
+        "read_plus_1s_decrease_pct": [
+          51.482137050000006,
+          33.0383301,
+          69.925944
+        ],
+        "read_plus_2s_decrease_pct": [
+          50.82499185,
+          31.7240397,
+          69.925944
+        ],
+        "read_plus_5s_decrease_pct": [
+          48.9095052,
+          31.7240397,
+          66.0949707
+        ],
+        "read_plus_10s_decrease_pct": [
+          48.9095052,
+          31.7240397,
+          66.0949707
+        ],
+        "read_plus_25s_decrease_pct": [
+          48.9095052,
+          31.7240397,
+          66.0949707
+        ]
+      }
+    },
+    "pressure/stock to work/4096": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -2788.7708334999998,
+          -2886.291667,
+          -2691.25
+        ],
+        "lag_ms_50_test_minus_base": [
+          5784.604,
+          5729.845,
+          5839.363
+        ],
+        "lag_ms_99_test_minus_base": [
+          8714.2235,
+          6187.994,
+          11240.453
+        ],
+        "unseen_test_minus_base": [
+          65118.0,
+          62783.0,
+          67453.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -79.97487385,
+          -85.6384277,
+          -74.31132
+        ],
+        "block_rate_test_minus_base": [
+          -1.2083333,
+          -1.2083333,
+          -1.2083333
+        ],
+        "block_median_B_test_minus_base": [
+          -705179.5,
+          -916332.5,
+          -494026.5
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          0.48138044999999996,
+          0.4046179,
+          0.558143
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          1739.5,
+          1678.0,
+          1801.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          -89.0,
+          -129.0,
+          -49.0
+        ],
+        "throughput_decrease_pct": [
+          85.65108385,
+          84.831674,
+          86.4704937
+        ],
+        "rate_at_0.5_decrease_pct": [
+          90.5340573,
+          85.1938188,
+          95.8742958
+        ],
+        "rate_at_0.75_decrease_pct": [
+          85.00169095,
+          82.6583103,
+          87.3450716
+        ],
+        "rate_at_0.875_decrease_pct": [
+          86.97918855,
+          85.0927766,
+          88.8656005
+        ],
+        "rate_at_1_decrease_pct": [
+          85.65108385,
+          84.831674,
+          86.4704937
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          85.8830255,
+          85.1233515,
+          86.6426995
+        ],
+        "read_plus_1s_decrease_pct": [
+          86.09670249999999,
+          85.4005823,
+          86.7928227
+        ],
+        "read_plus_2s_decrease_pct": [
+          84.64281525,
+          83.8850482,
+          85.4005823
+        ],
+        "read_plus_5s_decrease_pct": [
+          81.79933095,
+          81.549759,
+          82.0489029
+        ],
+        "read_plus_10s_decrease_pct": [
+          80.7779846,
+          79.5070663,
+          82.0489029
+        ],
+        "read_plus_25s_decrease_pct": [
+          80.7779846,
+          79.5070663,
+          82.0489029
+        ]
+      }
+    },
+    "pressure/stock to work/512": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -46.395833,
+          -60.208333,
+          -32.583333
+        ],
+        "lag_ms_50_test_minus_base": [
+          1550.274,
+          1345.562,
+          1754.986
+        ],
+        "lag_ms_99_test_minus_base": [
+          2310.119,
+          2027.103,
+          2593.135
+        ],
+        "unseen_test_minus_base": [
+          121.5,
+          0.0,
+          243.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -43.45703125,
+          -53.7353516,
+          -33.1787109
+        ],
+        "block_rate_test_minus_base": [
+          -2.8541667,
+          -3.1666667,
+          -2.5416667
+        ],
+        "block_median_B_test_minus_base": [
+          375859.5,
+          338082.0,
+          413637.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -4.08065035,
+          -4.6292936,
+          -3.5320071
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          974.5,
+          507.0,
+          1442.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          9.1897768,
+          6.4826328,
+          11.8969208
+        ],
+        "rate_at_0.5_decrease_pct": [
+          10.811517349999999,
+          9.9434654,
+          11.6795693
+        ],
+        "rate_at_0.75_decrease_pct": [
+          10.482758,
+          8.3251284,
+          12.6403876
+        ],
+        "rate_at_0.875_decrease_pct": [
+          5.8387174,
+          5.3443842,
+          6.3330506
+        ],
+        "rate_at_1_decrease_pct": [
+          9.18977675,
+          6.4826328,
+          11.8969207
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          7.218424499999999,
+          6.241862,
+          8.194987
+        ],
+        "read_plus_1s_decrease_pct": [
+          4.50032555,
+          2.7587891,
+          6.241862
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.98876955,
+          0.0,
+          1.9775391
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.98876955,
+          0.0,
+          1.9775391
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.98876955,
+          0.0,
+          1.9775391
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.98876955,
+          0.0,
+          1.9775391
+        ]
+      }
+    },
+    "quiet/flat to work/128": {
+      "assigned": 2,
+      "matched": 2,
+      "summaries": {
+        "throughput_test_minus_base": [
+          -0.020833,
+          -0.034722,
+          -0.006944
+        ],
+        "lag_ms_50_test_minus_base": [
+          1411.42,
+          1400.399,
+          1422.441
+        ],
+        "lag_ms_99_test_minus_base": [
+          -8.0635,
+          -29.179,
+          13.052
+        ],
+        "unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "by_2s_pct_test_minus_base": [
+          -25.48285595,
+          -25.6835938,
+          -25.2821181
+        ],
+        "block_rate_test_minus_base": [
+          -1.0173611,
+          -1.0277778,
+          -1.0069444
+        ],
+        "block_median_B_test_minus_base": [
+          732.0,
+          727.0,
+          737.0
+        ],
+        "bytes_per_observed_item_test_minus_base": [
+          -14.1961914,
+          -14.3246709,
+          -14.0677119
+        ],
+        "at_end_acknowledged_unseen_test_minus_base": [
+          3.0,
+          1.0,
+          5.0
+        ],
+        "acknowledged_unseen_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "throughput_decrease_pct": [
+          0.0163166,
+          0.0054445,
+          0.0271887
+        ],
+        "rate_at_0.5_decrease_pct": [
+          3.41806065,
+          3.2198208,
+          3.6163005
+        ],
+        "rate_at_0.75_decrease_pct": [
+          0.025328250000000004,
+          -0.0653695,
+          0.116026
+        ],
+        "rate_at_0.875_decrease_pct": [
+          -0.08097255,
+          -0.1183508,
+          -0.0435943
+        ],
+        "rate_at_1_decrease_pct": [
+          0.01631635,
+          0.0054442,
+          0.0271885
+        ],
+        "read_plus_0.5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_1s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_2s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_5s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_10s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "read_plus_25s_decrease_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cut_restored_test_minus_base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "stops": {
+    "networks": 25,
+    "members": 61,
+    "counts": {
+      "planned": 430080,
+      "sent": 430080,
+      "observed": 401428,
+      "positive": 403156,
+      "by_2s": 335606,
+      "unsent": 0,
+      "negative": 0,
+      "rpc": 15277,
+      "transport": 11647,
+      "ack_unseen": 1728,
+      "poll_errors": 2104,
+      "seen_in": 394607,
+      "blocks": 1581,
+      "nonzero": 7,
+      "settled": 1231,
+      "active_work_unequal": 1231
+    },
+    "joint_coverage": 25,
+    "same_value": 25,
+    "later_commit_sigs": 61,
+    "by_batch": {
+      "0": {
+        "stopped": 12,
+        "repeated": 8,
+        "caught_up": 4
+      },
+      "1": {
+        "stopped": 49,
+        "repeated": 49,
+        "caught_up": 0
+      }
+    }
+  },
+  "restart_table": {
+    "large/single": {
+      "counts": {
+        "cut_voters": 1,
+        "cut_anchors": 0,
+        "cut_restored": 1
+      },
+      "n": 16,
+      "networks": 1,
+      "times_seconds": {
+        "restart_to_q": null,
+        "restart_to_all": [
+          1.893747,
+          1.893747,
+          1.893747
+        ],
+        "gate_to_all": [
+          3.905611,
+          3.905611,
+          3.905611
+        ],
+        "replay": [
+          1.618795,
+          1.618795,
+          1.618795
+        ]
+      },
+      "p99_seconds": [
+        6.271488000000001,
+        6.271488000000001,
+        6.271488000000001
+      ]
+    },
+    "loaded/conflict": {
+      "counts": {
+        "cut_voters": 6,
+        "cut_anchors": 0,
+        "cut_restored": 6
+      },
+      "n": 4,
+      "networks": 6,
+      "times_seconds": {
+        "restart_to_q": null,
+        "restart_to_all": [
+          7.617477,
+          7.373147,
+          7.72573
+        ],
+        "gate_to_all": [
+          9.650008,
+          9.428165,
+          9.760376
+        ],
+        "replay": [
+          1.551291,
+          1.547279,
+          1.623957
+        ]
+      },
+      "p99_seconds": [
+        12.6474225,
+        12.524724,
+        12.802851
+      ]
+    },
+    "loaded/joint": {
+      "counts": {
+        "cut_voters": 24,
+        "cut_anchors": 0,
+        "cut_restored": 24
+      },
+      "n": 4,
+      "networks": 6,
+      "times_seconds": {
+        "restart_to_q": [
+          1.8769909999999999,
+          1.732603,
+          2.528113
+        ],
+        "restart_to_all": [
+          3.596426,
+          3.432255,
+          4.323091
+        ],
+        "gate_to_all": [
+          5.6857255,
+          5.521825,
+          6.407853
+        ],
+        "replay": [
+          1.5576940000000001,
+          1.553865,
+          1.627539
+        ]
+      },
+      "p99_seconds": [
+        4.349249499999999,
+        4.183134,
+        4.938377
+      ]
+    },
+    "loaded/single": {
+      "counts": {
+        "cut_voters": 6,
+        "cut_anchors": 0,
+        "cut_restored": 6
+      },
+      "n": 4,
+      "networks": 6,
+      "times_seconds": {
+        "restart_to_q": null,
+        "restart_to_all": [
+          1.899207,
+          1.77153,
+          2.693569
+        ],
+        "gate_to_all": [
+          3.9398489999999997,
+          3.780988,
+          4.727349
+        ],
+        "replay": [
+          1.5521245000000001,
+          1.547652,
+          1.624271
+        ]
+      },
+      "p99_seconds": [
+        5.2343095,
+        4.981348,
+        5.423144000000001
+      ]
+    },
+    "medium/joint": {
+      "counts": {
+        "cut_voters": 21,
+        "cut_anchors": 4,
+        "cut_restored": 17
+      },
+      "n": 7,
+      "networks": 3,
+      "times_seconds": {
+        "restart_to_q": [
+          1.89636,
+          1.767395,
+          1.898636
+        ],
+        "restart_to_all": [
+          5.486303,
+          3.49981,
+          5.616777
+        ],
+        "gate_to_all": [
+          7.586067,
+          5.598457,
+          7.716153
+        ],
+        "replay": [
+          1.693052,
+          1.692185,
+          1.694536
+        ]
+      },
+      "p99_seconds": [
+        4.367583,
+        4.093914,
+        7.017873
+      ]
+    },
+    "medium/single": {
+      "counts": {
+        "cut_voters": 3,
+        "cut_anchors": 0,
+        "cut_restored": 3
+      },
+      "n": 7,
+      "networks": 3,
+      "times_seconds": {
+        "restart_to_q": null,
+        "restart_to_all": [
+          1.823259,
+          1.749103,
+          1.931728
+        ],
+        "gate_to_all": [
+          3.867762,
+          3.760944,
+          3.986197
+        ],
+        "replay": [
+          1.589456,
+          1.544064,
+          1.687228
+        ]
+      },
+      "p99_seconds": [
+        5.250363,
+        5.214615,
+        5.312697
+      ]
+    }
+  },
+  "split_rounds": {
+    "conflict/0": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": null,
+        "pv": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "pv_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pv_nil": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pc": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "proof_round": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "conflict/1": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": null,
+        "pv": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pv_other": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pv_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "proof_round": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "conflict/2": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "pv": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "pv_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pv_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "proof_round": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "split/0": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": null,
+        "pv": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "pv_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pv_nil": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pc": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "proof_round": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "split/1": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": null,
+        "pv": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pv_other": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "pv_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "proof_round": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "split/2": {
+      "runs": 6,
+      "votes": {
+        "prior_votes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "pv": [
+          4.0,
+          2.0,
+          4.0
+        ],
+        "pv_other": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "pv_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc": [
+          4.0,
+          0.0,
+          4.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "proof_round": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "split/3": {
+      "runs": 1,
+      "votes": {
+        "prior_votes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "pv": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "pv_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pv_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "pc_other": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pc_nil": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "proof_round": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

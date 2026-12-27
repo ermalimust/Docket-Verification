@@ -1,0 +1,1 @@
+{"index":1,"group":1,"cell":{"n":16,"case":"joint","mode":"work","rate":512,"seconds":48,"period":20,"budget":3,"arm":"T","trace":true,"profile":"mixed","verbose":false,"rep":1,"tag":""},"file":"1-1-joint.json.gz","fixture":"a18f88f5cd23f3fcfd13b38d75ae77016215a6b9e1ba385cb17179f9ceb06a25","began":"2026-12-27T16:04:02.751+00:00"}

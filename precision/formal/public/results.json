@@ -1,0 +1,147 @@
+{
+  "default_fp": 0,
+  "jar_sha256": "660e7b331afbf57249801377f8352d12d953c838bf94e1dedd6b4c42bc6766c8",
+  "product": {
+    "paired_distinct": 2914,
+    "paired_generated": 19150,
+    "single_by_height": [
+      1,
+      8,
+      18,
+      26,
+      43
+    ]
+  },
+  "repeated": [
+    "Explore",
+    "Gap",
+    "Histories",
+    "Progress"
+  ],
+  "results": {
+    "Authors": {
+      "depth": 4,
+      "distinct": 70,
+      "generated": 155,
+      "last": {
+        "height": 3
+      },
+      "outcome": "expected counterexample",
+      "predicate": "SameAuthor",
+      "queued": 50
+    },
+    "Coupled": {
+      "depth": 3,
+      "distinct": 68,
+      "generated": 68,
+      "last": {
+        "height": 2
+      },
+      "outcome": "expected counterexample",
+      "predicate": "EqualAuthority",
+      "queued": 65
+    },
+    "Explore": {
+      "depth": 14,
+      "distinct": 177745,
+      "generated": 495490,
+      "outcome": "pass",
+      "queued": 0
+    },
+    "Gap": {
+      "depth": 32,
+      "distinct": 11972,
+      "generated": 17585,
+      "outcome": "pass",
+      "queued": 0
+    },
+    "GuardOff": {
+      "depth": 16,
+      "distinct": 26,
+      "generated": 26,
+      "last": {
+        "different_possible_ids": 1,
+        "r": 4
+      },
+      "outcome": "expected counterexample",
+      "predicate": "Witnessed",
+      "queued": 7
+    },
+    "Histories": {
+      "depth": 5,
+      "distinct": 2914,
+      "generated": 19150,
+      "outcome": "pass",
+      "queued": 0
+    },
+    "Legacy": {
+      "depth": 388,
+      "distinct": 388,
+      "generated": 389,
+      "last": {
+        "certificates": 128,
+        "phase": "exhausted",
+        "r": 128,
+        "sync": true
+      },
+      "outcome": "expected counterexample",
+      "predicate": "Progress",
+      "queued": 0
+    },
+    "Loss": {
+      "depth": 12,
+      "distinct": 28569,
+      "generated": 68253,
+      "last": {
+        "different_possible_ids": 2,
+        "r": 2
+      },
+      "outcome": "expected counterexample",
+      "predicate": "Agreement",
+      "queued": 3514
+    },
+    "Native": {
+      "depth": 390,
+      "distinct": 390,
+      "generated": 391,
+      "outcome": "pass",
+      "queued": 0
+    },
+    "Progress": {
+      "depth": 14,
+      "distinct": 25884,
+      "generated": 72125,
+      "outcome": "pass",
+      "queued": 0
+    },
+    "WithGuard": {
+      "depth": 16,
+      "distinct": 16,
+      "generated": 17,
+      "outcome": "pass",
+      "queued": 0
+    }
+  },
+  "secondary_fp": 17,
+  "seed": 207,
+  "source_sha256_lf": {
+    "Authors.cfg": "91592ae785d82ec27d05fe671ae5bf11ad213a74ae869927d8927e0de2141a29",
+    "ChoiceGap.tla": "f2de9bdd09170ad9579650a4239a6c1e50165cd6d0e0985de78188e702592c46",
+    "Coupled.cfg": "e621b0fbbcb4d5e4b195931c208602232f08e3995ee6f81f76c753e6647d8fda",
+    "DocketRounds.tla": "9a767f07287f0774dafe32aef111c1f312cc085d5353391ceb46ec9519fa184c",
+    "Explore.cfg": "908305339ac0ad5ad19ec925e4384b7a879aaf7ecfb108a4eb3fb9ff86faefcf",
+    "Gap.cfg": "a2a57ae621f99a7171e02f7db3e713cfba44787b3bfbbd92bc0f9386e9deaa3a",
+    "GuardOff.cfg": "9ee7808a45fb5ee1c541bd08c0bd2ad3954b3ad4d9467ef1cea58261d36942e5",
+    "Histories.cfg": "542e9d1851fcfd40c2aa0e7bf64e280dab25682bd83073a13709c4f96b3266c2",
+    "Legacy.cfg": "313da3bdf0f84df0a874662961f98113e03679c039e2ea485b792f0c0fcdd61b",
+    "Loss.cfg": "e002198d55d10250a07d2979a10f587e5b4e89bea706158a8add8b9803909109",
+    "Native.cfg": "654363b5bc723f8d82260584e79aa161f7dd37454e958652abb659b565c60ee2",
+    "Progress.cfg": "997ee409b42e9f710031f6aef073f17f5a5cc7ff988dc8372250286d225a5cb3",
+    "RoundCap.tla": "9332ee22b2c67470ce14aae747838ed3745fb80873d853b7e1dfd099ad0b3b52",
+    "TwoHistories.tla": "ef967e9a33d1c1caf1a834944188102e12e38c47446cd1c0e4a82f88ad3f7b7b",
+    "WithGuard.cfg": "fd25d2378ddb14ce0467f1d4ea2619d5e6423029e41451d5a387f19ca961e13a",
+    "verify_models.py": "fce07a1e265d3754f77ee3e0ae172d18cdee38bd6f3c7b1b7b97816ce206c15c"
+  },
+  "tlc": "1.8.0",
+  "workers": 1
+}

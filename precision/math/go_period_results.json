@@ -1,0 +1,32 @@
+{
+  "Go": "go1.26.5",
+  "cases": {
+    "arbitrary_exclusions": 525,
+    "boundary_grid": 14406,
+    "integer_edges": 8,
+    "large_rounds": 4800,
+    "ordinary_rounds": 16800,
+    "paper_creation": 992,
+    "paper_finish": 992,
+    "paper_settle": 21,
+    "phase": 4800,
+    "step": 2400,
+    "three_height_grid": 17920
+  },
+  "expected_rejections": {
+    "integer_edges": 6
+  },
+  "inputs_sha256": "49f309f0f0127c46e7d1dd3a14978a072966273a1b861a250d6c615746f6fcd1",
+  "matched": 63664,
+  "outputs_sha256": "4f3662581f688ba626857ebba9d6a7f33e48a1f1fcdc7088e7c7cad13a0bb8d1",
+  "resolution": 16,
+  "source_sha256_lf": {
+    "Advance": "be94062ad548832fbc20cca7a227d6b0bf9330c591f2602ef26e575051a334ce",
+    "Replay": "a6890bb43c068012a2cbdc867666b3481b4f46455e5ab778ca1e242baf13a3e0",
+    "rules.go": "a694d6d998a1848437f703e144a17d60dbd7d7b3b6703d244413870a161f7795",
+    "settle": "9bc988f4f1b1b804a63b37dcffa1989e05d7ba07b85cd71e084643c4f02ed8fc",
+    "settle_projection_finish": "c4f380a9324c094257b74f87fbe727e8305318f4f6dad07b2609ce20bd29df98",
+    "state_types": "7fd8a84e84e295dc4c1bda1084d5f099d6ee337bbbb54fedbcfefcf0807abed6"
+  },
+  "version": 3
+}

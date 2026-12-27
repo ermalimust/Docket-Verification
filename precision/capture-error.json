@@ -1,0 +1,9 @@
+{
+  "source": "redacted controller excerpt",
+  "capture_sha256": "480512263f25587d13f7088f00c727df0aff2bf1a9176d92ad5282873c81e330",
+  "cause_reported": "FileNotFoundError",
+  "errno": 2,
+  "path_suffix": "cs.wal/wal",
+  "timing": "interrupt, first batch of stop requests, before restart",
+  "note": "No inventory of numbered WAL segments in this original observation. Local rotation is a possible explanation, not a diagnosis."
+}

@@ -1,0 +1,64 @@
+package consensus
+
+import (
+	"bytes"
+	"encoding/json"
+	"github.com/cometbft/cometbft/crypto/ed25519"
+	"github.com/cometbft/cometbft/docket"
+	"github.com/cometbft/cometbft/types"
+	"os"
+	"testing"
+)
+
+// Apply the real native projection to all picks from the application test.
+// Never invoke a validator signer or emit a vote.
+func TestJointHistoryProjection(t *testing.T) {
+	raw, err := os.ReadFile(os.Getenv("DOCKET_PROJECTION_FILE"))
+	docket.Must(err)
+	var data struct {
+		Keys map[string][]byte
+		Rows []struct{ Pick docket.Pick }
+	}
+	docket.Must(json.Unmarshal(raw, &data))
+	if len(data.Keys) != 4 || len(data.Rows) != 4680 {
+		t.Fatal("input coverage")
+	}
+	members := []*types.Validator{}
+	for address, key := range data.Keys {
+		v := types.NewValidator(ed25519.PubKey(key), 1)
+		if docket.Hex(v.Address) != address {
+			t.Fatal("public identity")
+		}
+		members = append(members, v)
+	}
+	cs := &State{rec: &recovery{}}
+	cs.state.Validators = types.NewValidatorSet(members)
+	src := cs.state.Validators
+	baseline := src.Copy()
+	digest := append([]byte{}, src.Hash()...)
+	for _, row := range data.Rows {
+		cs.rec.pick = row.Pick
+		got := cs.docketProjection()
+		if got.Size() != 4 || got.TotalVotingPower() != 4 || !bytes.Equal(got.Hash(), digest) || docket.Hex(got.GetProposer().Address) != row.Pick.Leader {
+			t.Fatal("authority projection")
+		}
+		if len(row.Pick.Rows) != 4 {
+			t.Fatal("pick rows")
+		}
+		for i, v := range baseline.Validators {
+			_, unchanged := src.GetByAddress(v.Address)
+			_, obs := got.GetByAddress(v.Address)
+			if unchanged == nil || unchanged.ProposerPriority != v.ProposerPriority || unchanged.VotingPower != 1 || !bytes.Equal(unchanged.PubKey.Bytes(), v.PubKey.Bytes()) {
+				t.Fatal("input committee modified")
+			}
+			if obs == nil || obs.VotingPower != 1 || !bytes.Equal(obs.PubKey.Bytes(), v.PubKey.Bytes()) {
+				t.Fatal("voter mutation")
+			}
+			expected := row.Pick.Rows[i]
+			if docket.Hex(obs.Address) != expected.Address || obs.ProposerPriority != expected.Priority {
+				t.Fatal("incorrect projected priority")
+			}
+		}
+	}
+	t.Log("verified 4680 native projections")
+}

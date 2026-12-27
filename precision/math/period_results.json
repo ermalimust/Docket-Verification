@@ -1,0 +1,287 @@
+{
+  "constructions": {
+    "assignments": 125400,
+    "omissions": 24360,
+    "profiles": 4320
+  },
+  "cycle_shortcut": {
+    "full_cycle_comparisons": 1944
+  },
+  "deadlines": {
+    "first_service_profiles": 6720,
+    "inclusion_profiles": 108,
+    "stress_example": {
+      "E": 20,
+      "b": 1,
+      "c": 64,
+      "counts": [
+        19,
+        1,
+        0,
+        0
+      ],
+      "delta": 52,
+      "n": 4
+    }
+  },
+  "examples": {
+    "concentration_fractions": {
+      "individual_old_min": "1/391",
+      "individual_period_floor": "1/71",
+      "k2_old": "26/27",
+      "k2_period_slope": "66/71",
+      "old_max_single_at_half": "5/17",
+      "period_single_slope_at_half": "2/5"
+    },
+    "delta_four": 6,
+    "delta_seven": 9,
+    "first_six": [
+      1,
+      2,
+      1,
+      3,
+      1,
+      4
+    ],
+    "four_weights": [
+      64,
+      16,
+      16,
+      16
+    ],
+    "normalized_weight_and_observed_turns": [
+      {
+        "created": [
+          4,
+          5,
+          7,
+          4
+        ],
+        "member_1_share": "19/110",
+        "weights": [
+          19,
+          27,
+          41,
+          23
+        ],
+        "work": [
+          6,
+          21,
+          49,
+          15
+        ]
+      },
+      {
+        "created": [
+          3,
+          5,
+          8,
+          4
+        ],
+        "member_1_share": "19/109",
+        "weights": [
+          19,
+          26,
+          41,
+          23
+        ],
+        "work": [
+          7,
+          21,
+          49,
+          15
+        ]
+      }
+    ],
+    "old_profile_compatibility": [
+      {
+        "coalition_blocks": 24,
+        "coalition_turns": 24,
+        "eta": "6/11",
+        "outside_success_set_size": 5,
+        "total_blocks": 44,
+        "total_turns": 44
+      },
+      {
+        "coalition_blocks": 24,
+        "coalition_turns": 24,
+        "eta": "3/5",
+        "outside_success_set_size": 4,
+        "total_blocks": 40,
+        "total_turns": 44
+      },
+      {
+        "coalition_blocks": 24,
+        "coalition_turns": 24,
+        "eta": "2/3",
+        "outside_success_set_size": 3,
+        "total_blocks": 36,
+        "total_turns": 44
+      }
+    ],
+    "old_profile_shared_budget": 4,
+    "skewed_weights": [
+      528,
+      186,
+      186,
+      186
+    ],
+    "unused_bonus_ticks": 2
+  },
+  "fixed_period": {
+    "E": 200,
+    "b": 1,
+    "budget_examples": {
+      "1,2": {
+        "at_most_half": true,
+        "guaranteed_upper": "569/1260",
+        "slope": "4/9"
+      },
+      "1,3": {
+        "at_most_half": false,
+        "guaranteed_upper": "71/140",
+        "slope": "1/2"
+      },
+      "7,20": {
+        "at_most_half": true,
+        "guaranteed_upper": "4829/9660",
+        "slope": "34/69"
+      }
+    },
+    "c": 3,
+    "k": 2,
+    "max_turns_no_failure": 100,
+    "max_turns_one_failure": 101,
+    "n": 7,
+    "no_failure_cases": 120,
+    "one_failure_cases": 24000,
+    "repeating_example": {
+      "closing_priorities_before_reset": [
+        -96,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "creator_counts": [
+        81,
+        20,
+        19,
+        20,
+        20,
+        20,
+        20
+      ],
+      "failed_turn": 3,
+      "turn_counts": [
+        81,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "weights": [
+        64,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    }
+  },
+  "four": {
+    "b": 1,
+    "c": 3,
+    "charged_prefixes": 1769472,
+    "coalition_checks": 24772608,
+    "commit_endpoints": 393216,
+    "credit_vectors": 256,
+    "delta": 6,
+    "disjoint_set_checks": 88473600,
+    "disjoint_set_checks_at_commits": 19660800,
+    "distinct_weights": 240,
+    "full_failure_cycles": 196608,
+    "heights": 3,
+    "n": 4,
+    "ordered_pair_checks": 21233664,
+    "path_lengths_per_height": [
+      1,
+      8
+    ],
+    "prefixes_reaching_delta": 128512,
+    "silent_eligibility_checks": 534926,
+    "traces": 131072
+  },
+  "period_boundary": {
+    "admission": [
+      true,
+      false,
+      false
+    ],
+    "first_height": 1,
+    "last_direct_effect": 12,
+    "period": 6,
+    "winner_trace": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      1,
+      2,
+      1,
+      3,
+      1,
+      4,
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      1,
+      2,
+      3,
+      4,
+      1,
+      2
+    ]
+  },
+  "resolution": 16,
+  "runs": {
+    "maximal_runs": 433910,
+    "weight_vectors_with_configuration": 3186
+  },
+  "scope": "finite scheduling model only",
+  "three": {
+    "b": 1,
+    "c": 3,
+    "charged_prefixes": 283500,
+    "coalition_checks": 1701000,
+    "commit_endpoints": 81000,
+    "credit_vectors": 125,
+    "delta": 5,
+    "disjoint_set_checks": 3402000,
+    "disjoint_set_checks_at_commits": 972000,
+    "distinct_weights": 101,
+    "full_failure_cycles": 40500,
+    "heights": 3,
+    "n": 3,
+    "ordered_pair_checks": 1701000,
+    "path_lengths_per_height": [
+      1,
+      6
+    ],
+    "prefixes_reaching_delta": 26500,
+    "silent_eligibility_checks": 63393,
+    "traces": 27000
+  },
+  "version": 3
+}

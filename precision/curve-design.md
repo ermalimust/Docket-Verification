@@ -1,0 +1,5 @@
+# Five rates on four validators
+
+The curve driver in [the pre-run manifest](release.json) changes only the order of calls to the same measurement driver. At 128, 256, 768 and 1,024 requests/s use two pairs per rate in reverse order, each with a 32-second injection. In each pair the two members use matching input prefixes from the same signed fixture. The 512/s points use the four Work and Stock conditions from the seven-condition comparison. That series additionally provides Validate, Recent, History, RR and the separate history-event diagnostic. All timing pairs use fresh processes without per-vote tracing.
+
+Report each paired rate decrease against Stock, including negative decreases, together with both marginal medians and observed delay changes. The in-window count divided by 32 is the rate. An extension of the read deadline keeps the denominator fixed. The longer Work-only trials use different lengths and the separate finite-window rule. No trial of the previous protocol enters this comparison.

@@ -5,24 +5,17 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
-## Period settlement and native rounds
+## Precision 16, proposal omissions and loaded recovery
 
-The current study is in [period/](period/README.md). Work accepted in
-one period determines a shared bonus for the next one. A block records
-its creation round and can be relayed with native prevote evidence.
-This version uses native round progression and has no additional
-timeout certificate or round-128 stop. It still has finite native
-counters and assumes equal voting power.
+The [current study](precision/README.md) shares one prior-period work bonus among the validators. We check the damage a dishonest issuer can cause without changing anyone's vote. The code uses native-round progression and signed relay evidence. Experiments use four, seven or sixteen equal voters on four validator hosts and a separate generator.
 
-The new public artifact provides [the protocol changes](period/period.patch),
-[trial records](period/data/), [comparison tables](period/tables/),
-[finite models](period/formal/), and separate instructions for
-recounting, rebuilding and replaying. Start with
-`python -B period/verify_all.py` from this directory.
-It also includes the loaded regional process-stop controls, a live
-local queue experiment and the prearranged issuer replacement.
-The following directories preserve the earlier designs for comparison.
-Their measurements cannot be pooled with the period study.
+Start with `python -B precision/verify_all.py` in a complete checkout. The [build and replay guide](precision/README.md) explains the additional steps for signature replay and finite model checking. No cloud account is required for verification.
+
+* [Protocol changes](precision/period.patch), [model checks](precision/formal/), [service bounds](precision/math/readme.md) and [rounding residuals](precision/rounding.json)
+* [Full network records](precision/data/), [matched costs](precision/tables/pairs.csv), [silent members](precision/tables/omission_pairs.csv) and [restart records](precision/tables/rejoins.csv)
+* [Measurement definitions](precision/measurements.md), [trial order and analysis decisions](precision/analysis-plan.md) and [group summaries](precision/aggregates.json)
+
+The [previous period study](period/README.md) used resolution one. The separate [regional release](regional/README.md) used cumulative caps and an additional timeout certificate. Their original study guides and recorded trials remain available. Do not pool these versions.
 
 ## Earlier three-region experiment
 

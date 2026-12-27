@@ -1,0 +1,1 @@
+{"index":1,"group":1,"cell":{"n":16,"case":"single","mode":"work","rate":128,"seconds":36,"period":20,"budget":3,"arm":"T","trace":true,"profile":"mixed","verbose":false,"rep":2,"tag":""},"file":"1-1-single.json.gz","fixture":"1f44332e02076c216ffa813d5ef0aca4e70a12753c3d16a5b81a7d91f07c2058","began":"2026-12-27T11:51:36.021+00:00"}
