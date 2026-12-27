@@ -54,8 +54,12 @@ python -B -X utf8 regional/verify.py --cache ../dkt-build
 The last command uses only the local cache and saved data. It verifies
 the native block and commit records, runs the recovery and application
 checks and compares every regenerated suite report byte for byte.
-The recorded build and replay used Python 3.12.14, cryptography 50.0.2,
-Go 1.26.5 and a Windows x64 controller with Linux x64 servers.
+The recorded **deployment controller** ran on the fifth Linux
+machine in Beijing, which also sent requests and observed inclusions.
+All five plans identify Linux/amd64 for both controller and target.
+The **offline rebuild and replay** were checked separately on Windows x64
+using Python 3.12.14, cryptography 50.0.2 and Go 1.26.5. The offline
+Windows programs never carried the timed client traffic.
 
 ## What was measured
 
