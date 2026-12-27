@@ -26,6 +26,16 @@ numbers with [paper.json](analysis/paper.json). For a short readout run
 `python -B regional/paper_tables.py`. This count alone does not validate
 signatures. Use the native replay below for that.
 
+For the regional figure, install Matplotlib and run
+`python -B regional/plot.py --output ../regional-figure`. This writes the
+vector PDF and SVG, a PNG preview and the 48-row [source table](analysis/figure.csv).
+The standard-library check also regenerates that table. Each point in
+the rate-change panel is one pair, the short bar is the median, and a
+hollow point marks incomplete dispatch in either arm. The p99 panel shows
+medians and full ranges. The last panel groups user indices by scheduled
+six-second intervals. Curves connect median per-run p50 values and marks
+are offset horizontally. We used Matplotlib 3.11.0 and Python 3.12.12.
+
 ### Rebuild and replay the signed records
 
 Use Git, Go 1.26.5 and Python with the repository dependency. The build

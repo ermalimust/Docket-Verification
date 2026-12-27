@@ -99,6 +99,9 @@ def main():
         measures(Path(scratch).resolve())
     perform(HERE/'followup.py')
     perform(HERE/'paper_tables.py')
+    from plot import csv_bytes, records
+    need(csv_bytes(records()) == (HERE/'analysis/figure.csv').read_bytes(), 'regional figure source')
+    print('OK exact figure data for all 48 timed runs.', flush=True)
     if a.cache:
         for name,path in paths():
             print('Replaying',name,flush=True)
