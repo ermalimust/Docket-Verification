@@ -1,5 +1,32 @@
 # Docket with resolution 16 and sustained proposal omissions
 
+## Creator rates and service examples
+
+Run from the repository root with Python 3.11 or later. No network, keys, cloud instances or new timing trials are required.
+
+```text
+python -B precision/creator_rates.py
+python -B precision/creator_rates.py --json
+```
+
+The [script](creator_rates.py) recomputes the [report](creator_rates.json) before printing it. The standard unfiltered `precision/verify_all.py` check calls it too. Release files, raw measurements and model checks have separate roles. Run the native verification below to replay signatures and application state.
+
+**Observed blocks per second.** For each matched group, the highest address receives three of the six positions in the signed input pattern. We track that address even in Stock, which treats the inputs as opaque. We use each block header's proposer at the first ingress read in the closed interval from 0 to 32,000,000 microseconds. All selected blocks decided in round zero. The count includes blocks without user records, initial equal weights and partial periods. The denominator is the sum of observation times per condition. This is a comparison of opportunities in fixed windows. A turn need not serve a pending task.
+
+| Offered/s | Groups | Same address under Work | Under Stock | Work blocks/s | Stock blocks/s |
+|---:|---:|---:|---:|---:|---:|
+| 128 | 2 | 59 | 49 | 0.922 | 0.766 |
+| 256 | 2 | 63 | 48 | 0.984 | 0.750 |
+| 512 | 4 | 114 | 99 | 0.891 | 0.773 |
+| 768 | 2 | 50 | 50 | 0.781 | 0.781 |
+| 1,024 | 2 | 35 | 49 | 0.547 | 0.766 |
+
+At 512/s there were three gains and one tie, for a pooled gain of 15.15%. The same address produced 89 of 240 Work blocks in the twelve complete periods after settlement. That subset has a different denominator. At 768/s both pairs tied at 25 blocks each. Counting only blocks with user records gives 49 versus 50 at 768/s and 33 versus 47 at 1,024/s. The tested rates cannot locate an exact crossover load.
+
+**Local p99 comparison.** The script reuses the [local counter](repeat/verify_local.py) on the repeat captures to reconstruct both triplets at 1,024/s. It computes (Work − Validate) / (Work − Stock) from integer microseconds, giving 746972/1100561 and 474040/759906, or 67.87% and 62.38%. The comparison includes differences in batching and does not isolate individual engine costs.
+
+**Service examples.** With baseline 1 and resolution 16 the [period selector](math/period_check.py) awards the entire bonus to rank 1. Starting from zero, each word gives the one-based ranks charged for one block. Only its final rank creates the block. For budget 3 with ranks 3 and 4 silent, priorities return to zero after eight blocks and ranks 1 and 2 together create 13 of 20. When ranks 1 and 2 are silent instead, the [second implementation](math/silent_patterns.py) checks 19 failed turns at budget 3 and 15 at budget 2. The latter is an offline example. The regional omission control used equal weights.
+
 The [second local session](repeat/README.md) reports both 24-network pressure sequences and both sets of 63 callback observations. It also includes checks of the sequential block-sync configuration, tie order, regional control comparisons and rounding. Run `python -B precision/repeat/verify_local.py` separately after the main verification. Regional records and the source patch are unchanged.
 
 The [implementation](period.patch) uses a common bonus of 3 baseline units, 16 integer ticks per unit and a 20-block period by default. A new period starts with zero priorities. Job keys remain spent. A false claim can affect the next period directly and can have longer effects through omissions or duplicate exclusion. This implementation uses equal votes and a fixed committee. The experiment certificates and synthetic inputs are for isolated tests.

@@ -7,6 +7,8 @@ The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
 ## Precision 16, proposal omissions and loaded recovery
 
+The [five-rate recount](precision/README.md#creator-rates-and-service-examples) checks the same validator's block rate in the regional pairs, the two local p99 contrasts and three seven-member scheduling examples. Run `python -B precision/creator_rates.py` from this directory. This is an offline analysis of existing captures.
+
 A [local repeat](precision/repeat/README.md) preserves both sessions of the 24-network input-pressure test and the application callback measurements. Run `python -B precision/repeat/verify_local.py` from the repository root to recount both. This addition leaves the earlier protocol and regional records unchanged.
 
 The [current study](precision/README.md) shares one prior-period work bonus among the validators. We check the damage a dishonest issuer can cause without changing anyone's vote. The code uses native-round progression and signed relay evidence. Experiments use four, seven or sixteen equal voters on four validator hosts and a separate generator.

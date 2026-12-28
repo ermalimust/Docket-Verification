@@ -93,6 +93,8 @@ def main():
     run('recount.py')
     run('aggregate.py')
     run('rounding.py')
+    if not a.campaigns_only:
+        run('creator_rates.py')
     print('All selected checks passed.')
     if not a.build:print('Recorded summaries and raw observation recount only. Use --build for native signature and code replay.')
     if not a.jar:print('TLC not run. Provide --jar for model checking.')

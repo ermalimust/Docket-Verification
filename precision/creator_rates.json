@@ -1,0 +1,589 @@
+{
+  "creator_windows": {
+    "128": {
+      "windows": [
+        {
+          "Stock": {
+            "created": 23,
+            "blocks": 91,
+            "per_second": 0.71875,
+            "created_with_users": 23,
+            "median_bytes": 33766,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Work": {
+            "created": 30,
+            "blocks": 84,
+            "per_second": 0.9375,
+            "created_with_users": 30,
+            "median_bytes": 37594.5,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 22
+          }
+        },
+        {
+          "Work": {
+            "created": 29,
+            "blocks": 86,
+            "per_second": 0.90625,
+            "created_with_users": 29,
+            "median_bytes": 35772.0,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 21
+          },
+          "Stock": {
+            "created": 26,
+            "blocks": 102,
+            "per_second": 0.8125,
+            "created_with_users": 26,
+            "median_bytes": 30116.0,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          }
+        }
+      ],
+      "pooled": {
+        "Work": {
+          "created": 59,
+          "seconds": 64,
+          "per_second": 0.921875,
+          "created_with_users": 59,
+          "all_blocks": 170
+        },
+        "Stock": {
+          "created": 49,
+          "seconds": 64,
+          "per_second": 0.765625,
+          "created_with_users": 49,
+          "all_blocks": 193
+        }
+      },
+      "relative_percent": 20.408163,
+      "work_minus_stock": [
+        7,
+        3
+      ]
+    },
+    "256": {
+      "windows": [
+        {
+          "Stock": {
+            "created": 24,
+            "blocks": 97,
+            "per_second": 0.75,
+            "created_with_users": 24,
+            "median_bytes": 64421,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          },
+          "Work": {
+            "created": 31,
+            "blocks": 89,
+            "per_second": 0.96875,
+            "created_with_users": 31,
+            "median_bytes": 69352,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 21
+          }
+        },
+        {
+          "Work": {
+            "created": 32,
+            "blocks": 89,
+            "per_second": 1.0,
+            "created_with_users": 32,
+            "median_bytes": 67888,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 22
+          },
+          "Stock": {
+            "created": 24,
+            "blocks": 96,
+            "per_second": 0.75,
+            "created_with_users": 24,
+            "median_bytes": 60776.0,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          }
+        }
+      ],
+      "pooled": {
+        "Work": {
+          "created": 63,
+          "seconds": 64,
+          "per_second": 0.984375,
+          "created_with_users": 63,
+          "all_blocks": 178
+        },
+        "Stock": {
+          "created": 48,
+          "seconds": 64,
+          "per_second": 0.75,
+          "created_with_users": 48,
+          "all_blocks": 193
+        }
+      },
+      "relative_percent": 31.25,
+      "work_minus_stock": [
+        7,
+        8
+      ]
+    },
+    "512": {
+      "windows": [
+        {
+          "Stock": {
+            "created": 24,
+            "blocks": 95,
+            "per_second": 0.75,
+            "created_with_users": 24,
+            "median_bytes": 126476,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          },
+          "Validate": {
+            "created": 20,
+            "blocks": 81,
+            "per_second": 0.625,
+            "created_with_users": 20,
+            "median_bytes": 149252,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Work": {
+            "created": 29,
+            "blocks": 80,
+            "per_second": 0.90625,
+            "created_with_users": 29,
+            "median_bytes": 150377.0,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 23
+          },
+          "RR": {
+            "created": 20,
+            "blocks": 81,
+            "per_second": 0.625,
+            "created_with_users": 20,
+            "median_bytes": 151112,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          }
+        },
+        {
+          "RR": {
+            "created": 19,
+            "blocks": 75,
+            "per_second": 0.59375,
+            "created_with_users": 19,
+            "median_bytes": 158412,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Work": {
+            "created": 26,
+            "blocks": 78,
+            "per_second": 0.8125,
+            "created_with_users": 26,
+            "median_bytes": 153301.5,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 21
+          },
+          "Validate": {
+            "created": 22,
+            "blocks": 87,
+            "per_second": 0.6875,
+            "created_with_users": 22,
+            "median_bytes": 140403,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Stock": {
+            "created": 26,
+            "blocks": 102,
+            "per_second": 0.8125,
+            "created_with_users": 26,
+            "median_bytes": 117716.0,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          }
+        },
+        {
+          "RR": {
+            "created": 20,
+            "blocks": 80,
+            "per_second": 0.625,
+            "created_with_users": 20,
+            "median_bytes": 147827.0,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Stock": {
+            "created": 23,
+            "blocks": 93,
+            "per_second": 0.71875,
+            "created_with_users": 23,
+            "median_bytes": 128666,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Validate": {
+            "created": 21,
+            "blocks": 85,
+            "per_second": 0.65625,
+            "created_with_users": 21,
+            "median_bytes": 144779,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Work": {
+            "created": 28,
+            "blocks": 79,
+            "per_second": 0.875,
+            "created_with_users": 28,
+            "median_bytes": 149652,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 22
+          }
+        },
+        {
+          "Work": {
+            "created": 31,
+            "blocks": 85,
+            "per_second": 0.96875,
+            "created_with_users": 31,
+            "median_bytes": 142347,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 23
+          },
+          "Validate": {
+            "created": 23,
+            "blocks": 89,
+            "per_second": 0.71875,
+            "created_with_users": 23,
+            "median_bytes": 139031,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          },
+          "Stock": {
+            "created": 26,
+            "blocks": 103,
+            "per_second": 0.8125,
+            "created_with_users": 26,
+            "median_bytes": 120636,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          },
+          "RR": {
+            "created": 20,
+            "blocks": 80,
+            "per_second": 0.625,
+            "created_with_users": 20,
+            "median_bytes": 152572.0,
+            "full_periods_after_settlement": 3,
+            "created_in_those_periods": 15
+          }
+        }
+      ],
+      "pooled": {
+        "Work": {
+          "created": 114,
+          "seconds": 128,
+          "per_second": 0.890625,
+          "created_with_users": 114,
+          "all_blocks": 322
+        },
+        "Stock": {
+          "created": 99,
+          "seconds": 128,
+          "per_second": 0.7734375,
+          "created_with_users": 99,
+          "all_blocks": 393
+        },
+        "Validate": {
+          "created": 86,
+          "seconds": 128,
+          "per_second": 0.671875,
+          "created_with_users": 86,
+          "all_blocks": 342
+        },
+        "RR": {
+          "created": 79,
+          "seconds": 128,
+          "per_second": 0.6171875,
+          "created_with_users": 79,
+          "all_blocks": 316
+        }
+      },
+      "relative_percent": 15.151515,
+      "work_minus_stock": [
+        5,
+        0,
+        5,
+        5
+      ]
+    },
+    "768": {
+      "windows": [
+        {
+          "Work": {
+            "created": 25,
+            "blocks": 70,
+            "per_second": 0.78125,
+            "created_with_users": 25,
+            "median_bytes": 253675.5,
+            "full_periods_after_settlement": 2,
+            "created_in_those_periods": 15
+          },
+          "Stock": {
+            "created": 25,
+            "blocks": 98,
+            "per_second": 0.78125,
+            "created_with_users": 25,
+            "median_bytes": 183411.5,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          }
+        },
+        {
+          "Stock": {
+            "created": 25,
+            "blocks": 99,
+            "per_second": 0.78125,
+            "created_with_users": 25,
+            "median_bytes": 171647,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          },
+          "Work": {
+            "created": 25,
+            "blocks": 71,
+            "per_second": 0.78125,
+            "created_with_users": 24,
+            "median_bytes": 251852,
+            "full_periods_after_settlement": 2,
+            "created_in_those_periods": 15
+          }
+        }
+      ],
+      "pooled": {
+        "Work": {
+          "created": 50,
+          "seconds": 64,
+          "per_second": 0.78125,
+          "created_with_users": 49,
+          "all_blocks": 141
+        },
+        "Stock": {
+          "created": 50,
+          "seconds": 64,
+          "per_second": 0.78125,
+          "created_with_users": 50,
+          "all_blocks": 197
+        }
+      },
+      "relative_percent": 0.0,
+      "work_minus_stock": [
+        0,
+        0
+      ]
+    },
+    "1024": {
+      "windows": [
+        {
+          "Work": {
+            "created": 16,
+            "blocks": 46,
+            "per_second": 0.5,
+            "created_with_users": 15,
+            "median_bytes": 528522.0,
+            "full_periods_after_settlement": 1,
+            "created_in_those_periods": 8
+          },
+          "Stock": {
+            "created": 24,
+            "blocks": 96,
+            "per_second": 0.75,
+            "created_with_users": 23,
+            "median_bytes": 247656.0,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          }
+        },
+        {
+          "Stock": {
+            "created": 25,
+            "blocks": 98,
+            "per_second": 0.78125,
+            "created_with_users": 24,
+            "median_bytes": 239991.0,
+            "full_periods_after_settlement": 4,
+            "created_in_those_periods": 20
+          },
+          "Work": {
+            "created": 19,
+            "blocks": 55,
+            "per_second": 0.59375,
+            "created_with_users": 18,
+            "median_bytes": 440833,
+            "full_periods_after_settlement": 2,
+            "created_in_those_periods": 14
+          }
+        }
+      ],
+      "pooled": {
+        "Work": {
+          "created": 35,
+          "seconds": 64,
+          "per_second": 0.546875,
+          "created_with_users": 33,
+          "all_blocks": 101
+        },
+        "Stock": {
+          "created": 49,
+          "seconds": 64,
+          "per_second": 0.765625,
+          "created_with_users": 47,
+          "all_blocks": 194
+        }
+      },
+      "relative_percent": -28.571429,
+      "work_minus_stock": [
+        -8,
+        -6
+      ]
+    }
+  },
+  "local_1024": [
+    {
+      "group": 1,
+      "stock_us": 524568,
+      "validate_us": 878157,
+      "work_us": 1625129,
+      "gap_work_validate_us": 746972,
+      "gap_work_stock_us": 1100561,
+      "percent": 67.871931
+    },
+    {
+      "group": 2,
+      "stock_us": 512922,
+      "validate_us": 798788,
+      "work_us": 1272828,
+      "gap_work_validate_us": 474040,
+      "gap_work_stock_us": 759906,
+      "percent": 62.3814
+    }
+  ],
+  "examples": {
+    "pair_1_2_others_3_4_silent": {
+      "paths": [
+        "1",
+        "2",
+        "31",
+        "45",
+        "1",
+        "6",
+        "7",
+        "1",
+        "1",
+        "2",
+        "31",
+        "45",
+        "1",
+        "6",
+        "7",
+        "1",
+        "1",
+        "2",
+        "31",
+        "45"
+      ],
+      "blocks_by_first_two": 13,
+      "failures": 6,
+      "affected": 6,
+      "after_eight": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "silent_1_2_c3": {
+      "paths": [
+        "123",
+        "14",
+        "5",
+        "16",
+        "7",
+        "123",
+        "14",
+        "15",
+        "16",
+        "7",
+        "123",
+        "14",
+        "15",
+        "16",
+        "7",
+        "123",
+        "14",
+        "15",
+        "16",
+        "7"
+      ],
+      "blocks_by_first_two": 0,
+      "failures": 19,
+      "affected": 15,
+      "after_five": [
+        6,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "integer_bound": 22
+    },
+    "silent_1_2_c2": {
+      "paths": [
+        "123",
+        "4",
+        "15",
+        "6",
+        "7",
+        "123",
+        "14",
+        "15",
+        "6",
+        "7",
+        "123",
+        "14",
+        "15",
+        "6",
+        "7",
+        "123",
+        "14",
+        "15",
+        "6",
+        "7"
+      ],
+      "blocks_by_first_two": 0,
+      "failures": 15,
+      "affected": 11,
+      "after_five": [
+        6,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "integer_bound": 18
+    }
+  }
+}
