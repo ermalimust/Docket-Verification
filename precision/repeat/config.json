@@ -1,0 +1,111 @@
+{
+  "scope": "Redrawn locally with the two frozen template writers and unmodified config function. No original run TOML retained.",
+  "templates": [
+    {
+      "template": "native",
+      "member": 0,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "native",
+      "member": 1,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "native",
+      "member": 2,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "native",
+      "member": 3,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "regulator",
+      "member": 0,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "regulator",
+      "member": 1,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "regulator",
+      "member": 2,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    },
+    {
+      "template": "regulator",
+      "member": 3,
+      "adaptive_sync": false,
+      "state_sync": false,
+      "blocksync": "v0"
+    }
+  ],
+  "timeouts": {
+    "timeout_propose": "3s",
+    "timeout_propose_delta": "500ms",
+    "timeout_prevote": "1s",
+    "timeout_prevote_delta": "500ms",
+    "timeout_precommit": "1s",
+    "timeout_precommit_delta": "500ms",
+    "timeout_commit": "100ms",
+    "skip_timeout_commit": false
+  },
+  "upstream_defaults": [
+    {
+      "sha": "9c1e25a187456a6ffc9483dc314a3ab88f89b8f2",
+      "idx": 1174,
+      "default": "\t\tAdaptiveSync: false,",
+      "url": "https://github.com/cometbft/cometbft/blob/v0.39.0/config/config.go"
+    },
+    {
+      "sha": "9c1e25a187456a6ffc9483dc314a3ab88f89b8f2",
+      "idx": 1174,
+      "default": "\t\tAdaptiveSync: false,",
+      "url": "https://github.com/cometbft/cometbft/blob/v0.39.1/config/config.go"
+    },
+    {
+      "sha": "8bc4b198d2601aca1ef09832b269736f45e2a65b",
+      "idx": 1200,
+      "default": "\t\tAdaptiveSync: false,",
+      "url": "https://github.com/cometbft/cometbft/blob/v0.39.2/config/config.go"
+    },
+    {
+      "sha": "4740c6b388c350b5df5b1dfd25249e0b8c0100b7",
+      "idx": 1203,
+      "default": "\t\tAdaptiveSync: false,",
+      "url": "https://github.com/cometbft/cometbft/blob/v0.39.3/config/config.go"
+    },
+    {
+      "sha": "c917b5427a6b014550c074923b972c3aa921c138",
+      "idx": 1211,
+      "default": "\t\tAdaptiveSync: false,",
+      "url": "https://github.com/cometbft/cometbft/blob/v0.39.4/config/config.go"
+    }
+  ],
+  "matching_source_files": {
+    "node/node.go": "dc3f619bfdf46a5d5c27345d1171e4f3bbc2dca0",
+    "config/toml.go": "924402e38e97fc41e7381e3b0e332998506b115e",
+    "node/setup.go": "ba4f82d69802c3d4f49f87273a1f21c78c567d97",
+    "consensus/reactor.go": "d0973bb84f90e65a23dd82dcfdbaf441db6c85a5",
+    "config/config.go": "4740c6b388c350b5df5b1dfd25249e0b8c0100b7",
+    "blocksync/reactor.go": "9060b569b7292a67d1f3bc46e443744f20a29a39"
+  }
+}

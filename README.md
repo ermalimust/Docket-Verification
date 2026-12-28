@@ -7,6 +7,8 @@ The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
 ## Precision 16, proposal omissions and loaded recovery
 
+A [local repeat](precision/repeat/README.md) preserves both sessions of the 24-network input-pressure test and the application callback measurements. Run `python -B precision/repeat/verify_local.py` from the repository root to recount both. This addition leaves the earlier protocol and regional records unchanged.
+
 The [current study](precision/README.md) shares one prior-period work bonus among the validators. We check the damage a dishonest issuer can cause without changing anyone's vote. The code uses native-round progression and signed relay evidence. Experiments use four, seven or sixteen equal voters on four validator hosts and a separate generator.
 
 Start with `python -B precision/verify_all.py` in a complete checkout. The [build and replay guide](precision/README.md) explains the additional steps for signature replay and finite model checking. No cloud account is required for verification.

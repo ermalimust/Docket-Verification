@@ -1,5 +1,7 @@
 # Docket with resolution 16 and sustained proposal omissions
 
+The [second local session](repeat/README.md) reports both 24-network pressure sequences and both sets of 63 callback observations. It also includes checks of the sequential block-sync configuration, tie order, regional control comparisons and rounding. Run `python -B precision/repeat/verify_local.py` separately after the main verification. Regional records and the source patch are unchanged.
+
 The [implementation](period.patch) uses a common bonus of 3 baseline units, 16 integer ticks per unit and a 20-block period by default. A new period starts with zero priorities. Job keys remain spent. A false claim can affect the next period directly and can have longer effects through omissions or duplicate exclusion. This implementation uses equal votes and a fixed committee. The experiment certificates and synthetic inputs are for isolated tests.
 
 The [earlier period version](../period/README.md) uses resolution 1. The [historical regional version](../regional/README.md) uses cumulative balances and a separate timeout certificate. Old timing observations are never counted as trials of the new implementation.
