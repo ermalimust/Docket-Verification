@@ -29,6 +29,16 @@ def unpack(file, digest):
     return json.loads(gzip.decompress(raw))
 
 
+def block_rates(created, blocks, seconds):
+    """Count all blocks at ingress, including empty blocks, with the same time denominator."""
+    require(seconds > 0 and 0 <= created <= blocks and blocks > 0, 'invalid counts or duration')
+    share = Fr(created, blocks)
+    total = Fr(blocks, seconds)
+    require(share * total == Fr(created, seconds), 'creator rate identity')
+    return {'share_percent': round(float(100 * share), 6),
+            'total_per_second': float(total)}
+
+
 def regional(path):
     """Select the same highest address within each matched group at each load."""
     comparison = {'stock': 'Stock', 'rr': 'RR', 'app': 'Validate', 'work': 'Work'}
@@ -77,6 +87,7 @@ def regional(path):
             full = [g for g in groups.values() if len(g) == cfg['period']]
             cell['policies'][name] = {
                 'created': k, 'blocks': len(blocks), 'per_second': k / cfg['seconds'],
+                **block_rates(k, len(blocks), cfg['seconds']),
                 'created_with_users': sum(b['Author'] == favored and bool(b['Users']) for b in blocks),
                 'median_bytes': statistics.median(b['Bytes'] for b in blocks),
                 'full_periods_after_settlement': len(full),
@@ -95,10 +106,12 @@ def regional(path):
         for name in policies:
             runs = [s[name] for s in sets]
             k = sum(r['created'] for r in runs)
+            total_blocks = sum(r['blocks'] for r in runs)
             result['pooled'][name] = {
                 'created': k, 'seconds': 32 * n, 'per_second': k / (32 * n),
                 'created_with_users': sum(r['created_with_users'] for r in runs),
-                'all_blocks': sum(r['blocks'] for r in runs)
+                'all_blocks': total_blocks,
+                **block_rates(k, total_blocks, 32 * n)
             }
             if rate == 512 and name == 'Work':
                 require(sum(r['full_periods_after_settlement'] for r in runs) == 12 and
@@ -107,6 +120,9 @@ def regional(path):
         x = result['pooled']
         result['relative_percent'] = round(100 * (x['Work']['created'] / x['Stock']['created'] - 1), 6)
         result['work_minus_stock'] = [s['Work']['created'] - s['Stock']['created'] for s in sets]
+        if 'RR' in x:
+            result['work_minus_rr'] = [s['Work']['created'] - s['RR']['created'] for s in sets]
+            result['work_vs_rr_percent'] = round(float(100 * (Fr(x['Work']['created'], x['RR']['created']) - 1)), 6)
         summary[str(rate)] = result
     return summary
 
@@ -212,15 +228,21 @@ def main():
     if args.json:
         print(json.dumps(data, indent=2))
         return
-    print('Ingress windows | same-address blocks / all blocks, then blocks/s and pooled change')
+    print('Ingress windows | same-address blocks / all blocks by group, then pooled rates')
     for rate, group in data['creator_windows'].items():
         print(rate, 'requests/s')
         for name, pooled in group['pooled'].items():
             windows = ' '.join(str(v[name]['created']) + '/' + str(v[name]['blocks'])
                                for v in group['windows'])
-            print(f"  {name:8} {windows:24} {pooled['created']}/{pooled['seconds']} s"
-                  f" = {pooled['per_second']:.6f}/s, {pooled['created_with_users']} with user work")
+            print(f"  {name:8} {windows:24} {pooled['seconds']} s pooled | "
+                  f"share {pooled['created']}/{pooled['all_blocks']} = {pooled['share_percent']:.2f}% | "
+                  f"total {pooled['total_per_second']:.6f} blocks/s | "
+                  f"creator {pooled['per_second']:.6f} blocks/s "
+                  f"({pooled['created_with_users']} blocks with user work)")
         print(f"  Work vs Stock: {group['relative_percent']:+.2f}%")
+        if 'work_vs_rr_percent' in group:
+            print(f"  Work vs RR: {group['work_vs_rr_percent']:+.2f}%, "
+                  f"creator-count differences {group['work_minus_rr']}")
     print('Local repeat at 1024/s | (Work - Validate) / (Work - Stock), p99 in microseconds')
     for r in data['local_1024']:
         print(f"  group {r['group']}: {r['gap_work_validate_us']}/{r['gap_work_stock_us']}"

@@ -13,13 +13,17 @@ The [script](creator_rates.py) recomputes the [report](creator_rates.json) befor
 
 **Observed blocks per second.** For each matched group, the highest address receives three of the six positions in the signed input pattern. We track that address even in Stock, which treats the inputs as opaque. We use each block header's proposer at the first ingress read in the closed interval from 0 to 32,000,000 microseconds. All selected blocks decided in round zero. The count includes blocks without user records, initial equal weights and partial periods. The denominator is the sum of observation times per condition. This is a comparison of opportunities in fixed windows. A turn need not serve a pending task.
 
-| Offered/s | Groups | Same address under Work | Under Stock | Work blocks/s | Stock blocks/s |
-|---:|---:|---:|---:|---:|---:|
-| 128 | 2 | 59 | 49 | 0.922 | 0.766 |
-| 256 | 2 | 63 | 48 | 0.984 | 0.750 |
-| 512 | 4 | 114 | 99 | 0.891 | 0.773 |
-| 768 | 2 | 50 | 50 | 0.781 | 0.781 |
-| 1,024 | 2 | 35 | 49 | 0.547 | 0.766 |
+For each trial and pooled condition, `share_percent` is 100 times the beneficiary's block count divided by all blocks read, `total_per_second` is all blocks divided by elapsed seconds, and `per_second` is the beneficiary's count divided by the same seconds. Pool by summing counts and window durations first. Before rounding, the beneficiary's rate equals its share as a fraction times the total block rate.
+
+| Offered/s | Seconds per arm | Work count | Stock count | Work share | Stock share | Work total/s | Stock total/s | Work creator/s | Stock creator/s |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128 | 64 | 59/170 | 49/193 | 34.71% | 25.39% | 2.66 | 3.02 | 0.922 | 0.766 |
+| 256 | 64 | 63/178 | 48/193 | 35.39% | 24.87% | 2.78 | 3.02 | 0.984 | 0.750 |
+| 512 | 128 | 114/322 | 99/393 | 35.40% | 25.19% | 2.52 | 3.07 | 0.891 | 0.773 |
+| 768 | 64 | 50/141 | 50/197 | 35.46% | 25.38% | 2.20 | 3.08 | 0.781 | 0.781 |
+| 1,024 | 64 | 35/101 | 49/194 | 34.65% | 25.26% | 1.58 | 3.03 | 0.547 | 0.766 |
+
+Work and RR ran on the same modified engine at 512/s. The beneficiary created 114 versus 79 blocks (+44.30%), with differences of 9, 7, 8 and 11 in group order. RR was not tested in the regional 768/s and 1,024/s comparisons. Those pairs cannot isolate the scheduling contribution to the change in block rate.
 
 At 512/s there were three gains and one tie, for a pooled gain of 15.15%. The same address produced 89 of 240 Work blocks in the twelve complete periods after settlement. That subset has a different denominator. At 768/s both pairs tied at 25 blocks each. Counting only blocks with user records gives 49 versus 50 at 768/s and 33 versus 47 at 1,024/s. The tested rates cannot locate an exact crossover load.
 
