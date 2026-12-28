@@ -1,0 +1,122 @@
+[
+  {
+    "source": 1,
+    "destination": 2,
+    "region1": "Beijing",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 0.095,
+    "median_ms": 0.0985,
+    "max_ms": 0.146
+  },
+  {
+    "source": 1,
+    "destination": 3,
+    "region1": "Beijing",
+    "region2": "Shanghai",
+    "n": 32,
+    "min_ms": 22.698,
+    "median_ms": 24.754,
+    "max_ms": 24.827
+  },
+  {
+    "source": 1,
+    "destination": 4,
+    "region1": "Beijing",
+    "region2": "Shenzhen",
+    "n": 32,
+    "min_ms": 44.296,
+    "median_ms": 49.3395,
+    "max_ms": 49.416
+  },
+  {
+    "source": 2,
+    "destination": 1,
+    "region1": "Beijing",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 0.106,
+    "median_ms": 0.108,
+    "max_ms": 0.173
+  },
+  {
+    "source": 2,
+    "destination": 3,
+    "region1": "Beijing",
+    "region2": "Shanghai",
+    "n": 32,
+    "min_ms": 26.799,
+    "median_ms": 26.8205,
+    "max_ms": 26.878
+  },
+  {
+    "source": 2,
+    "destination": 4,
+    "region1": "Beijing",
+    "region2": "Shenzhen",
+    "n": 32,
+    "min_ms": 40.031,
+    "median_ms": 40.0735,
+    "max_ms": 40.144
+  },
+  {
+    "source": 3,
+    "destination": 1,
+    "region1": "Shanghai",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 24.737,
+    "median_ms": 26.758,
+    "max_ms": 26.799
+  },
+  {
+    "source": 3,
+    "destination": 2,
+    "region1": "Shanghai",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 24.364,
+    "median_ms": 26.4305,
+    "max_ms": 26.683
+  },
+  {
+    "source": 3,
+    "destination": 4,
+    "region1": "Shanghai",
+    "region2": "Shenzhen",
+    "n": 32,
+    "min_ms": 27.379,
+    "median_ms": 27.399,
+    "max_ms": 27.551
+  },
+  {
+    "source": 4,
+    "destination": 1,
+    "region1": "Shenzhen",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 47.47,
+    "median_ms": 48.7895,
+    "max_ms": 49.062
+  },
+  {
+    "source": 4,
+    "destination": 2,
+    "region1": "Shenzhen",
+    "region2": "Beijing",
+    "n": 32,
+    "min_ms": 48.886,
+    "median_ms": 48.959,
+    "max_ms": 49.13
+  },
+  {
+    "source": 4,
+    "destination": 3,
+    "region1": "Shenzhen",
+    "region2": "Shanghai",
+    "n": 32,
+    "min_ms": 31.682,
+    "median_ms": 31.7995,
+    "max_ms": 31.899
+  }
+]

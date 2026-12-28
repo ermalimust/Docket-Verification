@@ -1,0 +1,926 @@
+{
+  "attempted": 32,
+  "native": {
+    "runs": 32,
+    "blocks": 2504,
+    "commit_signatures": 9605
+  },
+  "by_rate": {
+    "768": {
+      "rr": {
+        "pooled": {
+          "planned": 196608,
+          "sent": 196608,
+          "unsent": 0,
+          "ack": 196608,
+          "ack_unseen": 0,
+          "observed": 196608,
+          "unseen": 0,
+          "deadline": 196608,
+          "miss": 0,
+          "reads": 192748,
+          "reads_by_34": 196608,
+          "total": 573,
+          "created": 145,
+          "created_with_users": 142,
+          "nonzero": 0,
+          "settled": 465,
+          "unequal": 0,
+          "complete_periods": 18,
+          "created_full": 90,
+          "seconds": 256,
+          "created_per_s": 0.56640625,
+          "total_per_s": 2.23828125,
+          "read_rate": 752.921875,
+          "share_pct": 25.30541,
+          "deadline_pct": 100.0
+        },
+        "per_run": {
+          "total": {
+            "median": 72.0,
+            "min": 68,
+            "max": 74,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created": {
+            "median": 18.0,
+            "min": 17,
+            "max": 19,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "read_rate": {
+            "median": 753.015625,
+            "min": 749.9375,
+            "max": 756.34375,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p50_ms": {
+            "median": 612.069,
+            "min": 582.685,
+            "max": 656.044,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p99_ms": {
+            "median": 966.2555,
+            "min": 869.68,
+            "max": 1057.971,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "scheduled_p99_ms": {
+            "median": 980.2955,
+            "min": 870.231,
+            "max": 1081.15,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "median_bytes": {
+            "median": 247266.0,
+            "min": 235703,
+            "max": 256597.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "users_per_block": {
+            "median": 334.965278,
+            "min": 324.472973,
+            "max": 352.911765,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "dispatch_lag_p99_ms": {
+            "median": 152.7155,
+            "min": 2.673,
+            "max": 201.448,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_per_s": {
+            "median": 0.5625,
+            "min": 0.53125,
+            "max": 0.59375,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "share_pct": {
+            "median": 25.176057,
+            "min": 24.657534,
+            "max": 26.027397,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_with_users": {
+            "median": 18.0,
+            "min": 17,
+            "max": 19,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "deadline_pct": {
+            "median": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "work": {
+        "pooled": {
+          "planned": 196608,
+          "sent": 196601,
+          "unsent": 7,
+          "ack": 196601,
+          "ack_unseen": 0,
+          "observed": 196601,
+          "unseen": 7,
+          "deadline": 196601,
+          "miss": 7,
+          "reads": 192582,
+          "reads_by_34": 196601,
+          "total": 557,
+          "created": 198,
+          "created_with_users": 194,
+          "nonzero": 0,
+          "settled": 450,
+          "unequal": 450,
+          "complete_periods": 16,
+          "created_full": 118,
+          "seconds": 256,
+          "created_per_s": 0.7734375,
+          "total_per_s": 2.17578125,
+          "read_rate": 752.2734375,
+          "share_pct": 35.547576,
+          "deadline_pct": 99.99644
+        },
+        "per_run": {
+          "total": {
+            "median": 70.0,
+            "min": 68,
+            "max": 72,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created": {
+            "median": 25.0,
+            "min": 24,
+            "max": 26,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "read_rate": {
+            "median": 752.75,
+            "min": 744.96875,
+            "max": 760.25,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p50_ms": {
+            "median": 629.187,
+            "min": 600.137,
+            "max": 643.356,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p99_ms": {
+            "median": 1018.9,
+            "min": 911.383,
+            "max": 1086.77,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "scheduled_p99_ms": {
+            "median": 1035.072,
+            "min": 938.711,
+            "max": 1151.115,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "median_bytes": {
+            "median": 254039.75,
+            "min": 250712.5,
+            "max": 263532.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "users_per_block": {
+            "median": 345.864286,
+            "min": 337.888889,
+            "max": 352.735294,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "dispatch_lag_p99_ms": {
+            "median": 183.038,
+            "min": 9.042,
+            "max": 204.059,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_per_s": {
+            "median": 0.78125,
+            "min": 0.75,
+            "max": 0.8125,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "share_pct": {
+            "median": 35.504202,
+            "min": 34.285714,
+            "max": 36.764706,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_with_users": {
+            "median": 24.0,
+            "min": 23,
+            "max": 25,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "deadline_pct": {
+            "median": 100.0,
+            "min": 99.971517,
+            "max": 100.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "complete": 8,
+      "work_minus_rr": {
+        "reads": {
+          "median": -31.5,
+          "min": -217,
+          "max": 151,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "read_rate": {
+          "median": -0.984375,
+          "min": -6.78125,
+          "max": 4.71875,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "reads_by_34": {
+          "median": 0.0,
+          "min": -7,
+          "max": 0,
+          "positive": 0,
+          "tie": 7,
+          "negative": 1
+        },
+        "p50_ms": {
+          "median": 9.227,
+          "min": -15.023,
+          "max": 45.904,
+          "positive": 5,
+          "tie": 0,
+          "negative": 3
+        },
+        "p99_ms": {
+          "median": 49.7665,
+          "min": -102.737,
+          "max": 197.306,
+          "positive": 7,
+          "tie": 0,
+          "negative": 1
+        },
+        "scheduled_p99_ms": {
+          "median": 60.4835,
+          "min": -119.874,
+          "max": 204.585,
+          "positive": 6,
+          "tie": 0,
+          "negative": 2
+        },
+        "total": {
+          "median": -2.0,
+          "min": -5,
+          "max": 0,
+          "positive": 0,
+          "tie": 3,
+          "negative": 5
+        },
+        "created": {
+          "median": 6.5,
+          "min": 6,
+          "max": 8,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "created_per_s": {
+          "median": 0.203125,
+          "min": 0.1875,
+          "max": 0.25,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "share_pct": {
+          "median": 9.990308,
+          "min": 8.571428,
+          "max": 12.107172,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "created_with_users": {
+          "median": 6.5,
+          "min": 5,
+          "max": 8,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "miss": {
+          "median": 0.0,
+          "min": 0,
+          "max": 7,
+          "positive": 1,
+          "tie": 7,
+          "negative": 0
+        },
+        "deadline_pct": {
+          "median": 0.0,
+          "min": -0.028483,
+          "max": 0.0,
+          "positive": 0,
+          "tie": 7,
+          "negative": 1
+        },
+        "median_bytes": {
+          "median": 7506.25,
+          "min": -1827.5,
+          "max": 23449.0,
+          "positive": 7,
+          "tie": 0,
+          "negative": 1
+        }
+      },
+      "by_first_policy": {
+        "rr": {
+          "p99_ms": {
+            "median": 33.4955,
+            "min": -102.737,
+            "max": 197.306,
+            "positive": 3,
+            "tie": 0,
+            "negative": 1
+          },
+          "read_rate": {
+            "median": -0.28125,
+            "min": -5.0625,
+            "max": 4.71875,
+            "positive": 2,
+            "tie": 0,
+            "negative": 2
+          },
+          "total": {
+            "median": -1.5,
+            "min": -5,
+            "max": 0,
+            "positive": 0,
+            "tie": 2,
+            "negative": 2
+          },
+          "created": {
+            "median": 7.0,
+            "min": 6,
+            "max": 7,
+            "positive": 4,
+            "tie": 0,
+            "negative": 0
+          }
+        },
+        "work": {
+          "p99_ms": {
+            "median": 49.7665,
+            "min": 7.102,
+            "max": 70.342,
+            "positive": 4,
+            "tie": 0,
+            "negative": 0
+          },
+          "read_rate": {
+            "median": -0.984375,
+            "min": -6.78125,
+            "max": 4.46875,
+            "positive": 2,
+            "tie": 0,
+            "negative": 2
+          },
+          "total": {
+            "median": -2.0,
+            "min": -4,
+            "max": 0,
+            "positive": 0,
+            "tie": 1,
+            "negative": 3
+          },
+          "created": {
+            "median": 6.0,
+            "min": 6,
+            "max": 8,
+            "positive": 4,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "relative_creator_gain_pct": 36.551724
+    },
+    "1024": {
+      "rr": {
+        "pooled": {
+          "planned": 262144,
+          "sent": 261969,
+          "unsent": 175,
+          "ack": 261969,
+          "ack_unseen": 0,
+          "observed": 261969,
+          "unseen": 175,
+          "deadline": 261969,
+          "miss": 175,
+          "reads": 253905,
+          "reads_by_34": 261969,
+          "total": 406,
+          "created": 104,
+          "created_with_users": 98,
+          "nonzero": 0,
+          "settled": 308,
+          "unequal": 0,
+          "complete_periods": 12,
+          "created_full": 60,
+          "seconds": 256,
+          "created_per_s": 0.40625,
+          "total_per_s": 1.5859375,
+          "read_rate": 991.81640625,
+          "share_pct": 25.615764,
+          "deadline_pct": 99.933243
+        },
+        "per_run": {
+          "total": {
+            "median": 50.5,
+            "min": 44,
+            "max": 59,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created": {
+            "median": 13.0,
+            "min": 11,
+            "max": 15,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "read_rate": {
+            "median": 992.765625,
+            "min": 973.5625,
+            "max": 1001.34375,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p50_ms": {
+            "median": 970.634,
+            "min": 808.393,
+            "max": 1092.899,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p99_ms": {
+            "median": 1541.9295,
+            "min": 1158.032,
+            "max": 1779.667,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "scheduled_p99_ms": {
+            "median": 1564.0345,
+            "min": 1166.163,
+            "max": 1828.294,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "median_bytes": {
+            "median": 473565.25,
+            "min": 406929.5,
+            "max": 533220.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "users_per_block": {
+            "median": 634.002955,
+            "min": 540.152542,
+            "max": 708.045455,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "dispatch_lag_p99_ms": {
+            "median": 153.0475,
+            "min": 129.776,
+            "max": 239.7,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_per_s": {
+            "median": 0.40625,
+            "min": 0.34375,
+            "max": 0.46875,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "share_pct": {
+            "median": 25.49323,
+            "min": 25.0,
+            "max": 26.666667,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_with_users": {
+            "median": 12.5,
+            "min": 10,
+            "max": 14,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "deadline_pct": {
+            "median": 100.0,
+            "min": 99.465942,
+            "max": 100.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "work": {
+        "pooled": {
+          "planned": 262144,
+          "sent": 262030,
+          "unsent": 114,
+          "ack": 262030,
+          "ack_unseen": 0,
+          "observed": 262030,
+          "unseen": 114,
+          "deadline": 262030,
+          "miss": 114,
+          "reads": 254234,
+          "reads_by_34": 262030,
+          "total": 389,
+          "created": 136,
+          "created_with_users": 132,
+          "nonzero": 0,
+          "settled": 284,
+          "unequal": 284,
+          "complete_periods": 8,
+          "created_full": 59,
+          "seconds": 256,
+          "created_per_s": 0.53125,
+          "total_per_s": 1.51953125,
+          "read_rate": 993.1015625,
+          "share_pct": 34.96144,
+          "deadline_pct": 99.956512
+        },
+        "per_run": {
+          "total": {
+            "median": 48.0,
+            "min": 45,
+            "max": 53,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created": {
+            "median": 17.0,
+            "min": 15,
+            "max": 19,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "read_rate": {
+            "median": 994.859375,
+            "min": 979.46875,
+            "max": 1003.90625,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p50_ms": {
+            "median": 993.9385,
+            "min": 889.134,
+            "max": 1057.254,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "p99_ms": {
+            "median": 1490.394,
+            "min": 1367.267,
+            "max": 1628.228,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "scheduled_p99_ms": {
+            "median": 1513.6295,
+            "min": 1416.642,
+            "max": 1649.314,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "median_bytes": {
+            "median": 499961.0,
+            "min": 435082.0,
+            "max": 527792,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "users_per_block": {
+            "median": 659.834129,
+            "min": 606.132075,
+            "max": 701.711111,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "dispatch_lag_p99_ms": {
+            "median": 166.291,
+            "min": 155.918,
+            "max": 198.802,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_per_s": {
+            "median": 0.53125,
+            "min": 0.46875,
+            "max": 0.59375,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "share_pct": {
+            "median": 34.368215,
+            "min": 33.333333,
+            "max": 36.734694,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "created_with_users": {
+            "median": 17.0,
+            "min": 14,
+            "max": 19,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          },
+          "deadline_pct": {
+            "median": 100.0,
+            "min": 99.755859,
+            "max": 100.0,
+            "positive": 8,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "complete": 8,
+      "work_minus_rr": {
+        "reads": {
+          "median": 86.0,
+          "min": -409,
+          "max": 741,
+          "positive": 5,
+          "tie": 0,
+          "negative": 3
+        },
+        "read_rate": {
+          "median": 2.6875,
+          "min": -12.78125,
+          "max": 23.15625,
+          "positive": 5,
+          "tie": 0,
+          "negative": 3
+        },
+        "reads_by_34": {
+          "median": 0.0,
+          "min": -34,
+          "max": 95,
+          "positive": 1,
+          "tie": 6,
+          "negative": 1
+        },
+        "p50_ms": {
+          "median": 19.3545,
+          "min": -203.765,
+          "max": 189.705,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "p99_ms": {
+          "median": -50.993,
+          "min": -412.4,
+          "max": 380.093,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "scheduled_p99_ms": {
+          "median": -48.4715,
+          "min": -411.652,
+          "max": 390.646,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "total": {
+          "median": -1.0,
+          "min": -10,
+          "max": 8,
+          "positive": 4,
+          "tie": 0,
+          "negative": 4
+        },
+        "created": {
+          "median": 4.0,
+          "min": 1,
+          "max": 8,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "created_per_s": {
+          "median": 0.125,
+          "min": 0.03125,
+          "max": 0.25,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "share_pct": {
+          "median": 9.062113,
+          "min": 7.375886,
+          "max": 11.538462,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "created_with_users": {
+          "median": 4.0,
+          "min": 1,
+          "max": 9,
+          "positive": 8,
+          "tie": 0,
+          "negative": 0
+        },
+        "miss": {
+          "median": 0.0,
+          "min": -95,
+          "max": 34,
+          "positive": 1,
+          "tie": 6,
+          "negative": 1
+        },
+        "deadline_pct": {
+          "median": 0.0,
+          "min": -0.10376,
+          "max": 0.289917,
+          "positive": 1,
+          "tie": 6,
+          "negative": 1
+        },
+        "median_bytes": {
+          "median": 24866.0,
+          "min": -98138.0,
+          "max": 91254,
+          "positive": 5,
+          "tie": 0,
+          "negative": 3
+        }
+      },
+      "by_first_policy": {
+        "rr": {
+          "p99_ms": {
+            "median": -217.234,
+            "min": -412.4,
+            "max": 281.344,
+            "positive": 1,
+            "tie": 0,
+            "negative": 3
+          },
+          "read_rate": {
+            "median": 2.921875,
+            "min": -11.46875,
+            "max": 23.15625,
+            "positive": 3,
+            "tie": 0,
+            "negative": 1
+          },
+          "total": {
+            "median": 2.0,
+            "min": -10,
+            "max": 8,
+            "positive": 3,
+            "tie": 0,
+            "negative": 1
+          },
+          "created": {
+            "median": 4.5,
+            "min": 3,
+            "max": 8,
+            "positive": 4,
+            "tie": 0,
+            "negative": 0
+          }
+        },
+        "work": {
+          "p99_ms": {
+            "median": 74.972,
+            "min": -115.025,
+            "max": 380.093,
+            "positive": 3,
+            "tie": 0,
+            "negative": 1
+          },
+          "read_rate": {
+            "median": -0.984375,
+            "min": -12.78125,
+            "max": 7.5,
+            "positive": 2,
+            "tie": 0,
+            "negative": 2
+          },
+          "total": {
+            "median": -5.0,
+            "min": -10,
+            "max": 1,
+            "positive": 1,
+            "tie": 0,
+            "negative": 3
+          },
+          "created": {
+            "median": 3.0,
+            "min": 1,
+            "max": 5,
+            "positive": 4,
+            "tie": 0,
+            "negative": 0
+          }
+        }
+      },
+      "relative_creator_gain_pct": 30.769231
+    }
+  }
+}

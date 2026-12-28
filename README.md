@@ -7,6 +7,10 @@ The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
 ## Precision 16, proposal omissions and loaded recovery
 
+A [separate three-region follow-up](precision/high_rr/README.md) compares Work
+and RR on the same integrated engine at 768 and 1,024 requests/s. Its observations
+are separate from the original 113/114. Run `python -B precision/high_rr/check_rr.py`.
+
 The [five-rate recount](precision/README.md#creator-rates-and-service-examples) checks the same validator's block rate in the regional pairs, the two local p99 contrasts and three seven-member scheduling examples. Run `python -B precision/creator_rates.py` from this directory. This is an offline analysis of existing captures.
 
 A [local repeat](precision/repeat/README.md) preserves both sessions of the 24-network input-pressure test and the application callback measurements. Run `python -B precision/repeat/verify_local.py` from the repository root to recount both. This addition leaves the earlier protocol and regional records unchanged.

@@ -84,7 +84,9 @@ def main():
             else:
                 checker='observer.py' if folder.name in ('localwal','logcheck') else 'verify.py'
                 run(checker,folder,b/name,'--compare',evidence)
-        if not a.only:run('queue_interruption.py',b)
+        if not a.only:
+            run('queue_interruption.py',b)
+            run('high_rr/replay_rr.py','--bins',b/name)
     for label in ('localwal','logcheck'):
         if (R/'data'/label).is_dir():run('observer.py',R/'data'/label)
     run('partial_check.py',*src)
@@ -95,6 +97,7 @@ def main():
     run('rounding.py')
     if not a.campaigns_only:
         run('creator_rates.py')
+        run('high_rr/check_rr.py')
     print('All selected checks passed.')
     if not a.build:print('Recorded summaries and raw observation recount only. Use --build for native signature and code replay.')
     if not a.jar:print('TLC not run. Provide --jar for model checking.')

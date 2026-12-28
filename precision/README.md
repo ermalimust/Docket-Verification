@@ -23,7 +23,7 @@ For each trial and pooled condition, `share_percent` is 100 times the beneficiar
 | 768 | 64 | 50/141 | 50/197 | 35.46% | 25.38% | 2.20 | 3.08 | 0.781 | 0.781 |
 | 1,024 | 64 | 35/101 | 49/194 | 34.65% | 25.26% | 1.58 | 3.03 | 0.547 | 0.766 |
 
-Work and RR ran on the same modified engine at 512/s. The beneficiary created 114 versus 79 blocks (+44.30%), with differences of 9, 7, 8 and 11 in group order. RR was not tested in the regional 768/s and 1,024/s comparisons. Those pairs cannot isolate the scheduling contribution to the change in block rate.
+Work and RR ran on the same modified engine at 512/s. The beneficiary created 114 versus 79 blocks (+44.30%), with differences of 9, 7, 8 and 11 in group order. The original 768/s and 1,024/s pairs compare Work with Stock. A [separate follow-up](high_rr/README.md) pairs Work with RR at these two offers on a new five-host allocation. The original samples, five-rate analysis and 113/114 count are unchanged. Run `python -B precision/high_rr/check_rr.py` for just the follow-up. The standard check includes it, and an unfiltered check with `--build` adds native replay of both batches.
 
 At 512/s there were three gains and one tie, for a pooled gain of 15.15%. The same address produced 89 of 240 Work blocks in the twelve complete periods after settlement. That subset has a different denominator. At 768/s both pairs tied at 25 blocks each. Counting only blocks with user records gives 49 versus 50 at 768/s and 33 versus 47 at 1,024/s. The tested rates cannot locate an exact crossover load.
 
