@@ -5,6 +5,19 @@ Do not add its numerator or denominator to the primary campaign (113 captured ou
 of 114 planned networks). The original five-rate Stock comparison is in
 [creator_rates.json](../creator_rates.json). There is no new Stock condition here.
 
+## Reproduce Table VI, Figure S1 and Table S13
+
+From the repository root, run Python 3.11 or newer. No cloud access or extra Python packages are required.
+
+~~~console
+python -B precision/reproduce.py --out docket-check
+~~~
+
+Open `docket-check/index.html` to inspect both tables and the paired plot.
+Use a new output directory. The [reproduction guide](../REPRODUCE.md)
+describes the CSV, TikZ, optional PDF and checks against the paper.
+The original deployment and additional Work–RR pairs are counted separately.
+
 ## Recount without a cloud account
 
 From the repository root, use Python 3.11 or later, without optimization.

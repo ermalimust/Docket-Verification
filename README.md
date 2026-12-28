@@ -5,6 +5,19 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
+## Reproduce Table VI, Figure S1 and Table S13
+
+From the repository root, run Python 3.11 or newer. No cloud access or extra Python packages are required.
+
+~~~console
+python -B precision/reproduce.py --out docket-check
+~~~
+
+Open `docket-check/index.html` to inspect both tables and the paired plot.
+Use a new output directory. The [reproduction guide](precision/REPRODUCE.md)
+describes the CSV, TikZ, optional PDF and checks against the paper.
+The original deployment and additional Work–RR pairs are counted separately.
+
 ## Precision 16, proposal omissions and loaded recovery
 
 A [separate three-region follow-up](precision/high_rr/README.md) compares Work

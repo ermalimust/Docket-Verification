@@ -98,6 +98,7 @@ def main():
     if not a.campaigns_only:
         run('creator_rates.py')
         run('high_rr/check_rr.py')
+        run('reproduce.py','--quiet')
     print('All selected checks passed.')
     if not a.build:print('Recorded summaries and raw observation recount only. Use --build for native signature and code replay.')
     if not a.jar:print('TLC not run. Provide --jar for model checking.')

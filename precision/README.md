@@ -1,5 +1,18 @@
 # Docket with resolution 16 and sustained proposal omissions
 
+## Reproduce Table VI, Figure S1 and Table S13
+
+From the repository root, run Python 3.11 or newer. No cloud access or extra Python packages are required.
+
+~~~console
+python -B precision/reproduce.py --out docket-check
+~~~
+
+Open `docket-check/index.html` to inspect both tables and the paired plot.
+Use a new output directory. The [reproduction guide](REPRODUCE.md)
+describes the CSV, TikZ, optional PDF and checks against the paper.
+The original deployment and additional Work–RR pairs are counted separately.
+
 ## Creator rates and service examples
 
 Run from the repository root with Python 3.11 or later. No network, keys, cloud instances or new timing trials are required.
