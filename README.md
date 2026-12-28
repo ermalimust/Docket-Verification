@@ -5,18 +5,23 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
-## Reproduce Table VI, Figure S1 and Table S13
+## Reproduce Figures 1–4 and S1 and Tables VI and S13
 
-From the repository root, run Python 3.11 or newer. No cloud access or extra Python packages are required.
+From the repository root, use Python 3.11+ and pdfLaTeX. For the **five print figures** alone, run
 
 ~~~console
-python -B precision/reproduce.py --out docket-check
+python -B precision/plots.py --out figures --pdf
 ~~~
 
-Open `docket-check/index.html` to inspect both tables and the paired plot.
-Use a new output directory. The [reproduction guide](precision/REPRODUCE.md)
-describes the CSV, TikZ, optional PDF and checks against the paper.
-The original deployment and additional Work–RR pairs are counted separately.
+Open `figures/Docket_Figures.pdf` for a one-page view. The same folder contains five individual vector PDFs, their LaTeX drivers and the editable TikZ in `fig/`.
+
+To **recount the captures** and generate the figures, tables and paired report together, run
+
+~~~console
+python -B precision/reproduce.py --out check --pdf
+~~~
+
+Use a new directory for each command. Without TeX, omit `--pdf` to export the same checked sources. The full command also writes `check/index.html` for the tables and the paired plot. The [reproduction guide](precision/REPRODUCE.md) lists the inputs, dependencies and checks. No cloud access or third-party Python packages are needed.
 
 ## Precision 16, proposal omissions and loaded recovery
 

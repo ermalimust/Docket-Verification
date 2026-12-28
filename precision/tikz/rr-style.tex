@@ -1,0 +1,11 @@
+% Keep the 16 published pairs and the checked TikZ source byte-for-byte.
+% Apply the print face only in this figure.
+\begingroup
+\renewcommand{\sfdefault}{cmr}%
+\renewcommand{\footnotesize}{\fontsize{9}{10.6}\selectfont}%
+% Only the two rate dividers have a 0.45 pt stroke. Leave room for the
+% wider "1,024 requests/s" label without changing any value or position.
+\tikzset{line width/.append code={\ifdim#1=.45pt\relax\pgfsetshortenstart{14pt}\fi}}%
+% Centre the taller headings in the original float footprint.
+\leavevmode\vbox to 278.04695pt{\vss\hbox{\input{fig/rrpairs.tex}}\vss}%
+\endgroup%

@@ -1,4 +1,4 @@
-"""Recreate Table VI, Fig. S1 and Table S13 offline using Python 3.11+.
+"""Recreate Figs. 1-4 and S1 and Tables VI and S13 offline with Python 3.11+.
 
 Run from the repository root: python -B precision/reproduce.py --out ../docket-check
 Omit --out for a read-only check. Add --pdf for optional typesetting.
@@ -8,17 +8,16 @@ import argparse
 import csv
 import io
 import json
-import shutil
-import subprocess
-import sys
-import tempfile
 from decimal import ROUND_HALF_UP, Decimal
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
+import recount as observations
 from high_rr import check_rr, plot_pairs, sensitivity
 from high_rr.paper_preview import preview, svg, tex_document
+
+import plots
 
 ROOT = Path(__file__).resolve().parent
 # Hashes of the two tabular environments with a final LF and the TikZ source.
@@ -216,47 +215,19 @@ def recount():
     return outputs(sensitivity.report(ROOT), runs, pairs)
 
 
-def typeset(files, engine):
-    with tempfile.TemporaryDirectory(prefix="docket-tex-") as tmp:
-        work = Path(tmp)
-        for name, value in files.items():
-            if name.endswith(".tex"):
-                (work / name).write_bytes(value.encode())
-        job = subprocess.run(
-            [
-                engine,
-                "-no-shell-escape",
-                "-halt-on-error",
-                "-file-line-error",
-                "-interaction=nonstopmode",
-                "results.tex",
-            ],
-            cwd=work,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-        )
-        log = job.stdout.decode("utf8", "replace")
-        if job.returncode or "Overfull" in log or "Missing character:" in log:
-            raise RuntimeError("Check pdfLaTeX, geometry, TikZ and booktabs.\n" + log[-2100:])
-        return (work / "results.pdf").read_bytes()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, help="new directory outside precision/ for the report")
-    parser.add_argument("--pdf", action="store_true", help="also typeset results.pdf with pdfLaTeX")
     parser.add_argument("--quiet", action="store_true", help="omit printed rows")
-    args = parser.parse_args()
-    if sys.version_info < (3, 11) or sys.flags.optimize:
-        parser.error("Use Python 3.11 or newer without -O.")
-    if args.out:
-        args.out = args.out.resolve()
-        if args.out.exists() or args.out.is_relative_to(ROOT):
-            parser.error("Choose a new directory outside precision/. No files will be overwritten.")
-    if args.pdf and (not args.out or not shutil.which("pdflatex")):
-        parser.error("--pdf needs --out and pdfLaTeX on PATH.")
+    args = plots.options(parser)
+    print("Checking figure data against the original observations...", flush=True)
+    tables = observations.all_tables()
+    for name in ("attempts", "windows"):
+        original = (ROOT / "tables" / (name + ".csv")).read_bytes()
+        require(observations.csvdata(tables[name]) == original, "recount mismatch: " + name)
+    drawings = plots.sources()
     print("Recounting the original and additional deployments separately...", flush=True)
     files, vi, s13 = recount()
+    require(files["figure_S1.tex"].encode() == drawings["fig/rrpairs.tex"], "Fig. S1 mismatch")
     if not args.quiet:
         for title, rows in [
             ("Table VI   Baseline Offer/s Pairs Work Base Wins Delta-p99(ms)", vi),
@@ -269,14 +240,16 @@ def main():
             for row in rows:
                 print("  ".join(row))
     print("Matched Table VI (10 rows), Fig. S1 (16 pairs) and Table S13 (16 rows).")
+    if args.pdf:
+        files["index.html"] = files["index.html"].replace(
+            "</nav>",
+            '<a href="Docket_Figures.pdf">Five figures (PDF)</a>'
+            '<a href="results.pdf">Paired results (PDF)</a></nav>',
+            1,
+        )
+    result = {name: body.encode() for name, body in files.items()}
+    plots.export(args, result | drawings, (*plots.STEMS, "results"))
     if args.out:
-        result = {name: body.encode() for name, body in files.items()}
-        if args.pdf:
-            result["results.pdf"] = typeset(files, shutil.which("pdflatex"))
-        args.out.mkdir(parents=True, exist_ok=False)
-        for name, content in result.items():
-            with (args.out / name).open("xb") as stream:
-                stream.write(content)
         print("Open", args.out / "index.html")
 
 

@@ -96,7 +96,7 @@ thead{background:white;color:black}th,td{padding:3pt}svg{max-height:75vh;min-wid
 <header><small>DOCKET &nbsp; / &nbsp; OFFLINE REPRODUCTION</small>
 <h1>Block opportunities and request delay</h1>
 <nav><a href="#vi">Table VI</a><a href="#s1">Figure S1</a><a href="#s13">Table S13</a>
-<a href="sensitivity.json">Full counts</a></nav></header>
+<a href="sensitivity.json">Full counts</a><a href="Docket_Figures.tex">All five figures (TeX)</a></nav></header>
 <section id="vi"><h2>Table VI &nbsp; Blocks created by the favored member</h2>
 <p>Each run contributes 32 seconds, including empty blocks. A win requires more blocks
 under Work. The last column is the median of within-pair differences in p99.
@@ -148,7 +148,7 @@ The last two rows are separate from the primary deployment.
 {\large\bfseries Figure S1\quad Work minus RR on the same engine}\par
 Each row is a matched pair in Table S13. Symbols indicate which policy ran first.
 Positive delay differences mean higher p99 under Work.
-\begin{center}\input{figure_S1.tex}\end{center}
+\begin{center}\input{fig/rr-style.tex}\end{center}
 \newpage
 {\large\bfseries Table S13\quad The 16 additional high-load pairs}\par\medskip
 Each row compares two 32 s runs. Reads are counted during injection.

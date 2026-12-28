@@ -1,0 +1,33 @@
+% Fig. 1. Positions in TeX points at a single IEEE column.
+\begingroup
+\fontencoding{OT1}\fontfamily{cmr}\fontseries{m}\fontshape{n}\fontsize{9}{10.6}\selectfont
+\definecolor{DocketBlue}{RGB}{0,98,164}%
+\definecolor{DocketLink}{RGB}{47,64,79}%
+\begin{tikzpicture}[
+  x=1pt,y=1pt,node distance=18pt,
+  every node/.style={text=black,inner sep=0pt,outer sep=0pt},
+  auditstep/.style={draw=DocketBlue,line width=.65pt,rounded corners=1.25pt,
+    text width=112pt,minimum height=28pt,align=center},
+  flow/.style={-{Latex[length=4.5pt,width=3.6pt]},line width=.73pt,draw=DocketLink}]
+  \path[use as bounding box] (0,0) rectangle (244,86.21222);
+  \node[auditstep,anchor=north west] (audit) at (1,85.6)
+    {{\fontseries{bx}\selectfont Signed audit}\\Eight units for $v_1$};
+  \node[auditstep,right=of audit,fill=DocketBlue!4] (commit)
+    {{\fontseries{bx}\selectfont Commit at height \boldmath$h$}\\Three members approve};
+  \draw[flow] ([xshift=2pt]audit.east) -- ([xshift=-2pt]commit.west);
+  \node[anchor=west] at (1.5,46) {$b=1,\ c=3,\ \rho=16$};
+  \node at (119,46) {{\fontseries{bx}\selectfont This period}};
+  \node at (207,46) {{\fontseries{bx}\selectfont Next period}};
+  \draw[DocketLink,line width=.43pt] (1,38.7) -- (243,38.7);
+  \node[anchor=west] at (1.5,28.5) {Proposal weights};
+  \node at (119,28.5) {$(16,16,16,16)$};
+  \node[fill=DocketBlue!7,text=DocketBlue,minimum width=71pt,minimum height=14.5pt]
+    at (207,28.5) {$(\mathbf{64},16,16,16)$};
+  \draw[flow,draw=DocketBlue] (153,28.5) -- (168.5,28.5);
+  \node[anchor=west] at (1.5,10) {Voting powers};
+  \node at (119,10) {$(1,1,1,1)$};
+  \node at (207,10) {$(1,1,1,1)$};
+  \node at (161,10) {$=$};
+  \draw[DocketLink,line width=.48pt] (1,.4) -- (243,.4);
+\end{tikzpicture}%
+\endgroup%

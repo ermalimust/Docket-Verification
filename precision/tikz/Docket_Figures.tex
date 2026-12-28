@@ -1,0 +1,45 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=579pt,paperheight=640pt,left=25pt,right=25pt,top=22pt,bottom=20pt,noheadfoot]{geometry}
+\usepackage{amsmath,amssymb,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{ProofBlue}{RGB}{0,95,153}
+\definecolor{ProofGrey}{RGB}{55,71,84}
+\definecolor{ProofLine}{RGB}{168,190,203}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Docket - Figures 1-4 and S1) /Subject (Single-column vector figures)}
+\newcommand{\ProofHead}[3]{%
+  \hbox to 252pt{{\fontsize{10}{12}\selectfont\bfseries\color{ProofBlue}Fig.~#1}%
+  \hskip 7pt{\fontsize{10}{12}\selectfont\bfseries #2}\hfil
+  {\footnotesize\color{ProofGrey}p.~#3}}%
+  \vskip4pt{\color{ProofLine}\hrule height.45pt width252pt}\vskip9pt}
+\newcommand{\ProofGraph}[1]{\hbox to 252pt{\hss\input{fig/#1.tex}\unskip\hss}}
+\begin{document}
+\hbox to \textwidth{{\fontsize{21}{23}\selectfont\bfseries Docket}\hfill
+{\color{ProofGrey}\large Figures at publication size}}
+\vskip18pt
+\nointerlineskip
+\hbox to \textwidth{%
+  \vtop to 532pt{\hsize=252pt\linewidth=252pt\columnwidth=252pt
+    \ProofHead{1}{Work and voting power}{1}
+    \ProofGraph{example}
+    \vfil
+    \ProofHead{2}{Paired comparisons with Stock}{8}
+    \ProofGraph{capacity}
+    \vfil
+    \ProofHead{3}{Backlog and delay over time}{9}
+    \ProofGraph{load}
+  }\hfill
+  \vtop to 532pt{\hsize=252pt\linewidth=252pt\columnwidth=252pt
+    \ProofHead{4}{Recovery under load}{9}
+    \ProofGraph{recovery}
+    \vfil
+    \ProofHead{S1}{Work versus round robin}{13}
+    \ProofGraph{rr-style}
+    \vskip4pt
+  }%
+}
+\end{document}

@@ -1,17 +1,22 @@
 # Docket with resolution 16 and sustained proposal omissions
 
-## Reproduce Table VI, Figure S1 and Table S13
+## Reproduce Figures 1–4 and S1 and Tables VI and S13
 
-From the repository root, run Python 3.11 or newer. No cloud access or extra Python packages are required.
+From the repository root, use Python 3.11+ and pdfLaTeX. For the **five print figures** alone, run
 
 ~~~console
-python -B precision/reproduce.py --out docket-check
+python -B precision/plots.py --out figures --pdf
 ~~~
 
-Open `docket-check/index.html` to inspect both tables and the paired plot.
-Use a new output directory. The [reproduction guide](REPRODUCE.md)
-describes the CSV, TikZ, optional PDF and checks against the paper.
-The original deployment and additional Work–RR pairs are counted separately.
+Open `figures/Docket_Figures.pdf` for a one-page view. The same folder contains five individual vector PDFs, their LaTeX drivers and the editable TikZ in `fig/`.
+
+To **recount the captures** and generate the figures, tables and paired report together, run
+
+~~~console
+python -B precision/reproduce.py --out check --pdf
+~~~
+
+Use a new directory for each command. Without TeX, omit `--pdf` to export the same checked sources. The full command also writes `check/index.html` for the tables and the paired plot. The [reproduction guide](REPRODUCE.md) lists the inputs, dependencies and checks. No cloud access or third-party Python packages are needed.
 
 ## Creator rates and service examples
 
@@ -134,9 +139,6 @@ process groups share four physical validator hosts. Only the separate
 the [additional local pressure plan](pressure-plan.md) for the longer
 range of local offered rates.
 
-Use `python -B precision/figures.py NEW_DIRECTORY` from the root to produce
-the empirical plots after verification. This optional step requires
-Matplotlib and NumPy. The plotting program reads the stored tables and
-uses a new destination for editable SVG, vector PDF and raster previews.
-The article's motivating diagram is part of the manuscript source.
-
+For the paper's five figures, use [the TikZ workflow](REPRODUCE.md) above.
+The earlier `precision/figures.py` command remains available for alternative
+statistical plots in SVG, PDF and PNG. That separate tool uses Matplotlib and NumPy.

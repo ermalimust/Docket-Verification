@@ -1,0 +1,32 @@
+% Local print styles for Figs. 2--4. Input inside a group.
+% Labels use Computer Modern at their final size in a 252 pt IEEE column.
+\fontencoding{OT1}\fontfamily{cmr}\fontseries{m}\fontshape{n}\fontsize{9}{10.6}\selectfont
+\definecolor{Dblue}{RGB}{0,103,178}%
+\definecolor{Dorange}{RGB}{191,61,22}%
+\definecolor{Dsea}{RGB}{0,111,105}%
+\definecolor{Dplum}{RGB}{108,60,146}%
+\definecolor{Docre}{RGB}{144,86,0}%
+\definecolor{Dgrid}{RGB}{204,211,216}%
+\definecolor{Dlink}{RGB}{90,104,116}%
+\tikzset{
+  Dplot/.style={x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
+    every node/.style={text=black},line join=round},
+  Dtitle/.style={font=\fontsize{9}{10.6}\fontseries{bx}\selectfont},
+  Dtick/.style={font=\fontsize{8}{9.5}\selectfont},
+  Dlegend/.style={font=\fontsize{8}{9.5}\selectfont},
+  Daxis/.style={draw=black,line width=.52pt,line join=miter},
+  Dtickline/.style={draw=black,line width=.42pt},
+  Dguide/.style={draw=Dgrid,line width=.36pt},
+  Dref/.style={draw=black!80,line width=.58pt,dash pattern=on 2.1pt off 1.8pt}
+}%
+\newcommand{\Ddia}[3]{\fill[#3] (#1,#2) ++(0,2.14) -- ++(2.14,-2.14)
+  -- ++(-2.14,-2.14) -- ++(-2.14,2.14) -- cycle;}%
+\newcommand{\Dstock}[2]{\draw[Dblue,fill=white,line width=.82pt]
+  (#1,#2) circle[radius=1.54pt];}%
+\newcommand{\Dwork}[2]{\path[draw=Dorange,fill=Dorange,line width=.35pt]
+  (#1,#2) ++(0,2.02) -- ++(1.95,-3.55) -- ++(-3.90,0) -- cycle;}%
+\newcommand{\Dxtick}[4]{%
+  \draw[Dtickline] (#1,#2) -- ++(0,2.45) (#1,#3) -- ++(0,-2.45);
+  \node[Dtick,anchor=base] at (#1,#2-9.6) {$#4$};}%
+\newcommand{\Dframe}[4]{\draw[Daxis] (#1,#2) rectangle (#3,#4);}%
+\endinput
