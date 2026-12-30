@@ -157,3 +157,7 @@ range of local offered rates.
 For the paper's five figures, use [the TikZ workflow](REPRODUCE.md) above.
 The earlier `precision/figures.py` command remains available for alternative
 statistical plots in SVG, PDF and PNG. That separate tool uses Matplotlib and NumPy.
+
+## Time to serve private queues
+
+[Recount the separate three-region study](private_queue/README.md) with `python -B precision/private_queue/check.py` from the repository root. Twelve matched triples compare Work, native CometBFT and round robin. The script uses one observer per network and keeps the three peers together within each comparison.

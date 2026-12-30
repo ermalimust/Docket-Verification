@@ -100,6 +100,7 @@ def main():
         run('high_rr/check_rr.py')
         run('carousel/report.py')
         run('carousel/rows.py')
+        run('private_queue/check.py',*(['--build',a.build.resolve()] if a.build else []))
         run('reproduce.py','--quiet')
     print('All selected checks passed.')
     if not a.build:print('Recorded summaries and raw observation recount only. Use --build for native signature and code replay.')

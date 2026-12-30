@@ -190,3 +190,7 @@ for initial proposer selection, certified rotation, recovery, and
 the subsequent period-settlement revision.
 Consult [the frozen build inputs](code/comet/source.json) and each patch for
 the exact relationship to that version.
+
+## Time to serve private queues
+
+[Recount the separate three-region study](precision/private_queue/README.md) with `python -B precision/private_queue/check.py` from the repository root. Twelve matched triples compare Work, native CometBFT and round robin. The script uses one observer per network and keeps the three peers together within each comparison.
