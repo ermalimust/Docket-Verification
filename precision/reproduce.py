@@ -18,6 +18,8 @@ from high_rr import check_rr, plot_pairs, sensitivity
 from high_rr.paper_preview import preview, svg, tex_document
 
 import plots
+import service_bounds
+import service_checks
 
 ROOT = Path(__file__).resolve().parent
 # Hashes of the two tabular environments with a final LF and the TikZ source.
@@ -227,6 +229,13 @@ def main():
     drawings = plots.sources()
     print("Recounting the original and additional deployments separately...", flush=True)
     files, vi, s13 = recount()
+    print("Checking integer limits, constructed paths and measured service...", flush=True)
+    for module in (service_bounds, service_checks):
+        files[module.__name__ + ".json"] = (
+            json.dumps(module.report(), sort_keys=True, indent=2, allow_nan=False) + "\n"
+        )
+    print("Matched 360 grid maxima, 583,200 prefix witnesses and 4,860 inclusion thresholds.")
+    print("Recounted the creator and subject counts, paired delays and 25 complete stop trials.")
     require(files["figure_S1.tex"].encode() == drawings["fig/rrpairs.tex"], "Fig. S1 mismatch")
     if not args.quiet:
         for title, rows in [

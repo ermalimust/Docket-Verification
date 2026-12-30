@@ -23,6 +23,10 @@ python -B precision/reproduce.py --out check --pdf
 
 Use a new directory for each command. Without TeX, omit `--pdf` to export the same checked sources. The full command also writes `check/index.html` for the tables and the paired plot. The [reproduction guide](precision/REPRODUCE.md) lists the inputs, dependencies and checks. No cloud access or third-party Python packages are needed.
 
+## Integer bounds and service comparisons
+
+Run `python -B precision/reproduce.py --out check` with Python 3.11+ in the repository root. Open [the verification guide](precision/REPRODUCE.md#integer-bounds-and-service-comparisons) for the exact block limit, the cost of silence, inclusion deadlines and the comparison with a fixed allocation. The two extra JSON reports separate count-only calculations from network measurements.
+
 ## Precision 16, proposal omissions and loaded recovery
 
 A [separate three-region follow-up](precision/high_rr/README.md) compares Work

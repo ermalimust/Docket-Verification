@@ -641,7 +641,7 @@
         -1,
         -1
       ],
-      "integer_bound": 22
+      "integer_bound": 19
     },
     "silent_1_2_c2": {
       "paths": [
@@ -678,7 +678,7 @@
         -1,
         -1
       ],
-      "integer_bound": 18
+      "integer_bound": 15
     }
   }
 }

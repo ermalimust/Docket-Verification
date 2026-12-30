@@ -18,6 +18,10 @@ python -B precision/reproduce.py --out check --pdf
 
 Use a new directory for each command. Without TeX, omit `--pdf` to export the same checked sources. The full command also writes `check/index.html` for the tables and the paired plot. The [reproduction guide](REPRODUCE.md) lists the inputs, dependencies and checks. No cloud access or third-party Python packages are needed.
 
+## Integer limits and service comparisons
+
+The [verification guide](REPRODUCE.md#integer-bounds-and-service-comparisons) explains the exact bound for committed blocks and the two new JSON reports produced by `reproduce.py`. Run the [integer checks](service_bounds.py) or the [observation recount](service_checks.py) on their own with Python 3.11+. Both work offline.
+
 ## Creator rates and service examples
 
 Run from the repository root with Python 3.11 or later. No network, keys, cloud instances or new timing trials are required.

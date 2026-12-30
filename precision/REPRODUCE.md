@@ -1,6 +1,6 @@
 # Reproduce the five Docket figures and Tables VI and S13
 
-Use the release linked in the paper. Run these commands from the repository root with Python 3.11 or newer in ordinary mode. The programs read local files using the standard library. The optional PDF step uses pdfLaTeX with TikZ/PGF, standalone, geometry, amsmath, amssymb and xcolor. The paired report also needs booktabs. No fonts or files from the authors' machines are required.
+Download the full repository at the cited commit. Keep `precision/` and `regional/` together. Run these commands from the repository root with Python 3.11 or newer in ordinary mode. The programs read local files using the standard library. The optional PDF step uses pdfLaTeX with TikZ/PGF, standalone, geometry, amsmath, amssymb and xcolor. The paired report also needs booktabs. No fonts or files from the authors' machines are required.
 
 ## Figures only
 
@@ -42,6 +42,39 @@ Use a new output directory outside `precision/` each time. Omit `--pdf` from eit
 | `figure_S1.tex`, `figure_S1.svg` | The inner TikZ drawing and an SVG preview from the same points. Use the standalone FigS1 driver for the typeset version. |
 | `results.tex` | A two-page report with the two tables and the print version of Figure S1. The optional `--pdf` switch also creates `results.pdf`. |
 | `sensitivity.json` | Run counts, matched differences and checks with other windows, block filters and request sets. |
+
+## Integer bounds and service comparisons
+
+The main command writes `service_bounds.json` and `service_checks.json` with `--out`. To print the same reports separately, run from the repository root
+
+~~~console
+python -B precision/service_bounds.py
+python -B precision/service_checks.py
+~~~
+
+### Bounds
+
+[The integer checker](service_bounds.py) starts a period with zero priorities. The final member of each list creates the block. The other entries count failed charges. A relay adds nothing to this path.
+
+For disjoint groups of sizes `k` and `ell`, write `d` for an upper limit on the **second group's turns**. Put `v = 1 + d // ell`. The first group has at most
+
+~~~text
+R(d) = k*v + c*(d + (n - ell)*v) // (n*b)
+~~~
+
+For `B` commits and an allowance of `d` **failures** by the second group, `maximum` finds the largest integer `z` from 0 through `B` satisfying `z <= R(B-z+d)`. This maximum ranges over tie positions, allowed allocations and failure paths. Its witness gives the first member the entire bonus. When every outsider succeeds, dropping the last successful turn gives at most `min(k*B, R(B-1))` failures by the first group with `ell=n-k`. With seven members and two silent, the first 20 blocks attain eight failures under equal weights, 15 at budget two and 19 at budget three. The budget-two case is an offline replay.
+
+* `exhaustive` uses turn counts to select among eligible members. It merges identical count and block vectors at each height. It enumerates all four-member integer bonus profiles at baseline one and budgets one through three, rounds 0–4, one to four commits, every disjoint nonempty group pair and failure allowances 0–4. All 360 grid maxima agree with the formula.
+* `constructions` independently increments priorities and debits winners. It checks 583,200 prefix maxima and 4,860 first-inclusion thresholds over the parameter grid in `witness_grid`. The latter takes the first group to be the complement of the second. Every successful creator in the second group includes a continuously eligible request seen before the reset.
+* [The longer prefix check](math/period_check.py) is also part of `verify_all.py`. It checks the relative limit for every ordered pair of disjoint nonempty groups over 2,052,972 charged prefixes, including positions within a height.
+
+### Observations and count-only replays
+
+[The service counter](service_checks.py) reads the released input lists and timestamped observations. The four cases under `analytical` change the identity of the worker receiving three of six two-unit jobs. The same proposer and signer identities can precede all four allocations. Fixed random choices and those identities alone give one output, while the job assignments give each designated worker seven blocks in its case.
+
+* `comparisons.initial_512` separates blocks made by the beneficiary from shared requests naming that member. The latter count uses the first 32 seconds at ingress. `encoded_bytes` partitions each serialized input in 14 fixture lists, including the signature field.
+* `comparisons.high` reports the additional eight pairs at each high load. Times are microseconds. Batch medians and the range of leave-one-pair-out medians use per-network p99 differences. Heights 21–40 use reconstructed credits for Work. Fixing weights at `[24,24,24,40]` for the known beneficiary gives 56 of 160 blocks at each rate. The measured counts are 59 under Work and 40 under RR. Permuting the four tie positions and replaying fixed weights yield counts only. These calculations add no timed trials.
+* `primary_stops` counts 25 complete primary stop trials. It separates reads through follow-up from scheduled requests meeting two seconds, and counts positive acknowledgments still unread at the cutoff. The separate diagnostic and the incomplete joint attempt are outside these totals.
 
 ## How to check a number
 

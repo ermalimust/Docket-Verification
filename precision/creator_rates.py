@@ -204,8 +204,12 @@ def examples(path):
         require(independent[:2] == (failed, obs['affected']) and
                 obs['failures'] == failed, 'omissions')
         obs['after_five'] = states[4]
-        obs['integer_bound'] = int(Fr((2 + c) * 20, 5) + 2 * (1 + Fr(c, 7)))
-        require(obs['integer_bound'] == {3: 22, 2: 18}[c], 'silence bound')
+        # Remove the final successful charge. The other five members
+        # together have at most 19 charges in this truncated prefix.
+        d = len(obs['paths']) - 1
+        v = 1 + d // 5
+        obs['integer_bound'] = min(2 * len(obs['paths']), 2 * v + c * (d + 2 * v) // 7)
+        require(obs['integer_bound'] == failed, 'tight silence bound')
         result['silent_1_2_c' + str(c)] = obs
     return result
 

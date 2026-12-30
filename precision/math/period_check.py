@@ -95,6 +95,14 @@ def exhaustive(n, b, c, credits):
             sets.append((K, H, n * h * b, n * (k * b + c),
                          h * (n * k * b + (n - h) * c)))
     check(len(sets) == 3**n - 2 * 2**n + 1, "missing set pair")
+    # For these three heights at most 6n charges are possible. Only set sizes
+    # and counts enter the relative bound. Cache all integer limits once.
+    def relative(k, ell, d):
+        v = 1 + d // ell
+        return k * v + c * (d + (n - ell) * v) // (n * b)
+    sets = [(K, H, left, right, edge,
+             [relative(K.bit_count(), H.bit_count(), d) for d in range(6*n+1)])
+            for K, H, left, right, edge in sets]
     traces = prefixes = committed = cycles = service = silence = 0
     profiles = set()
     for u in credits:
@@ -145,11 +153,14 @@ def exhaustive(n, b, c, credits):
                             check(failures[K] <= k * end, "no repeated favorite")
                             check(n * (n-k)*b*failures[K] <= n*(k*b+c)*end + k*(n-k)*cap,
                                   "silent favorites bound")
+                            check(failures[K] <= relative(k, n-k, end-1),
+                                  "integer silence bound")
                             silence += 1
                     # n*l*b*N_K <= n*(kb+c)*N_H + l*(nkb+(n-l)c)
                     # n*[(k+l)b+c]*B_K <= n*(kb+c)*(B+F_H)-n*l*b*F_K+edge.
                     total = sum(B)
-                    for K, H, left, right, edge in sets:
+                    for K, H, left, right, edge, limit in sets:
+                        check(assigned[K] <= limit[assigned[H]], "relative integer bound")
                         check(left * assigned[K] <= right * assigned[H] + edge, "K versus H")
                         check((left + right) * blocks[K] <= right * (total + failures[H])
                               - left * failures[K] + edge, "committed blocks")
