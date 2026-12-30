@@ -20,7 +20,7 @@ Use a new directory for each command. Without TeX, omit `--pdf` to export the sa
 
 ## Integer limits and service comparisons
 
-The [verification guide](REPRODUCE.md#integer-bounds-and-service-comparisons) explains the exact bound for committed blocks and the two new JSON reports produced by `reproduce.py`. Run the [integer checks](service_bounds.py) or the [observation recount](service_checks.py) on their own with Python 3.11+. Both work offline.
+The [verification guide](REPRODUCE.md#integer-bounds-and-service-comparisons) explains the exact bound for committed blocks. Open `check/index.html` for the common-height comparison, with the rank counts beside the full observation windows. The guide links the four service reports, fixed-order example and optional independent grid check.
 
 ## Creator rates and service examples
 

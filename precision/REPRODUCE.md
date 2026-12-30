@@ -45,11 +45,13 @@ Use a new output directory outside `precision/` each time. Omit `--pdf` from eit
 
 ## Integer bounds and service comparisons
 
-The main command writes `service_bounds.json` and `service_checks.json` with `--out`. To print the same reports separately, run from the repository root
+The main command writes four JSON reports on service with `--out`. To print the same reports separately, run from the repository root
 
 ~~~console
 python -B precision/service_bounds.py
 python -B precision/service_checks.py
+python -B precision/allocation_checks.py
+python -B precision/exclusion_gap.py
 ~~~
 
 ### Bounds
@@ -62,7 +64,7 @@ For disjoint groups of sizes `k` and `ell`, write `d` for an upper limit on the 
 R(d) = k*v + c*(d + (n - ell)*v) // (n*b)
 ~~~
 
-For `B` commits and an allowance of `d` **failures** by the second group, `maximum` finds the largest integer `z` from 0 through `B` satisfying `z <= R(B-z+d)`. This maximum ranges over tie positions, allowed allocations and failure paths. Its witness gives the first member the entire bonus. When every outsider succeeds, dropping the last successful turn gives at most `min(k*B, R(B-1))` failures by the first group with `ell=n-k`. With seven members and two silent, the first 20 blocks attain eight failures under equal weights, 15 at budget two and 19 at budget three. The budget-two case is an offline replay.
+For `B` commits and an allowance of `d` **failures** by the second group, `maximum` finds the largest integer `z` from 0 through `B` satisfying `z <= R(B-z+d)`. This maximum ranges over tie positions, allowed allocations and failure paths. Its witness ranks the first group first and the second last. One member of the first group must be able to receive the whole bonus. All first-group turns succeed, the first `d` turns of the second group fail, and those outside both groups always fail. Attainment describes a scheduling path. For a fixed tie rank or a restricted award the upper bound can have slack. When every outsider succeeds, dropping the last successful turn gives at most `min(k*B, R(B-1))` failures by the first group with `ell=n-k`. With seven members and two silent, the first 20 blocks attain eight failures under equal weights, 15 at budget two and 19 at budget three. The budget-two case is an offline replay.
 
 * `exhaustive` uses turn counts to select among eligible members. It merges identical count and block vectors at each height. It enumerates all four-member integer bonus profiles at baseline one and budgets one through three, rounds 0–4, one to four commits, every disjoint nonempty group pair and failure allowances 0–4. All 360 grid maxima agree with the formula.
 * `constructions` independently increments priorities and debits winners. It checks 583,200 prefix maxima and 4,860 first-inclusion thresholds over the parameter grid in `witness_grid`. The latter takes the first group to be the complement of the second. Every successful creator in the second group includes a continuously eligible request seen before the reset.
@@ -70,11 +72,40 @@ For `B` commits and an allowance of `d` **failures** by the second group, `maxim
 
 ### Observations and count-only replays
 
-[The service counter](service_checks.py) reads the released input lists and timestamped observations. The four cases under `analytical` change the identity of the worker receiving three of six two-unit jobs. The same proposer and signer identities can precede all four allocations. Fixed random choices and those identities alone give one output, while the job assignments give each designated worker seven blocks in its case.
+[The service counter](service_checks.py) reads the released input lists and timestamped observations. The four cases under `analytical` change the identity of the worker receiving three of six two-unit jobs. For each comparison rule fix its initial state and random choices independently of the beneficiary. Assume round-zero successes and a full signer list for each available prior commit in both periods. A rule using only proposer and signer identities sees identical prefixes in the four cases. Docket gives each designated worker seven blocks in its case.
 
 * `comparisons.initial_512` separates blocks made by the beneficiary from shared requests naming that member. The latter count uses the first 32 seconds at ingress. `encoded_bytes` partitions each serialized input in 14 fixture lists, including the signature field.
 * `comparisons.high` reports the additional eight pairs at each high load. Times are microseconds. Batch medians and the range of leave-one-pair-out medians use per-network p99 differences. Heights 21–40 use reconstructed credits for Work. Fixing weights at `[24,24,24,40]` for the known beneficiary gives 56 of 160 blocks at each rate. The measured counts are 59 under Work and 40 under RR. Permuting the four tie positions and replaying fixed weights yield counts only. These calculations add no timed trials.
 * `primary_stops` counts 25 complete primary stop trials. It separates reads through follow-up from scheduled requests meeting two seconds, and counts positive acknowledgments still unread at the cutoff. The separate diagnostic and the incomplete joint attempt are outside these totals.
+
+### Common heights, observation windows and relabeling
+
+[The allocation counter](allocation_checks.py) reads the original 28 comparison and 16 rate-curve captures and the separate 32 high-load captures. It verifies the compressed records against their digests and checks each observed creator against the round-zero block header.
+
+* `address_ranks.csv` and `allocation_checks.json` reproduce the allocation comparison in S7.2. Ranks follow ascending addresses within a run. At 512/s the four groups contribute heights 21 through 80 to each policy. History uses the commit for height `h-1` recorded in block `h` to choose the creator at `h+1`. The counter checks all 240 choices. Its constructed full-list cycle is separate from the recorded lists. Recent has all four weights at 64 and agrees with RR throughout these heights.
+* The `created` and `blocks` columns in `at_512` use first ingress reads in the full 32 seconds, including empty blocks. Each pair shares one input list. The four 512/s Work runs recur across policy comparisons. `subject_read` counts requests naming the worker, regardless of which member created the block.
+* `block_bytes.csv` gives the numerators and denominators for both 1,024/s Stock pairs. Sum serialized block bytes at ingress in the 32 seconds, divide by distinct user requests read in those blocks, then subtract the Stock ratio from the Work ratio. The inputs in both arms include the same signature fields.
+* `heights_21_40` uses the initial four Work runs at 512/s and the eight additional Work runs per higher offer. For each, reconstruct the weights from heights 1 through 20, match the event and replay heights 21 through 40. Relabel the four work roles in all 24 ways, including repeated weight vectors when peers tie. These 480 checks hold the settlement output fixed up to permutation. They predict counts only. `constructed_counts` also enumerates all 1,771 four-member count vectors summing to 20 and gives two fixed assignments for a known worker. The 56 and 64 counts each repeat a fixed schedule eight times.
+
+### Examples and independent enumeration
+
+[The exclusion example](exclusion_gap.py) checks the growing count discrepancy at two resolutions for 4,096 heights per scale. It also enumerates every integer bonus vector up to the cap for a four-member, two-block example with three responsive peers. The target's best count is two in the first tie position and one in each later position.
+
+The following larger grid check runs separately with Node.js 18+ and no packages. Redirect standard output to a file if desired.
+
+```sh
+node precision/math/exact_grid.cjs
+```
+
+[This independent checker](math/exact_grid.cjs) selects from the turn-count expression and branches on the creation round. It traverses every path, reusing count comparisons at equal states only after traversal to that prefix. For a group of size `k` it suffices to check the `ell` outsiders with the fewest failures. For the relative count inequality it checks the largest `k` and smallest `ell` counts.
+
+| Members | Baseline and budget in ticks | Blocks | Charges per block | Peer failures allowed | Prefixes | Maxima |
+|---|---|---|---|---|---|---|
+| 4 | 16 and 48 | 1–3 | 1–8 | 0–12 | 158,103,400 | 234 |
+| 7 | 1 and 3 | 1–4 | 1–14 | 0–8 | 4,964,400 | 756 |
+| 4 | 3 and 8 | 1–5 | 1–6 | 0–6 | 4,618,350 | 210 |
+
+For an independent inversion let `r = B+d-z`, `a = n*b`, `A = k*a+(n-ell)*c`. Multiplying the integer constraint by `a` gives `(a+c)*r + A*floor(r/ell) >= a*(B+d)-A`. Each complete group of `ell` steps contributes `ell*(a+c)+A`. Take the minimum sufficient number of groups and residual steps, with `r >= d`, then recover `z`. The checker also rules out `z+1` whenever `z < B`. It compares 1,200 exact grid maxima and checks 5,184,000 prefixes of the constructive rule for committees of 4, 7, 10, 13 and 16 members. These are finite arithmetic checks. The general proof is in Theorem 6.
 
 ## How to check a number
 

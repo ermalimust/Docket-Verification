@@ -25,7 +25,7 @@ Use a new directory for each command. Without TeX, omit `--pdf` to export the sa
 
 ## Integer bounds and service comparisons
 
-Run `python -B precision/reproduce.py --out check` with Python 3.11+ in the repository root. Open [the verification guide](precision/REPRODUCE.md#integer-bounds-and-service-comparisons) for the exact block limit, the cost of silence, inclusion deadlines and the comparison with a fixed allocation. The two extra JSON reports separate count-only calculations from network measurements.
+Run `python -B precision/reproduce.py --out check` with Python 3.11+ in the repository root. Open [the verification guide](precision/REPRODUCE.md#integer-bounds-and-service-comparisons) for the exact block limit, the cost of silence, inclusion deadlines and the comparison with a fixed allocation. Open `check/index.html` for the common-height comparison, with the rank counts beside the full observation windows. The guide links the four service reports, fixed-order example and optional independent grid check.
 
 ## Precision 16, proposal omissions and loaded recovery
 

@@ -20,6 +20,8 @@ from high_rr.paper_preview import preview, svg, tex_document
 import plots
 import service_bounds
 import service_checks
+import allocation_checks
+import exclusion_gap
 
 ROOT = Path(__file__).resolve().parent
 # Hashes of the two tabular environments with a final LF and the TikZ source.
@@ -207,6 +209,57 @@ def outputs(report, runs, paired):
     return files, display_vi, display_s13
 
 
+def policy_outputs(files, report):
+    policy = report["at_512"]
+    matrix, html = [], []
+    for name in ("Work", "RR", "History", "Recent"):
+        values = policy[name.lower()]
+        for g, counts in enumerate(values["groups"], 1):
+            matrix.append([name, g, *counts])
+        counts = values["address_rank"]
+        matrix.append([name, "all", *counts])
+        cells = [name, *counts, values["created"], values["blocks"]]
+        html.append("<tr>" + "".join(f"<td>{v}</td>" for v in cells) + "</tr>")
+    files["address_ranks.csv"] = csv_text("policy group rank1 rank2 rank3 rank4", matrix)
+    pairs, labels = [], ["group"]
+    for tag in ("stock", "work"):
+        labels += [tag + "_serialized_bytes", tag + "_distinct_requests"]
+    for row in report["bytes_at_1024"]:
+        cells = [row["group"]]
+        for tag in ("stock", "work"):
+            cells += [row[tag]["block_bytes"], row[tag]["distinct_requests"]]
+        pairs.append(cells + [row["work_minus_stock_B_per_request"]])
+    files["block_bytes.csv"] = csv_text(" ".join(labels + ["delta_B_per_request"]), pairs)
+    section = """
+<section id="allocation"><h2>Allocation at 512 requests/s</h2>
+<p>Each row combines four runs. The first four counts cover the same 60 heights
+per run, from 21 to 80. Within each run the beneficiary ranks fourth by address.
+The final two columns cover the full 32 seconds in Table VI.</p>
+<div><table><thead><tr><th>Policy</th><th colspan="4">Heights 21–80</th>
+<th colspan="2">32 seconds</th></tr>
+<tr><th></th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th>
+<th>Rank 4</th><th>All blocks</th></tr></thead><tbody>"""
+    section += "".join(html)
+    section += """
+</tbody></table></div>
+<p>Recent follows RR at every common height. History selects by height from a
+list of signers after removing the current creator. The JSON gives each sequence,
+the incomplete lists and a separate replay with all four signers.</p>
+<p><a href="address_ranks.csv">Per-group counts</a> ·
+<a href="allocation_checks.json">Observed counts and replayed positions</a> ·
+<a href="block_bytes.csv">Block bytes per request at 1,024/s</a></p>
+<p><a href="service_bounds.json">Integer maxima</a> ·
+<a href="exclusion_gap.json">Exclusions and fixed tie positions</a> ·
+<a href="service_checks.json">Service and restart checks</a></p></section>
+"""
+    html_doc = files["index.html"]
+    anchor = '<section id="s1">'
+    require(html_doc.count(anchor) == 1, "report anchor")
+    files["index.html"] = html_doc.replace(anchor, section + anchor).replace(
+        "</nav>", '<a href="#allocation">Address ranks</a></nav>', 1
+    )
+
+
 def recount():
     high = ROOT / "high_rr"
     runs, pairs, summary = check_rr.analyze(high)
@@ -230,10 +283,15 @@ def main():
     print("Recounting the original and additional deployments separately...", flush=True)
     files, vi, s13 = recount()
     print("Checking integer limits, constructed paths and measured service...", flush=True)
-    for module in (service_bounds, service_checks):
+    for module in (service_bounds, service_checks, exclusion_gap, allocation_checks):
+        report = module.report()
         files[module.__name__ + ".json"] = (
-            json.dumps(module.report(), sort_keys=True, indent=2, allow_nan=False) + "\n"
+            json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n"
         )
+        if module is allocation_checks:
+            policy_outputs(files, report)
+    print("Matched the four rank vectors, 240 History choices and 480 labeled permutations.")
+    print("Checked the exclusion example and two pairs of block-byte counts.")
     print("Matched 360 grid maxima, 583,200 prefix witnesses and 4,860 inclusion thresholds.")
     print("Recounted the creator and subject counts, paired delays and 25 complete stop trials.")
     require(files["figure_S1.tex"].encode() == drawings["fig/rrpairs.tex"], "Fig. S1 mismatch")
