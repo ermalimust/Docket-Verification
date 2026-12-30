@@ -1,5 +1,16 @@
 # Docket with resolution 16 and sustained proposal omissions
 
+## Two silent proposers among seven validators (Table V and Table S14)
+
+Use Python 3.11+ at the repository root. These commands recount all 18 networks, check the saved outputs and display the rows for both tables.
+
+~~~console
+python -B precision/carousel/report.py
+python -B precision/carousel/rows.py
+~~~
+
+The [replay guide](carousel/README.md) describes how to rebuild the binaries and check signatures and proposer decisions. The [six matched groups](carousel/results/trials.csv) compare stock CometBFT, Carousel's leader rule on CometBFT and Docket. The [paired differences](carousel/results/paired.csv) use a shared input stream within each group. The earlier Work/Flat control and the original 114 trials retain their own denominators. The default precision check includes both commands above.
+
 ## Reproduce Figures 1–4 and S1 and Tables VI and S13
 
 From the repository root, use Python 3.11+ and pdfLaTeX. For the **five print figures** alone, run
@@ -51,7 +62,7 @@ At 512/s there were three gains and one tie, for a pooled gain of 15.15%. The sa
 
 **Local p99 comparison.** The script reuses the [local counter](repeat/verify_local.py) on the repeat captures to reconstruct both triplets at 1,024/s. It computes (Work − Validate) / (Work − Stock) from integer microseconds, giving 746972/1100561 and 474040/759906, or 67.87% and 62.38%. The comparison includes differences in batching and does not isolate individual engine costs.
 
-**Service examples.** With baseline 1 and resolution 16 the [period selector](math/period_check.py) awards the entire bonus to rank 1. Starting from zero, each word gives the one-based ranks charged for one block. Only its final rank creates the block. For budget 3 with ranks 3 and 4 silent, priorities return to zero after eight blocks and ranks 1 and 2 together create 13 of 20. When ranks 1 and 2 are silent instead, the [second implementation](math/silent_patterns.py) checks 19 failed turns at budget 3 and 15 at budget 2. The latter is an offline example. The regional omission control used equal weights.
+**Service examples.** With baseline 1 and resolution 16 the [period selector](math/period_check.py) awards the entire bonus to rank 1. Starting from zero, each word gives the one-based ranks charged for one block. Only its final rank creates the block. For budget 3 with ranks 3 and 4 silent, priorities return to zero after eight blocks and ranks 1 and 2 together create 13 of 20. When ranks 1 and 2 are silent instead, the [second implementation](math/silent_patterns.py) checks 19 failed turns at budget 3 and 15 at budget 2. The latter is an offline example. The original Work/Flat control used equal weights under Flat.
 
 The [second local session](repeat/README.md) reports both 24-network pressure sequences and both sets of 63 callback observations. It also includes checks of the sequential block-sync configuration, tie order, regional control comparisons and rounding. Run `python -B precision/repeat/verify_local.py` separately after the main verification. Regional records and the source patch are unchanged.
 

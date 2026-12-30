@@ -5,6 +5,17 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
+## Two silent proposers among seven validators (Table V and Table S14)
+
+Use Python 3.11+ at the repository root. These commands recount all 18 networks, check the saved outputs and display the rows for both tables.
+
+~~~console
+python -B precision/carousel/report.py
+python -B precision/carousel/rows.py
+~~~
+
+The [replay guide](precision/carousel/README.md) describes how to rebuild the binaries and check signatures and proposer decisions. The [six matched groups](precision/carousel/results/trials.csv) compare stock CometBFT, Carousel's leader rule on CometBFT and Docket. The [paired differences](precision/carousel/results/paired.csv) use a shared input stream within each group. The earlier Work/Flat control and the original 114 trials retain their own denominators. The default precision check includes both commands above.
+
 ## Reproduce Figures 1–4 and S1 and Tables VI and S13
 
 From the repository root, use Python 3.11+ and pdfLaTeX. For the **five print figures** alone, run

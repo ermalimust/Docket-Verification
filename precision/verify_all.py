@@ -98,6 +98,8 @@ def main():
     if not a.campaigns_only:
         run('creator_rates.py')
         run('high_rr/check_rr.py')
+        run('carousel/report.py')
+        run('carousel/rows.py')
         run('reproduce.py','--quiet')
     print('All selected checks passed.')
     if not a.build:print('Recorded summaries and raw observation recount only. Use --build for native signature and code replay.')
