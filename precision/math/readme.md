@@ -1,5 +1,77 @@
 # Period settlement and charged service
 
+## Theorem 6
+
+Run from the repository root with Python 3.10+ and the standard library.
+The script is independent of all other files and writes only to stdout.
+A failed check exits with a nonzero status, including in optimized Python.
+
+~~~console
+python -B precision/math/theorem6.py
+python -B precision/math/theorem6.py --json
+~~~
+
+Compare the parsed JSON with [theorem6.json](theorem6.json).
+The file records one-based member IDs. Each inner list in `blocks` is a
+height in order from the period reset. Its last member creates the block.
+The preceding entries are failed charges. A later relay adds no charge.
+The script recomputes all results without reading the expected JSON.
+
+### Reading the examples
+
+With seven members, K consists of the first two members in tie order.
+Members 3 through 7 have individual integer limits on missed turns.
+The first coalition member gets the entire bonus. The others receive
+the baseline. Coalition members succeed on every charge. Outsiders
+are ordered by decreasing allowance, each failing until it has spent
+its own allowance and succeeding thereafter.
+
+| b | c | Outsider allowances in tie order | Misses used | Charges | Coalition blocks of 20 |
+|---|---|---|---:|---:|---:|
+|1|1|6,0,0,0,0|3|23|8|
+|1|1|2,1,1,1,1|6|26|11|
+|1|3|10,0,0,0,0|2|22|12|
+|1|3|2,2,2,2,2|10|30|15|
+
+The limits describe feasible scheduling paths from reset. They hold for
+any fixed tie order. Attainment ranges over tie positions and assumes a
+full award and the stated failures are possible. Equal totals of the
+allowances can correspond to different numbers of actual missed turns.
+
+### Formulas and checks
+
+* For a coalition of size `k`, let `ell` be the size of a specified
+  disjoint group and `d` its allowed number of failed charges. For `B`
+  commits, try coalition counts `z` from B down to zero. Put
+  `y = B - z + d`, `v = 1 + floor(y / ell)` and `m = n - ell`.
+  The test is `z <= k*v + floor(c*(y + m*v)/(n*b))`. The largest
+  feasible z gives Eq. (6). With individual limits require this test
+  for every ell, setting d to the sum of the ell smallest allowances.
+* S1.2 tests a ceiling `0 <= L < B` by excluding `z = L+1`.
+  At that z require `c*(y+m*v) < n*b*(L+1-k*v)`. Equality allows
+  L+1. With individual limits, excluding L+1 for any one ell suffices.
+* In S7.2 the six two-unit jobs credit one worker with six units and
+  each peer with two. The script checks the four possible worker ranks
+  at resolution 16. For b=1 and successful peers the ceiling of ten out
+  of twenty requires `13*c < 28`. With c=2 the worker gets seven and
+  any single member can get at most ten even with invented work. The
+  c=2 calculation is analytical. The regional trials used c=3.
+* The independent search enumerates all nonempty proper coalitions and
+  integer bonus allocations of total at most c for n=4, (b,c) in
+  {(1,1),(1,3),(2,2)}, one through five commits and zero through
+  three failures at each height. Each outsider has an allowance from
+  zero to three. It scores eligibility directly from past counts,
+  without using the witness, and checks 510 maxima. Other checks
+  update the priority vector on each turn.
+* The construction grids cover n=4,7,10,13,16 and every coalition
+  size 1 through n-1. They check 378,000 individual-limit prefixes,
+  186,300 group-limit prefixes and 437,400 integer ceiling tests
+  (103 exact equalities). Counts include repeated inputs. The
+  finite grids supplement the general proof in the manuscript.
+
+## Other period checks
+
+
 These tests check the arithmetic of the work-based scheduler. Both use
 integer comparisons. No credentials, upstream network or live replicas
 are needed. Use Python 3.12 and Go 1.26.5.

@@ -45,6 +45,13 @@ Use a new output directory outside `precision/` each time. Omit `--pdf` from eit
 
 ## Integer bounds and service comparisons
 
+For the individual limits and budget rule in Theorem 6 and Sections S1.2
+and S7.2, run `python -B precision/math/theorem6.py` from the repository
+root. This separate command prints its results to the terminal. Use
+`--json` for all four worked paths and the grid counts. The
+[guide](math/readme.md#theorem-6) describes how to compare them with
+[the expected report](math/theorem6.json).
+
 The main command writes four JSON reports on service with `--out`. To print the same reports separately, run from the repository root
 
 ~~~console

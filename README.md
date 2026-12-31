@@ -5,6 +5,21 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
+## Theorem 6: exact limits on coalition blocks
+
+With Python 3.10 or newer, run this command in the repository root.
+
+~~~console
+python -B precision/math/theorem6.py
+~~~
+
+The [standalone checker](precision/math/theorem6.py) needs only the standard library.
+It verifies the attaining schedules, individual failure allowances and strict
+integer budget test. The two seven-member examples give **8 and 11 blocks
+out of 20** with the same total allowance. See the [derivation and coverage](precision/math/readme.md#theorem-6)
+and [expected results](precision/math/theorem6.json). To skip the experiment
+archives, download just the script and run it by its local name.
+
 ## Two silent proposers among seven validators (Table V and Table S14)
 
 Use Python 3.11+ at the repository root. These commands recount all 18 networks, check the saved outputs and display the rows for both tables.
