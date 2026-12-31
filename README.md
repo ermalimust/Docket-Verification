@@ -5,6 +5,15 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
+## Two validators stop completely (Table V and Supplement Table S17)
+
+Run `python -B precision/crash/report.py` from the repository root. This command checks
+the six independent groups of three matched networks, including the process exit records
+and five surviving commit signers. It recounts service times and compares both tables
+with the saved rows. See [the replay instructions](precision/crash/README.md) to verify
+signed claims, votes, proposer choices and blocks or to export the paired differences.
+The separate [proposal omission study](precision/carousel/README.md) keeps all seven validators voting.
+
 ## Theorem 6: exact limits on coalition blocks
 
 With Python 3.10 or newer, run this command in the repository root.

@@ -1,0 +1,101 @@
+{
+  "InstanceTypeId": "ecs.c8i.xlarge",
+  "MemorySize": 8.0,
+  "CpuCoreCount": 4,
+  "CpuArchitecture": "X86",
+  "private_only": true,
+  "links": 3,
+  "routes": 6,
+  "hosts": [
+    {
+      "role": "v1",
+      "region": "cn-beijing",
+      "disk": {
+        "Size": 40,
+        "Category": "cloud_essd",
+        "PerformanceLevel": "PL0",
+        "IOPS": 2280,
+        "Throughput": 110
+      },
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.8.0-155-generic",
+      "arch": "x86_64",
+      "py": "3.12.3",
+      "cryptography": "41.0.7",
+      "cpu": "Intel(R) Xeon(R) Platinum 8575C"
+    },
+    {
+      "role": "v2",
+      "region": "cn-beijing",
+      "disk": {
+        "Size": 40,
+        "Category": "cloud_essd",
+        "PerformanceLevel": "PL0",
+        "IOPS": 2280,
+        "Throughput": 110
+      },
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.8.0-155-generic",
+      "arch": "x86_64",
+      "py": "3.12.3",
+      "cryptography": "41.0.7",
+      "cpu": "Intel(R) Xeon(R) Platinum 8575C"
+    },
+    {
+      "role": "v3",
+      "region": "cn-shanghai",
+      "disk": {
+        "Size": 40,
+        "Category": "cloud_essd",
+        "PerformanceLevel": "PL0",
+        "IOPS": 2280,
+        "Throughput": 110
+      },
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.8.0-155-generic",
+      "arch": "x86_64",
+      "py": "3.12.3",
+      "cryptography": "41.0.7",
+      "cpu": "Intel(R) Xeon(R) Platinum 8575C"
+    },
+    {
+      "role": "v4",
+      "region": "cn-shenzhen",
+      "disk": {
+        "Size": 40,
+        "Category": "cloud_essd",
+        "PerformanceLevel": "PL0",
+        "IOPS": 2280,
+        "Throughput": 110
+      },
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.8.0-155-generic",
+      "arch": "x86_64",
+      "py": "3.12.3",
+      "cryptography": "41.0.7",
+      "cpu": "Intel(R) Xeon(R) Platinum 8575C"
+    },
+    {
+      "role": "loadgen",
+      "region": "cn-beijing",
+      "disk": {
+        "Size": 40,
+        "Category": "cloud_essd",
+        "PerformanceLevel": "PL0",
+        "IOPS": 2280,
+        "Throughput": 110
+      },
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.8.0-155-generic",
+      "arch": "x86_64",
+      "py": "3.12.3",
+      "cryptography": "41.0.7",
+      "cpu": "Intel(R) Xeon(R) Platinum 8575C"
+    }
+  ]
+}

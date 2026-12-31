@@ -2,6 +2,15 @@
 
 Download the full repository at the cited commit. Keep `precision/` and `regional/` together. Run these commands from the repository root with Python 3.11 or newer in ordinary mode. The programs read local files using the standard library. The optional PDF step uses pdfLaTeX with TikZ/PGF, standalone, geometry, amsmath, amssymb and xcolor. The paired report also needs booktabs. No fonts or files from the authors' machines are required.
 
+## Two validators stop completely (Table V and Supplement Table S17)
+
+Run `python -B precision/crash/report.py` from the repository root. This command checks
+the six independent groups of three matched networks, including the process exit records
+and five surviving commit signers. It recounts service times and compares both tables
+with the saved rows. See [the replay instructions](crash/README.md) to verify
+signed claims, votes, proposer choices and blocks or to export the paired differences.
+The separate [proposal omission study](carousel/README.md) keeps all seven validators voting.
+
 ## Figures only
 
 ~~~console

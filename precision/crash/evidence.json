@@ -1,0 +1,3074 @@
+[
+  {
+    "group": "low1",
+    "rows": [
+      {
+        "arm": "P",
+        "rate": 128,
+        "rep": 1,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 578,
+          "kill_us": [
+            3311,
+            3350
+          ],
+          "postcut": 58
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 78,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 17,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4497441,
+          "end_us": 53639017,
+          "seconds": 49.141576,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.406987,
+          "planned": 6290,
+          "sent": 6290,
+          "seen": 6290,
+          "within2": 1926,
+          "share2": 0.3062,
+          "p99_ms": 10101.549,
+          "plan_p99_ms": 10102.178
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 71,
+          "block_rate": 0.493056,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 5942,
+          "share2": 0.322374,
+          "p99_ms": 10076.17,
+          "plan_p99_ms": 10076.779
+        },
+        "fixed": {
+          "begin_us": 4497441,
+          "end_us": 36497441,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 11,
+          "block_rate": 0.34375,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 1172,
+          "share2": 0.286133,
+          "p99_ms": 10133.419,
+          "plan_p99_ms": 10133.428
+        }
+      },
+      {
+        "arm": "T",
+        "rate": 128,
+        "rep": 1,
+        "trace": {
+          "votes_verified": 850,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            3223,
+            3246
+          ],
+          "postcut": 29
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 49,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 9,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4805158,
+          "end_us": 102071019,
+          "seconds": 97.265861,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.205622,
+          "planned": 12450,
+          "sent": 12450,
+          "seen": 12450,
+          "within2": 2986,
+          "share2": 0.239839,
+          "p99_ms": 10517.161,
+          "plan_p99_ms": 10518.11
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 42,
+          "block_rate": 0.291667,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 4732,
+          "share2": 0.256727,
+          "p99_ms": 10530.445,
+          "plan_p99_ms": 10530.97
+        },
+        "fixed": {
+          "begin_us": 4805158,
+          "end_us": 36805158,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 6,
+          "block_rate": 0.1875,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 802,
+          "share2": 0.195801,
+          "p99_ms": 10517.161,
+          "plan_p99_ms": 10518.11
+        }
+      },
+      {
+        "arm": "C",
+        "rate": 128,
+        "rep": 1,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              0
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ]
+          ],
+          "failed_slots": 1,
+          "extra": 1,
+          "choices": 250,
+          "votes_verified": 500,
+          "kill_us": [
+            7355,
+            7345
+          ],
+          "postcut": 331
+        },
+        "rounds": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 1,
+        "late_heights": 1,
+        "blocks": 351,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 0,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4427728,
+          "end_us": 16884472,
+          "seconds": 12.456744,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 1.605556,
+          "planned": 1595,
+          "sent": 1595,
+          "seen": 1595,
+          "within2": 1245,
+          "share2": 0.780564,
+          "p99_ms": 4614.096,
+          "plan_p99_ms": 4614.633
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 344,
+          "block_rate": 2.388889,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 18049,
+          "share2": 0.979221,
+          "p99_ms": 3552.098,
+          "plan_p99_ms": 3552.133
+        },
+        "fixed": {
+          "begin_us": 4427728,
+          "end_us": 36427728,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 68,
+          "block_rate": 2.125,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 3746,
+          "share2": 0.914551,
+          "p99_ms": 4418.335,
+          "plan_p99_ms": 4419.321
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 478,
+      "commit_signatures": 2507
+    }
+  },
+  {
+    "group": "high1",
+    "rows": [
+      {
+        "arm": "C",
+        "rate": 512,
+        "rep": 1,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              1
+            ],
+            [
+              5
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ]
+          ],
+          "failed_slots": 1,
+          "extra": 1,
+          "choices": 257,
+          "votes_verified": 511,
+          "kill_us": [
+            7437,
+            7462
+          ],
+          "postcut": 325
+        },
+        "rounds": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 1,
+        "late_heights": 1,
+        "blocks": 345,
+        "seen": 73728,
+        "poll_errors": 0,
+        "outside_rounds": 1,
+        "ack": 73728,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 8820783,
+          "end_us": 21397931,
+          "seconds": 12.577148,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 1.590186,
+          "planned": 6439,
+          "sent": 6439,
+          "seen": 6439,
+          "within2": 4885,
+          "share2": 0.758658,
+          "p99_ms": 4908.954,
+          "plan_p99_ms": 4909.801
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 337,
+          "block_rate": 2.340278,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 73728,
+          "within2": 70514,
+          "share2": 0.956407,
+          "p99_ms": 4418.643,
+          "plan_p99_ms": 4419.566
+        },
+        "fixed": {
+          "begin_us": 8820783,
+          "end_us": 40820783,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 67,
+          "block_rate": 2.09375,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 16384,
+          "within2": 14830,
+          "share2": 0.905151,
+          "p99_ms": 4715.425,
+          "plan_p99_ms": 4716.441
+        }
+      },
+      {
+        "arm": "T",
+        "rate": 512,
+        "rep": 1,
+        "trace": {
+          "votes_verified": 810,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            7299,
+            7293
+          ],
+          "postcut": 27
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 47,
+        "seen": 63187,
+        "poll_errors": 0,
+        "outside_rounds": 7,
+        "ack": 63187,
+        "unsent": 0,
+        "rpc_errors": 10541,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 5542580,
+          "end_us": 129282524,
+          "seconds": 123.739944,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.161629,
+          "planned": 63355,
+          "sent": 63355,
+          "seen": 55003,
+          "within2": 3819,
+          "share2": 0.060279,
+          "p99_ms": 13007.994,
+          "plan_p99_ms": 13316.382
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 35,
+          "block_rate": 0.243056,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 63187,
+          "within2": 6501,
+          "share2": 0.088175,
+          "p99_ms": 12990.309,
+          "plan_p99_ms": 13276.962
+        },
+        "fixed": {
+          "begin_us": 5542580,
+          "end_us": 37542580,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 5,
+          "block_rate": 0.15625,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 14587,
+          "within2": 1477,
+          "share2": 0.090149,
+          "p99_ms": 12906.154,
+          "plan_p99_ms": 13196.481
+        }
+      },
+      {
+        "arm": "P",
+        "rate": 512,
+        "rep": 1,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 580,
+          "kill_us": [
+            3268,
+            7472
+          ],
+          "postcut": 64
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 84,
+        "seen": 69072,
+        "poll_errors": 0,
+        "outside_rounds": 18,
+        "ack": 69072,
+        "unsent": 0,
+        "rpc_errors": 4656,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 3978296,
+          "end_us": 56329676,
+          "seconds": 52.35138,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.382034,
+          "planned": 26804,
+          "sent": 26804,
+          "seen": 24925,
+          "within2": 6360,
+          "share2": 0.237278,
+          "p99_ms": 10959.742,
+          "plan_p99_ms": 10960.526
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 70,
+          "block_rate": 0.486111,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 69072,
+          "within2": 19706,
+          "share2": 0.26728,
+          "p99_ms": 10867.337,
+          "plan_p99_ms": 10868.104
+        },
+        "fixed": {
+          "begin_us": 3978296,
+          "end_us": 35978296,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 9,
+          "block_rate": 0.28125,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 15162,
+          "within2": 2849,
+          "share2": 0.173889,
+          "p99_ms": 10949.084,
+          "plan_p99_ms": 10949.813
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 476,
+      "commit_signatures": 2497
+    }
+  },
+  {
+    "group": "low2",
+    "rows": [
+      {
+        "arm": "T",
+        "rate": 128,
+        "rep": 2,
+        "trace": {
+          "votes_verified": 850,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            3299,
+            7372
+          ],
+          "postcut": 29
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 49,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 9,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 5092759,
+          "end_us": 102214894,
+          "seconds": 97.122135,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.205926,
+          "planned": 12432,
+          "sent": 12432,
+          "seen": 12432,
+          "within2": 2972,
+          "share2": 0.23906,
+          "p99_ms": 10522.365,
+          "plan_p99_ms": 10522.72
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 42,
+          "block_rate": 0.291667,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 4730,
+          "share2": 0.256619,
+          "p99_ms": 10529.505,
+          "plan_p99_ms": 10530.533
+        },
+        "fixed": {
+          "begin_us": 5092759,
+          "end_us": 37092759,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 6,
+          "block_rate": 0.1875,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 775,
+          "share2": 0.189209,
+          "p99_ms": 10478.115,
+          "plan_p99_ms": 10478.729
+        }
+      },
+      {
+        "arm": "C",
+        "rate": 128,
+        "rep": 2,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ]
+          ],
+          "failed_slots": 0,
+          "extra": 0,
+          "choices": 245,
+          "votes_verified": 490,
+          "kill_us": [
+            7351,
+            3271
+          ],
+          "postcut": 336
+        },
+        "rounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 0,
+        "late_heights": 0,
+        "blocks": 356,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 0,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4521907,
+          "end_us": 12623852,
+          "seconds": 8.101945,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 2.468543,
+          "planned": 1037,
+          "sent": 1037,
+          "seen": 1037,
+          "within2": 1037,
+          "share2": 1.0,
+          "p99_ms": 751.968,
+          "plan_p99_ms": 752.893
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 348,
+          "block_rate": 2.416667,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 18432,
+          "share2": 1.0,
+          "p99_ms": 794.812,
+          "plan_p99_ms": 795.361
+        },
+        "fixed": {
+          "begin_us": 4521907,
+          "end_us": 36521907,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 76,
+          "block_rate": 2.375,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 4096,
+          "share2": 1.0,
+          "p99_ms": 802.978,
+          "plan_p99_ms": 803.359
+        }
+      },
+      {
+        "arm": "P",
+        "rate": 128,
+        "rep": 2,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 580,
+          "kill_us": [
+            7354,
+            7353
+          ],
+          "postcut": 58
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 78,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 17,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4228948,
+          "end_us": 53562229,
+          "seconds": 49.333281,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.405406,
+          "planned": 6314,
+          "sent": 6314,
+          "seen": 6314,
+          "within2": 1942,
+          "share2": 0.30757,
+          "p99_ms": 10150.886,
+          "plan_p99_ms": 10151.169
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 71,
+          "block_rate": 0.493056,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 5848,
+          "share2": 0.317274,
+          "p99_ms": 10134.172,
+          "plan_p99_ms": 10134.896
+        },
+        "fixed": {
+          "begin_us": 4228948,
+          "end_us": 36228948,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 10,
+          "block_rate": 0.3125,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 1158,
+          "share2": 0.282715,
+          "p99_ms": 10197.411,
+          "plan_p99_ms": 10197.911
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 483,
+      "commit_signatures": 2534
+    }
+  },
+  {
+    "group": "high2",
+    "rows": [
+      {
+        "arm": "T",
+        "rate": 512,
+        "rep": 2,
+        "trace": {
+          "votes_verified": 810,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            7320,
+            7363
+          ],
+          "postcut": 27
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 47,
+        "seen": 62955,
+        "poll_errors": 0,
+        "outside_rounds": 7,
+        "ack": 62955,
+        "unsent": 0,
+        "rpc_errors": 10773,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 5314803,
+          "end_us": 130313937,
+          "seconds": 124.999134,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.160001,
+          "planned": 63999,
+          "sent": 63999,
+          "seen": 55365,
+          "within2": 3371,
+          "share2": 0.052673,
+          "p99_ms": 13108.851,
+          "plan_p99_ms": 13468.004
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 35,
+          "block_rate": 0.243056,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 62955,
+          "within2": 5936,
+          "share2": 0.080512,
+          "p99_ms": 13095.209,
+          "plan_p99_ms": 13430.895
+        },
+        "fixed": {
+          "begin_us": 5314803,
+          "end_us": 37314803,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 5,
+          "block_rate": 0.15625,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 14575,
+          "within2": 1354,
+          "share2": 0.082642,
+          "p99_ms": 12996.285,
+          "plan_p99_ms": 13413.925
+        }
+      },
+      {
+        "arm": "P",
+        "rate": 512,
+        "rep": 2,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 580,
+          "kill_us": [
+            7380,
+            7374
+          ],
+          "postcut": 64
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 84,
+        "seen": 69081,
+        "poll_errors": 0,
+        "outside_rounds": 18,
+        "ack": 69081,
+        "unsent": 0,
+        "rpc_errors": 4647,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4040746,
+          "end_us": 55915351,
+          "seconds": 51.874605,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.385545,
+          "planned": 26560,
+          "sent": 26560,
+          "seen": 24734,
+          "within2": 6347,
+          "share2": 0.238968,
+          "p99_ms": 10910.205,
+          "plan_p99_ms": 10910.598
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 71,
+          "block_rate": 0.493056,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 69081,
+          "within2": 19664,
+          "share2": 0.26671,
+          "p99_ms": 10858.448,
+          "plan_p99_ms": 10859.165
+        },
+        "fixed": {
+          "begin_us": 4040746,
+          "end_us": 36040746,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 9,
+          "block_rate": 0.28125,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 15136,
+          "within2": 2821,
+          "share2": 0.17218,
+          "p99_ms": 10957.542,
+          "plan_p99_ms": 10958.252
+        }
+      },
+      {
+        "arm": "C",
+        "rate": 512,
+        "rep": 2,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "failed_slots": 0,
+          "extra": 0,
+          "choices": 252,
+          "votes_verified": 502,
+          "kill_us": [
+            7369,
+            7353
+          ],
+          "postcut": 346
+        },
+        "rounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 0,
+        "late_heights": 0,
+        "blocks": 366,
+        "seen": 73728,
+        "poll_errors": 0,
+        "outside_rounds": 1,
+        "ack": 73728,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 6836766,
+          "end_us": 14604501,
+          "seconds": 7.767735,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 2.574753,
+          "planned": 3977,
+          "sent": 3977,
+          "seen": 3977,
+          "within2": 3977,
+          "share2": 1.0,
+          "p99_ms": 722.177,
+          "plan_p99_ms": 722.729
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 358,
+          "block_rate": 2.486111,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 73728,
+          "within2": 73268,
+          "share2": 0.993761,
+          "p99_ms": 1457.603,
+          "plan_p99_ms": 1458.242
+        },
+        "fixed": {
+          "begin_us": 6836766,
+          "end_us": 38836766,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 80,
+          "block_rate": 2.5,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 16384,
+          "within2": 16384,
+          "share2": 1.0,
+          "p99_ms": 722.958,
+          "plan_p99_ms": 723.332
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 497,
+      "commit_signatures": 2602
+    }
+  },
+  {
+    "group": "low3",
+    "rows": [
+      {
+        "arm": "C",
+        "rate": 128,
+        "rep": 3,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "failed_slots": 0,
+          "extra": 0,
+          "choices": 252,
+          "votes_verified": 502,
+          "kill_us": [
+            7372,
+            7426
+          ],
+          "postcut": 340
+        },
+        "rounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 0,
+        "late_heights": 0,
+        "blocks": 360,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 1,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 9846043,
+          "end_us": 17678509,
+          "seconds": 7.832466,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 2.553474,
+          "planned": 1002,
+          "sent": 1002,
+          "seen": 1002,
+          "within2": 1002,
+          "share2": 1.0,
+          "p99_ms": 720.7,
+          "plan_p99_ms": 721.491
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 352,
+          "block_rate": 2.444444,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 17937,
+          "share2": 0.973145,
+          "p99_ms": 4422.661,
+          "plan_p99_ms": 4423.148
+        },
+        "fixed": {
+          "begin_us": 9846043,
+          "end_us": 41846043,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 83,
+          "block_rate": 2.59375,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 4096,
+          "share2": 1.0,
+          "p99_ms": 721.451,
+          "plan_p99_ms": 721.953
+        }
+      },
+      {
+        "arm": "P",
+        "rate": 128,
+        "rep": 3,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 580,
+          "kill_us": [
+            7354,
+            7332
+          ],
+          "postcut": 58
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 78,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 17,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4306486,
+          "end_us": 52745168,
+          "seconds": 48.438682,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.412893,
+          "planned": 6200,
+          "sent": 6200,
+          "seen": 6200,
+          "within2": 1911,
+          "share2": 0.308226,
+          "p99_ms": 9976.033,
+          "plan_p99_ms": 9976.729
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 71,
+          "block_rate": 0.493056,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 5972,
+          "share2": 0.324002,
+          "p99_ms": 9986.146,
+          "plan_p99_ms": 9986.858
+        },
+        "fixed": {
+          "begin_us": 4306486,
+          "end_us": 36306486,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 12,
+          "block_rate": 0.375,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 1231,
+          "share2": 0.300537,
+          "p99_ms": 9987.896,
+          "plan_p99_ms": 9988.676
+        }
+      },
+      {
+        "arm": "T",
+        "rate": 128,
+        "rep": 3,
+        "trace": {
+          "votes_verified": 850,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            3240,
+            7247
+          ],
+          "postcut": 29
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 49,
+        "seen": 18432,
+        "poll_errors": 0,
+        "outside_rounds": 9,
+        "ack": 18432,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4674175,
+          "end_us": 100984641,
+          "seconds": 96.310466,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.207662,
+          "planned": 12328,
+          "sent": 12328,
+          "seen": 12328,
+          "within2": 3029,
+          "share2": 0.245701,
+          "p99_ms": 10412.75,
+          "plan_p99_ms": 10413.223
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 42,
+          "block_rate": 0.291667,
+          "planned": 18432,
+          "sent": 18432,
+          "seen": 18432,
+          "within2": 4776,
+          "share2": 0.259115,
+          "p99_ms": 10404.297,
+          "plan_p99_ms": 10405.21
+        },
+        "fixed": {
+          "begin_us": 4674175,
+          "end_us": 36674175,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 6,
+          "block_rate": 0.1875,
+          "planned": 4096,
+          "sent": 4096,
+          "seen": 4096,
+          "within2": 805,
+          "share2": 0.196533,
+          "p99_ms": 10329.847,
+          "plan_p99_ms": 10329.953
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 487,
+      "commit_signatures": 2550
+    }
+  },
+  {
+    "group": "high3",
+    "rows": [
+      {
+        "arm": "P",
+        "rate": 512,
+        "rep": 3,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "failed_slots": 9,
+          "extra": 9,
+          "choices": 0,
+          "votes_verified": 580,
+          "kill_us": [
+            7447,
+            7367
+          ],
+          "postcut": 64
+        },
+        "rounds": [
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 9,
+        "late_heights": 6,
+        "blocks": 84,
+        "seen": 69266,
+        "poll_errors": 0,
+        "outside_rounds": 18,
+        "ack": 69266,
+        "unsent": 0,
+        "rpc_errors": 4462,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 4492718,
+          "end_us": 55817816,
+          "seconds": 51.325098,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.389673,
+          "planned": 26278,
+          "sent": 26278,
+          "seen": 24723,
+          "within2": 6495,
+          "share2": 0.247165,
+          "p99_ms": 10746.842,
+          "plan_p99_ms": 10747.869
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 71,
+          "block_rate": 0.493056,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 69266,
+          "within2": 20056,
+          "share2": 0.272027,
+          "p99_ms": 10809.957,
+          "plan_p99_ms": 10810.369
+        },
+        "fixed": {
+          "begin_us": 4492718,
+          "end_us": 36492718,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 9,
+          "block_rate": 0.28125,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 15386,
+          "within2": 3225,
+          "share2": 0.196838,
+          "p99_ms": 10728.588,
+          "plan_p99_ms": 10728.64
+        }
+      },
+      {
+        "arm": "C",
+        "rate": 512,
+        "rep": 3,
+        "trace": {
+          "divergent_first": 0,
+          "divergent": 0,
+          "views_missing": 0,
+          "first_views": [
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              2
+            ]
+          ],
+          "failed_slots": 0,
+          "extra": 0,
+          "choices": 252,
+          "votes_verified": 502,
+          "kill_us": [
+            7494,
+            7324
+          ],
+          "postcut": 358
+        },
+        "rounds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "extra_rounds": 0,
+        "late_heights": 0,
+        "blocks": 378,
+        "seen": 73728,
+        "poll_errors": 0,
+        "outside_rounds": 1,
+        "ack": 73728,
+        "unsent": 0,
+        "rpc_errors": 0,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 8772758,
+          "end_us": 16101209,
+          "seconds": 7.328451,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 2.72909,
+          "planned": 3752,
+          "sent": 3752,
+          "seen": 3752,
+          "within2": 3752,
+          "share2": 1.0,
+          "p99_ms": 701.343,
+          "plan_p99_ms": 701.838
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 371,
+          "block_rate": 2.576389,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 73728,
+          "within2": 72163,
+          "share2": 0.978773,
+          "p99_ms": 3615.453,
+          "plan_p99_ms": 3616.136
+        },
+        "fixed": {
+          "begin_us": 8772758,
+          "end_us": 40772758,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 83,
+          "block_rate": 2.59375,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 16384,
+          "within2": 16384,
+          "share2": 1.0,
+          "p99_ms": 714.426,
+          "plan_p99_ms": 715.051
+        }
+      },
+      {
+        "arm": "T",
+        "rate": 512,
+        "rep": 3,
+        "trace": {
+          "votes_verified": 810,
+          "predicted": 19,
+          "matches": true,
+          "failed_slots": 19,
+          "charged_failures": 19,
+          "extra": 19,
+          "words": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "relays": 0,
+          "kill_us": [
+            7312,
+            7283
+          ],
+          "postcut": 27
+        },
+        "rounds": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "extra_rounds": 19,
+        "late_heights": 15,
+        "blocks": 47,
+        "seen": 63427,
+        "poll_errors": 0,
+        "outside_rounds": 7,
+        "ack": 63427,
+        "unsent": 0,
+        "rpc_errors": 10301,
+        "no_reply": 0,
+        "rejected": 0,
+        "ack_unread": 0,
+        "read_no_ack": 0,
+        "period": {
+          "begin_us": 5413799,
+          "end_us": 129211006,
+          "seconds": 123.797207,
+          "fully_loaded": true,
+          "blocks": 20,
+          "block_rate": 0.161555,
+          "planned": 63385,
+          "sent": 63385,
+          "seen": 55227,
+          "within2": 3687,
+          "share2": 0.058168,
+          "p99_ms": 12995.59,
+          "plan_p99_ms": 13289.059
+        },
+        "injection": {
+          "begin_us": 0,
+          "end_us": 144000000,
+          "seconds": 144.0,
+          "fully_loaded": true,
+          "blocks": 35,
+          "block_rate": 0.243056,
+          "planned": 73728,
+          "sent": 73728,
+          "seen": 63427,
+          "within2": 6277,
+          "share2": 0.085137,
+          "p99_ms": 12984.536,
+          "plan_p99_ms": 13248.942
+        },
+        "fixed": {
+          "begin_us": 5413799,
+          "end_us": 37413799,
+          "seconds": 32.0,
+          "fully_loaded": true,
+          "blocks": 5,
+          "block_rate": 0.15625,
+          "planned": 16384,
+          "sent": 16384,
+          "seen": 14674,
+          "within2": 1418,
+          "share2": 0.086548,
+          "p99_ms": 13098.2,
+          "plan_p99_ms": 13348.552
+        }
+      }
+    ],
+    "verified": {
+      "runs": 3,
+      "blocks": 509,
+      "commit_signatures": 2658
+    }
+  }
+]

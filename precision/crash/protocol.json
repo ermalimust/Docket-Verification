@@ -1,0 +1,347 @@
+{
+  "description": "Separate complete crashes on seven equal voters. First two address ranks lose consensus, app and any separate signing processes permanently after commit 20. Rank 1 receives all work. Six fresh matched groups. Preserve all attempts.",
+  "order": {
+    "low1": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "stock"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "work"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "carousel"
+        }
+      ]
+    ],
+    "high1": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "carousel"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "work"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 1,
+          "tag": "stock"
+        }
+      ]
+    ],
+    "low2": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "work"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "carousel"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "stock"
+        }
+      ]
+    ],
+    "high2": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "work"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "stock"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 2,
+          "tag": "carousel"
+        }
+      ]
+    ],
+    "low3": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "carousel"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "stock"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 128,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "work"
+        }
+      ]
+    ],
+    "high3": [
+      [
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "stock",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "P",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "stock"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "carousel",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "C",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "carousel"
+        },
+        {
+          "n": 7,
+          "case": "crash",
+          "mode": "work",
+          "rate": 512,
+          "seconds": 144,
+          "period": 20,
+          "budget": 3,
+          "arm": "T",
+          "trace": true,
+          "profile": "first",
+          "verbose": false,
+          "rep": 3,
+          "tag": "work"
+        }
+      ]
+    ]
+  },
+  "components": {
+    "design.py": "3ffd74c7ac86a76a31d5368ce4525128a5a563cc3f9056531864c519e1ab3f83",
+    "fixtures.py": "bfe0214c24dd390c9aecf19a46a8f5eef5ea333f03982e9b3795a018eccd9d7b",
+    "fleet.py": "dd491d116ff4ea797d377d23758f7e6cc619392f7ce6573683c4232b43fc061e",
+    "measure.py": "247e98b9a6d5447809343e8633a1429b5036969868632f491a868ed36f110d9d",
+    "role.py": "5539d7a956554d52efe9091cef3c606df2588527a2df149005edef4f63dede7a",
+    "bin/app": "6fa6e21c09c1fbf464a10b440818f985ad266d1b7b80c8689876893d86f64af3",
+    "bin/build.json": "12e94973552519d89cbd037814a41b1b9045544d651d846f0c9775c69edc77a4",
+    "bin/carousel": "47e6902ea2fa46a99c3424211bde088fb54f1bfdb56eb62c7d8aecd9fde2e336",
+    "bin/control": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6",
+    "bin/keys": "a5eef2a204dd953744da6c193d15690d63766b9f9d507b49fc3e1fe81a07a437",
+    "bin/native": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f",
+    "bin/regulator": "94bfec41b585fd2026fc92decc50e3afd1e2171b92931e950c4cedf64d6a65f7",
+    "bin/sender": "a847f05cbeacb9d8b27b87ea907e9fa8ca860f614c99f5024203d5ab9e624455",
+    "bin/signlab": "36afb2a1fde7644c7eda9f7dd4d76f4e8b334fb9003492c291d742c182bd335f"
+  },
+  "binaries": {
+    "linux": {
+      "files": {
+        "app": "6fa6e21c09c1fbf464a10b440818f985ad266d1b7b80c8689876893d86f64af3",
+        "carousel": "47e6902ea2fa46a99c3424211bde088fb54f1bfdb56eb62c7d8aecd9fde2e336",
+        "control": "a691ac289bf0cad5d0159ca954bdc07acddac36d733a2fa30b8e4f44111ddbd6",
+        "keys": "a5eef2a204dd953744da6c193d15690d63766b9f9d507b49fc3e1fe81a07a437",
+        "native": "571b7e75c7c7b44d7555a567ae2b0c557d7c44d65b64c105551d245886d1480f",
+        "regulator": "94bfec41b585fd2026fc92decc50e3afd1e2171b92931e950c4cedf64d6a65f7",
+        "sender": "a847f05cbeacb9d8b27b87ea907e9fa8ca860f614c99f5024203d5ab9e624455",
+        "signlab": "36afb2a1fde7644c7eda9f7dd4d76f4e8b334fb9003492c291d742c182bd335f"
+      },
+      "platform": "linux-amd64"
+    },
+    "windows": {
+      "files": {
+        "app.exe": "9a3ee98216b09e0b19e06826b8d408eb0a396f28025497e77aa00312af9902bc",
+        "carousel.exe": "797ee52c2263be902c3a87d907b67daceb0a857ab05e886c1b6f2785462dfb0a",
+        "control.exe": "f987ce4a8a51964dc6d27aef956c7cd057fcdefb6b0e6c8702b9159ce7215c8d",
+        "keys.exe": "00c9294fcbd73272ba1ec0d458c11761cd76a47c45ef26987d5830b49d6c22d7",
+        "native.exe": "edf80d9ef7ebf164bd7f77775b73f3e4b4baec0b8194d35b5d3ba80c9a9246b3",
+        "regulator.exe": "32c3c73a7fbae862150a54a0fe89c8467d37e9f838c39966880f1df7deb32dc2",
+        "sender.exe": "95a2f6f52adbe93048027736073ca670c61649ec2f3f140d4f6e3dd2b6703d4e",
+        "signlab.exe": "6e455ea82017563519f0815f71ed28c5748199fa34e58215cba3c00dfbd010e4"
+      },
+      "platform": "windows-amd64"
+    }
+  },
+  "source": {
+    "warmup.go": "605e82d258bbefc6e30a7de59a545026beaf301e7afd82d8829335906e8e6cf7",
+    "build.py": "4f25c0332a3790d8f3348d50223d3c5cb3a72b86a8057ecaf92831275613f3f8"
+  }
+}
