@@ -161,3 +161,7 @@ statistical plots in SVG, PDF and PNG. That separate tool uses Matplotlib and Nu
 ## Time to serve private queues
 
 [Recount the separate three-region study](private_queue/README.md) with `python -B precision/private_queue/check.py` from the repository root. Twelve matched triples compare Work, native CometBFT and round robin. The script uses one observer per network and keeps the three peers together within each comparison.
+
+## Three-region high load and overload
+
+[Recompute the matched Work, Stock and RR comparisons](overload/README.md) from the repository root with `python -B precision/overload/report.py`. This reads the original client and block timestamps and reconstructs Table S16. Use `python -B precision/overload/check.py` for full signed input and application replay. The study uses separate hosts from the earlier measurements.

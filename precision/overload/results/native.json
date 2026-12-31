@@ -1,0 +1,62 @@
+[
+  {
+    "blocks": 734,
+    "commit_signatures": 2838,
+    "runs": 3
+  },
+  {
+    "blocks": 689,
+    "commit_signatures": 2652,
+    "runs": 3
+  },
+  {
+    "blocks": 631,
+    "commit_signatures": 2426,
+    "runs": 3
+  },
+  {
+    "blocks": 559,
+    "commit_signatures": 2184,
+    "runs": 3
+  },
+  {
+    "blocks": 555,
+    "commit_signatures": 2164,
+    "runs": 3
+  },
+  {
+    "blocks": 651,
+    "commit_signatures": 2534,
+    "runs": 3
+  },
+  {
+    "blocks": 276,
+    "commit_signatures": 1091,
+    "runs": 3
+  },
+  {
+    "blocks": 346,
+    "commit_signatures": 1365,
+    "runs": 3
+  },
+  {
+    "blocks": 283,
+    "commit_signatures": 1115,
+    "runs": 3
+  },
+  {
+    "blocks": 315,
+    "commit_signatures": 1245,
+    "runs": 3
+  },
+  {
+    "blocks": 325,
+    "commit_signatures": 1282,
+    "runs": 3
+  },
+  {
+    "blocks": 324,
+    "commit_signatures": 1269,
+    "runs": 3
+  }
+]

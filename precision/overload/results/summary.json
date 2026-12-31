@@ -1,0 +1,1096 @@
+{
+  "1024": {
+    "RR": {
+      "ack_p99_ms_range": [
+        109.731,
+        115.488,
+        118.128
+      ],
+      "acknowledged_unseen": 0,
+      "acknowledged_unseen_pct": 0.0,
+      "ambiguous": 0,
+      "ambiguous_pct": 0.0,
+      "at_end_acknowledged_unseen": 2910,
+      "at_end_acknowledged_unseen_pct": 0.98674,
+      "blocks": 481,
+      "by_2s": 294868,
+      "by_2s_pct": 99.98508,
+      "by_2s_range": [
+        98260,
+        98304,
+        98304
+      ],
+      "criterion_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "flags": 0,
+      "lag_ms_99_range": [
+        1384.31,
+        1427.948,
+        1446.248
+      ],
+      "late_dispatch_p99_ms_range": [
+        140.031,
+        158.432,
+        182.909
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 294868,
+      "observed_pct": 99.98508,
+      "passed": 3,
+      "planned": 294912,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 294868,
+      "positive_pct": 99.98508,
+      "post2": 294868,
+      "post2_pct": 99.98508,
+      "post2_range": [
+        98260,
+        98304,
+        98304
+      ],
+      "rate72_range": [
+        1017.555556,
+        1026.652778,
+        1027.833333
+      ],
+      "rpc": 0,
+      "rpc_pct": 0.0,
+      "scheduled_ms_99_range": [
+        1423.938,
+        1464.924,
+        1467.909
+      ],
+      "seen_in": 291902,
+      "seen_in_pct": 98.97936,
+      "seen_in_range": [
+        96739,
+        97524,
+        97639
+      ],
+      "sent": 294868,
+      "sent_pct": 99.98508,
+      "slope_range": [
+        -0.876726,
+        3.145893,
+        3.71871
+      ],
+      "throughput_range": [
+        1007.697917,
+        1015.875,
+        1017.072917
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 44,
+      "unsent_pct": 0.01492,
+      "unsent_range": [
+        0,
+        0,
+        44
+      ],
+      "verified_height": 591
+    },
+    "Stock": {
+      "ack_p99_ms_range": [
+        28.135,
+        28.635,
+        28.743
+      ],
+      "acknowledged_unseen": 0,
+      "acknowledged_unseen_pct": 0.0,
+      "ambiguous": 0,
+      "ambiguous_pct": 0.0,
+      "at_end_acknowledged_unseen": 1202,
+      "at_end_acknowledged_unseen_pct": 0.40758,
+      "blocks": 886,
+      "by_2s": 294912,
+      "by_2s_pct": 100.0,
+      "by_2s_range": [
+        98304,
+        98304,
+        98304
+      ],
+      "criterion_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "flags": 0,
+      "lag_ms_99_range": [
+        620.588,
+        640.994,
+        680.333
+      ],
+      "late_dispatch_p99_ms_range": [
+        6.78,
+        8.012,
+        10.012
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 294912,
+      "observed_pct": 100.0,
+      "passed": 3,
+      "planned": 294912,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 294912,
+      "positive_pct": 100.0,
+      "post2": 294912,
+      "post2_pct": 100.0,
+      "post2_range": [
+        98304,
+        98304,
+        98304
+      ],
+      "rate72_range": [
+        1022.097222,
+        1024.5,
+        1024.875
+      ],
+      "rpc": 0,
+      "rpc_pct": 0.0,
+      "scheduled_ms_99_range": [
+        623.965,
+        642.121,
+        680.839
+      ],
+      "seen_in": 293709,
+      "seen_in_pct": 99.59208,
+      "seen_in_range": [
+        97833,
+        97851,
+        98025
+      ],
+      "sent": 294912,
+      "sent_pct": 100.0,
+      "slope_range": [
+        -1.007301,
+        0.47998,
+        0.48496
+      ],
+      "throughput_range": [
+        1019.09375,
+        1019.28125,
+        1021.09375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 0,
+      "unsent_pct": 0.0,
+      "unsent_range": [
+        0,
+        0,
+        0
+      ],
+      "verified_height": 915
+    },
+    "Work": {
+      "ack_p99_ms_range": [
+        126.75,
+        136.626,
+        150.083
+      ],
+      "acknowledged_unseen": 0,
+      "acknowledged_unseen_pct": 0.0,
+      "ambiguous": 0,
+      "ambiguous_pct": 0.0,
+      "at_end_acknowledged_unseen": 3279,
+      "at_end_acknowledged_unseen_pct": 1.11186,
+      "blocks": 443,
+      "by_2s": 294890,
+      "by_2s_pct": 99.99254,
+      "by_2s_range": [
+        98282,
+        98304,
+        98304
+      ],
+      "criterion_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "flags": 0,
+      "lag_ms_99_range": [
+        1383.412,
+        1448.88,
+        1527.294
+      ],
+      "late_dispatch_p99_ms_range": [
+        144.277,
+        191.5,
+        218.474
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 294890,
+      "observed_pct": 99.99254,
+      "passed": 3,
+      "planned": 294912,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 294890,
+      "positive_pct": 99.99254,
+      "post2": 294890,
+      "post2_pct": 99.99254,
+      "post2_range": [
+        98282,
+        98304,
+        98304
+      ],
+      "rate72_range": [
+        1013.666667,
+        1017.888889,
+        1031.680556
+      ],
+      "rpc": 0,
+      "rpc_pct": 0.0,
+      "scheduled_ms_99_range": [
+        1424.686,
+        1470.157,
+        1575.943
+      ],
+      "seen_in": 291569,
+      "seen_in_pct": 98.86644,
+      "seen_in_range": [
+        96783,
+        97174,
+        97612
+      ],
+      "sent": 294890,
+      "sent_pct": 99.99254,
+      "slope_range": [
+        -0.21883,
+        2.289068,
+        2.4051
+      ],
+      "throughput_range": [
+        1008.15625,
+        1012.229167,
+        1016.791667
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 407,
+      "unsent": 22,
+      "unsent_pct": 0.00746,
+      "unsent_range": [
+        0,
+        0,
+        22
+      ],
+      "verified_height": 548
+    }
+  },
+  "1536": {
+    "RR": {
+      "ack_p99_ms_range": [
+        239.789,
+        244.037,
+        246.072
+      ],
+      "acknowledged_unseen": 1191,
+      "acknowledged_unseen_pct": 0.26923,
+      "ambiguous": 62549,
+      "ambiguous_pct": 14.13959,
+      "at_end_acknowledged_unseen": 12164,
+      "at_end_acknowledged_unseen_pct": 2.74975,
+      "blocks": 163,
+      "by_2s": 20029,
+      "by_2s_pct": 4.52768,
+      "by_2s_range": [
+        5723,
+        7103,
+        7203
+      ],
+      "criterion_counts": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3595.654,
+        3601.703,
+        3603.938
+      ],
+      "late_dispatch_p99_ms_range": [
+        779.774,
+        815.963,
+        851.102
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 377168,
+      "observed_pct": 85.26114,
+      "passed": 0,
+      "planned": 442368,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 378359,
+      "positive_pct": 85.53037,
+      "post2": 31411,
+      "post2_pct": 7.10065,
+      "post2_range": [
+        9695,
+        10232,
+        11484
+      ],
+      "rate72_range": [
+        1287.513889,
+        1298.819444,
+        1299.541667
+      ],
+      "rpc": 62549,
+      "rpc_pct": 14.13959,
+      "scheduled_ms_99_range": [
+        3958.987,
+        3961.611,
+        3964.399
+      ],
+      "seen_in": 366099,
+      "seen_in_pct": 82.75892,
+      "seen_in_range": [
+        121829,
+        122077,
+        122193
+      ],
+      "sent": 440908,
+      "sent_pct": 99.66996,
+      "slope_range": [
+        235.299266,
+        235.57371,
+        239.966289
+      ],
+      "throughput_range": [
+        1269.052083,
+        1271.635417,
+        1272.84375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 1460,
+      "unsent_pct": 0.33004,
+      "unsent_range": [
+        58,
+        140,
+        1262
+      ],
+      "verified_height": 400
+    },
+    "Stock": {
+      "ack_p99_ms_range": [
+        36.662,
+        37.73,
+        38.364
+      ],
+      "acknowledged_unseen": 0,
+      "acknowledged_unseen_pct": 0.0,
+      "ambiguous": 0,
+      "ambiguous_pct": 0.0,
+      "at_end_acknowledged_unseen": 2475,
+      "at_end_acknowledged_unseen_pct": 0.55949,
+      "blocks": 866,
+      "by_2s": 442367,
+      "by_2s_pct": 99.99977,
+      "by_2s_range": [
+        147455,
+        147456,
+        147456
+      ],
+      "criterion_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "flags": 0,
+      "lag_ms_99_range": [
+        658.207,
+        697.627,
+        715.302
+      ],
+      "late_dispatch_p99_ms_range": [
+        65.603,
+        76.953,
+        84.725
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 442367,
+      "observed_pct": 99.99977,
+      "passed": 3,
+      "planned": 442368,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 442367,
+      "positive_pct": 99.99977,
+      "post2": 442367,
+      "post2_pct": 99.99977,
+      "post2_range": [
+        147455,
+        147456,
+        147456
+      ],
+      "rate72_range": [
+        1532.444444,
+        1536.222222,
+        1542.583333
+      ],
+      "rpc": 0,
+      "rpc_pct": 0.0,
+      "scheduled_ms_99_range": [
+        684.287,
+        711.826,
+        728.253
+      ],
+      "seen_in": 439864,
+      "seen_in_pct": 99.43396,
+      "seen_in_range": [
+        146173,
+        146582,
+        147109
+      ],
+      "sent": 442367,
+      "sent_pct": 99.99977,
+      "slope_range": [
+        -1.45002,
+        -0.522936,
+        1.392003
+      ],
+      "throughput_range": [
+        1522.635417,
+        1526.895833,
+        1532.385417
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 1,
+      "unsent_pct": 0.00023,
+      "unsent_range": [
+        0,
+        0,
+        1
+      ],
+      "verified_height": 971
+    },
+    "Work": {
+      "ack_p99_ms_range": [
+        236.469,
+        241.433,
+        245.632
+      ],
+      "acknowledged_unseen": 1308,
+      "acknowledged_unseen_pct": 0.29568,
+      "ambiguous": 63410,
+      "ambiguous_pct": 14.33422,
+      "at_end_acknowledged_unseen": 12328,
+      "at_end_acknowledged_unseen_pct": 2.78682,
+      "blocks": 162,
+      "by_2s": 19567,
+      "by_2s_pct": 4.42324,
+      "by_2s_range": [
+        6018,
+        6407,
+        7142
+      ],
+      "criterion_counts": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3602.081,
+        3608.325,
+        3610.321
+      ],
+      "late_dispatch_p99_ms_range": [
+        794.233,
+        797.694,
+        803.679
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 376329,
+      "observed_pct": 85.07148,
+      "passed": 0,
+      "planned": 442368,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 377637,
+      "positive_pct": 85.36716,
+      "post2": 28095,
+      "post2_pct": 6.35105,
+      "post2_range": [
+        8135,
+        9674,
+        10286
+      ],
+      "rate72_range": [
+        1266.125,
+        1288.055556,
+        1304.138889
+      ],
+      "rpc": 63410,
+      "rpc_pct": 14.33422,
+      "scheduled_ms_99_range": [
+        3921.57,
+        3936.975,
+        3938.779
+      ],
+      "seen_in": 365277,
+      "seen_in_pct": 82.57311,
+      "seen_in_range": [
+        120870,
+        122042,
+        122365
+      ],
+      "sent": 441047,
+      "sent_pct": 99.70138,
+      "slope_range": [
+        241.792956,
+        242.396745,
+        245.329662
+      ],
+      "throughput_range": [
+        1259.0625,
+        1271.270833,
+        1274.635417
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 130,
+      "unsent": 1321,
+      "unsent_pct": 0.29862,
+      "unsent_range": [
+        0,
+        0,
+        1321
+      ],
+      "verified_height": 394
+    }
+  },
+  "2048": {
+    "RR": {
+      "ack_p99_ms_range": [
+        233.113,
+        235.679,
+        244.459
+      ],
+      "acknowledged_unseen": 547,
+      "acknowledged_unseen_pct": 0.27822,
+      "ambiguous": 65386,
+      "ambiguous_pct": 33.25704,
+      "at_end_acknowledged_unseen": 11694,
+      "at_end_acknowledged_unseen_pct": 5.94788,
+      "blocks": 57,
+      "by_2s": 8406,
+      "by_2s_pct": 4.27551,
+      "by_2s_range": [
+        2516,
+        2873,
+        3017
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3571.132,
+        3615.131,
+        3633.439
+      ],
+      "late_dispatch_p99_ms_range": [
+        570.415,
+        613.949,
+        718.132
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 130171,
+      "observed_pct": 66.20839,
+      "planned": 196608,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 130718,
+      "positive_pct": 66.48661,
+      "post2": 8793,
+      "post2_pct": 4.47235,
+      "post2_range": [
+        2623,
+        2908,
+        3262
+      ],
+      "rpc": 65386,
+      "rpc_pct": 33.25704,
+      "scheduled_ms_99_range": [
+        3738.33,
+        3740.782,
+        3859.511
+      ],
+      "seen_in": 118989,
+      "seen_in_pct": 60.52094,
+      "seen_in_range": [
+        39015,
+        39775,
+        40199
+      ],
+      "sent": 196104,
+      "sent_pct": 99.74365,
+      "throughput_range": [
+        1219.21875,
+        1242.96875,
+        1256.21875
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 504,
+      "unsent_pct": 0.25635,
+      "unsent_range": [
+        1,
+        1,
+        502
+      ],
+      "verified_height": 270
+    },
+    "Stock": {
+      "ack_p99_ms_range": [
+        26.178,
+        27.615,
+        28.331
+      ],
+      "acknowledged_unseen": 0,
+      "acknowledged_unseen_pct": 0.0,
+      "ambiguous": 0,
+      "ambiguous_pct": 0.0,
+      "at_end_acknowledged_unseen": 2880,
+      "at_end_acknowledged_unseen_pct": 1.46484,
+      "blocks": 250,
+      "by_2s": 196607,
+      "by_2s_pct": 99.99949,
+      "by_2s_range": [
+        65535,
+        65536,
+        65536
+      ],
+      "flags": 0,
+      "lag_ms_99_range": [
+        768.46,
+        807.872,
+        828.749
+      ],
+      "late_dispatch_p99_ms_range": [
+        35.977,
+        41.247,
+        44.865
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 196607,
+      "observed_pct": 99.99949,
+      "planned": 196608,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 196607,
+      "positive_pct": 99.99949,
+      "post2": 196607,
+      "post2_pct": 99.99949,
+      "post2_range": [
+        65535,
+        65536,
+        65536
+      ],
+      "rpc": 0,
+      "rpc_pct": 0.0,
+      "scheduled_ms_99_range": [
+        774.071,
+        819.063,
+        844.813
+      ],
+      "seen_in": 193722,
+      "seen_in_pct": 98.5321,
+      "seen_in_range": [
+        63959,
+        64814,
+        64949
+      ],
+      "sent": 196607,
+      "sent_pct": 99.99949,
+      "throughput_range": [
+        1998.71875,
+        2025.4375,
+        2029.65625
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 1,
+      "unsent_pct": 0.00051,
+      "unsent_range": [
+        0,
+        0,
+        1
+      ],
+      "verified_height": 350
+    },
+    "Work": {
+      "ack_p99_ms_range": [
+        240.461,
+        242.058,
+        242.286
+      ],
+      "acknowledged_unseen": 585,
+      "acknowledged_unseen_pct": 0.29755,
+      "ambiguous": 65023,
+      "ambiguous_pct": 33.07241,
+      "at_end_acknowledged_unseen": 10735,
+      "at_end_acknowledged_unseen_pct": 5.4601,
+      "blocks": 57,
+      "by_2s": 9130,
+      "by_2s_pct": 4.64376,
+      "by_2s_range": [
+        2953,
+        2972,
+        3205
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3629.711,
+        3634.735,
+        3641.259
+      ],
+      "late_dispatch_p99_ms_range": [
+        647.345,
+        647.361,
+        681.981
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 129756,
+      "observed_pct": 65.99731,
+      "planned": 196608,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 130341,
+      "positive_pct": 66.29486,
+      "post2": 9557,
+      "post2_pct": 4.86094,
+      "post2_range": [
+        3123,
+        3206,
+        3228
+      ],
+      "rpc": 65023,
+      "rpc_pct": 33.07241,
+      "scheduled_ms_99_range": [
+        3726.849,
+        3859.833,
+        3957.529
+      ],
+      "seen_in": 119542,
+      "seen_in_pct": 60.80221,
+      "seen_in_range": [
+        39059,
+        40208,
+        40275
+      ],
+      "sent": 195364,
+      "sent_pct": 99.36727,
+      "throughput_range": [
+        1220.59375,
+        1256.5,
+        1258.59375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 18,
+      "unsent": 1244,
+      "unsent_pct": 0.63273,
+      "unsent_range": [
+        0,
+        316,
+        928
+      ],
+      "verified_height": 285
+    }
+  },
+  "4096": {
+    "RR": {
+      "ack_p99_ms_range": [
+        217.54,
+        220.904,
+        235.908
+      ],
+      "acknowledged_unseen": 590,
+      "acknowledged_unseen_pct": 0.15004,
+      "ambiguous": 262130,
+      "ambiguous_pct": 66.66311,
+      "at_end_acknowledged_unseen": 8106,
+      "at_end_acknowledged_unseen_pct": 2.06146,
+      "blocks": 54,
+      "by_2s": 4024,
+      "by_2s_pct": 1.02336,
+      "by_2s_range": [
+        1004,
+        1198,
+        1822
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3573.274,
+        3611.201,
+        3640.354
+      ],
+      "late_dispatch_p99_ms_range": [
+        644.38,
+        799.367,
+        933.273
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 129647,
+      "observed_pct": 32.97094,
+      "planned": 393216,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 130237,
+      "positive_pct": 33.12098,
+      "post2": 4145,
+      "post2_pct": 1.05413,
+      "post2_range": [
+        1004,
+        1318,
+        1823
+      ],
+      "rpc": 262130,
+      "rpc_pct": 66.66311,
+      "scheduled_ms_99_range": [
+        3737.183,
+        3743.421,
+        3853.982
+      ],
+      "seen_in": 122067,
+      "seen_in_pct": 31.04324,
+      "seen_in_range": [
+        40491,
+        40572,
+        41004
+      ],
+      "sent": 392367,
+      "sent_pct": 99.78409,
+      "throughput_range": [
+        1265.34375,
+        1267.875,
+        1281.375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 849,
+      "unsent_pct": 0.21591,
+      "unsent_range": [
+        2,
+        334,
+        513
+      ],
+      "verified_height": 298
+    },
+    "Stock": {
+      "ack_p99_ms_range": [
+        45.126,
+        46.237,
+        47.453
+      ],
+      "acknowledged_unseen": 277,
+      "acknowledged_unseen_pct": 0.07044,
+      "ambiguous": 54120,
+      "ambiguous_pct": 13.76343,
+      "at_end_acknowledged_unseen": 11123,
+      "at_end_acknowledged_unseen_pct": 2.82873,
+      "blocks": 138,
+      "by_2s": 338782,
+      "by_2s_pct": 86.15672,
+      "by_2s_range": [
+        112257,
+        113029,
+        113496
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        1680.692,
+        1720.239,
+        1780.556
+      ],
+      "late_dispatch_p99_ms_range": [
+        184.215,
+        189.163,
+        197.595
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 338814,
+      "observed_pct": 86.16486,
+      "planned": 393216,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 339091,
+      "positive_pct": 86.2353,
+      "post2": 338782,
+      "post2_pct": 86.15672,
+      "post2_range": [
+        112257,
+        113029,
+        113496
+      ],
+      "rpc": 54120,
+      "rpc_pct": 13.76343,
+      "scheduled_ms_99_range": [
+        1680.899,
+        1720.398,
+        1780.914
+      ],
+      "seen_in": 327940,
+      "seen_in_pct": 83.39945,
+      "seen_in_range": [
+        107733,
+        109844,
+        110363
+      ],
+      "sent": 393211,
+      "sent_pct": 99.99873,
+      "throughput_range": [
+        3366.65625,
+        3432.625,
+        3448.84375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 0,
+      "unsent": 5,
+      "unsent_pct": 0.00127,
+      "unsent_range": [
+        0,
+        0,
+        5
+      ],
+      "verified_height": 380
+    },
+    "Work": {
+      "ack_p99_ms_range": [
+        222.341,
+        238.159,
+        243.081
+      ],
+      "acknowledged_unseen": 791,
+      "acknowledged_unseen_pct": 0.20116,
+      "ambiguous": 260690,
+      "ambiguous_pct": 66.2969,
+      "at_end_acknowledged_unseen": 8946,
+      "at_end_acknowledged_unseen_pct": 2.27509,
+      "blocks": 54,
+      "by_2s": 4102,
+      "by_2s_pct": 1.04319,
+      "by_2s_range": [
+        801,
+        1219,
+        2082
+      ],
+      "flags": 3,
+      "lag_ms_99_range": [
+        3536.121,
+        3600.423,
+        3628.859
+      ],
+      "late_dispatch_p99_ms_range": [
+        751.012,
+        836.587,
+        1040.264
+      ],
+      "negative": 0,
+      "negative_pct": 0.0,
+      "nonzero": 0,
+      "observed": 130857,
+      "observed_pct": 33.27866,
+      "planned": 393216,
+      "planned_pct": 100.0,
+      "poll_errors": 0,
+      "positive": 131648,
+      "positive_pct": 33.47982,
+      "post2": 4281,
+      "post2_pct": 1.08871,
+      "post2_range": [
+        932,
+        1219,
+        2130
+      ],
+      "rpc": 260690,
+      "rpc_pct": 66.2969,
+      "scheduled_ms_99_range": [
+        3808.273,
+        3831.024,
+        4250.535
+      ],
+      "seen_in": 122692,
+      "seen_in_pct": 31.20219,
+      "seen_in_range": [
+        40672,
+        40801,
+        41219
+      ],
+      "sent": 392338,
+      "sent_pct": 99.77671,
+      "throughput_range": [
+        1271.0,
+        1275.03125,
+        1288.09375
+      ],
+      "transport": 0,
+      "transport_pct": 0.0,
+      "trials": 3,
+      "unequal": 21,
+      "unsent": 878,
+      "unsent_pct": 0.22329,
+      "unsent_range": [
+        0,
+        1,
+        877
+      ],
+      "verified_height": 286
+    }
+  }
+}
