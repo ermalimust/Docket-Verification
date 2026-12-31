@@ -7,6 +7,61 @@ three policies **within** a group. This deployment has its own keys, timings and
 fault model. The [omission study](../carousel/) kept the same two address ranks
 voting. Neither study adds trials to the original 114.
 
+## Seven-member schedules and two-second completions (S7.2, S12)
+
+Run from the repository root with Python 3.11 or later. The standard library
+is sufficient. The script reads local data and writes only to standard output.
+
+~~~console
+python -B precision/crash/compare.py
+python -B precision/crash/compare.py --json
+~~~
+
+The second command produces [comparison.json](results/comparison.json),
+including the seven address ranks in ascending order, per-height retry
+counts, all 18 observations and medians by rate. Both commands recompute
+the results from the traces. The JSON file is a reference output.
+
+**Scheduling calculation (S7.2).** Start with zero priorities, seven equal
+votes, a 20-block period, baseline 1 and resolution 16. Give the full award
+to one worker. With first-round commits at every height, budget 3 gives
+positions 1, 4, 7, 10, 11, 14, 17 and 20 for every worker rank. Budget 2
+gives seven positions. For the two failures at ranks 1 and 2, with the
+award on rank 1, the predicted misses are 19 and 15 respectively. The
+regional trials used budget 3. Budget 2 is a calculation only.
+
+The [Carousel port](../carousel/carousel.go) excludes the last two distinct
+authors on first choices. For a retry-free sequence, the script maximizes
+one author's count over a relaxation that allows any other eligible author.
+The resulting ceiling is seven in 20. An eighth block cannot precede
+position 22. This bound does not require position 22 to be attainable.
+These are block positions, with no claim about elapsed queue time.
+
+**Observed requests (S12).** Let t be the client's first read of block 20
+for that network. Take the requests scheduled in [t, t + 32 s), even
+if dispatch failed. Count each request whose first read was at most two
+seconds after its scheduled time. A read after the window can still qualify.
+The window starts at this observed block, not at a synchronized kill time.
+Each arm has three independent networks per rate. Counts and medians below
+come from the recorded block contents and read times.
+
+| Requests/s | Rule | Group 1 | Group 2 | Group 3 | Median | Scheduled per run |
+|---:|:---|---:|---:|---:|---:|---:|
+| 128 | Work | 802 | 775 | 805 | 802 | 4,096 |
+| 128 | Stock | 1,172 | 1,158 | 1,231 | 1,172 | 4,096 |
+| 128 | Carousel | 3,746 | 4,096 | 4,096 | 4,096 | 4,096 |
+| 512 | Work | 1,477 | 1,354 | 1,418 | 1,418 | 16,384 |
+| 512 | Stock | 2,849 | 2,821 | 3,225 | 2,849 | 16,384 |
+| 512 | Carousel | 14,830 | 16,384 | 16,384 | 16,384 | 16,384 |
+
+Compare `fixed_within2` with `fixed_planned` in [trials.csv](results/trials.csv).
+The field `fixed_seen` includes later reads through follow-up. The field
+`injection_within2` refers to the entire 144 s offer, including the period
+before the stop. Block counts in the same 32 s use the read interval
+(t, t + 32 s], excluding block 20. The script checks capture hashes, exit
+records and signer identities. For cryptographic signature checks use
+the separate replay below.
+
 ## Recount the results
 
 From the repository root with Python 3.11+ and no network connection, run

@@ -1,5 +1,17 @@
 # Docket with resolution 16 and matched fault experiments
 
+## Seven-member schedules and the 32-second request window (S7.2, S12)
+
+From the repository root with Python 3.11+ and no network connection:
+
+~~~console
+python -B precision/crash/compare.py
+~~~
+
+This prints the calculated block positions, the Carousel spacing bound and
+the per-group two-second completion counts for each offer. The
+[comparison guide](crash/README.md) defines both clocks and links the JSON output.
+
 ## Two validators stop completely (Table V and Supplement Table S17)
 
 Run `python -B precision/crash/report.py` from the repository root. This command checks
