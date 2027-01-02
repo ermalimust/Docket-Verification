@@ -1,5 +1,24 @@
 # Docket with resolution 16 and matched fault experiments
 
+## Worker blocks and local checks (VII-I, S13 and S14)
+
+Run from the repository root. Use Python 3.11 or later. The first command
+uses the standard library. The second requires the cryptography package.
+
+~~~console
+python -B precision/sigcache/creators.py
+python -B precision/local4/replay.py
+python -B precision/local4/tails.py precision/crash
+~~~
+
+The [worker counts](sigcache/README.md) use the 36 matched regional
+records. The [four local trials](local4/README.md) provide the sparse
+settlement check and Table S18. The third command groups delayed requests
+from the separate two-crash trials (S12). The local folder contains
+the same 35 files as the standalone S13 archive. No extra data download
+is needed. To use the paths in the local guide start in precision/local4
+and supply an absolute path for the native verifier directory.
+
 ## Reusing verified signatures (VII-D, VII-E and Supplement S14)
 
 Run from the repository root with Python 3.11 or later. These commands

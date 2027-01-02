@@ -1,0 +1,128 @@
+{
+  "c2": {
+    "weights": [
+      48,
+      16,
+      16,
+      16
+    ],
+    "active_seconds": 93.601718,
+    "omissions": 19,
+    "precommitted": 20,
+    "words": [
+      "12",
+      "13",
+      "4",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13"
+    ],
+    "blocks": 96,
+    "read": 15360,
+    "claims_before": 600,
+    "native": {
+      "commits": 96,
+      "envelopes": 96,
+      "file": "row.json.gz",
+      "votes": 920
+    }
+  },
+  "c3": {
+    "weights": [
+      64,
+      16,
+      16,
+      16
+    ],
+    "active_seconds": 96.232738,
+    "omissions": 20,
+    "precommitted": 20,
+    "words": [
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13",
+      "14",
+      "12",
+      "13"
+    ],
+    "blocks": 98,
+    "read": 15360,
+    "claims_before": 686,
+    "native": {
+      "commits": 98,
+      "envelopes": 98,
+      "file": "row.json.gz",
+      "votes": 944
+    }
+  },
+  "flat": {
+    "weights": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "active_seconds": 41.547556,
+    "omissions": 7,
+    "precommitted": 20,
+    "words": [
+      "12",
+      "3",
+      "4",
+      "12",
+      "3",
+      "4",
+      "12",
+      "3",
+      "4",
+      "12",
+      "3",
+      "4",
+      "12",
+      "3",
+      "4",
+      "12",
+      "3",
+      "4",
+      "12",
+      "3"
+    ],
+    "blocks": 220,
+    "read": 15360,
+    "claims_before": 652,
+    "native": {
+      "commits": 220,
+      "envelopes": 220,
+      "file": "row.json.gz",
+      "votes": 1816
+    }
+  }
+}

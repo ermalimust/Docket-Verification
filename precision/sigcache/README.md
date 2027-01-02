@@ -24,6 +24,14 @@ The verifier regenerates each complete signed fixture from the compact input, ch
 
 The native pass checks 6,245 blocks and 24,438 commit signatures. Python alone checks the application and measurement data. Use a fresh output directory for each invocation. The five CSVs should match tables/. The commit signature count in summary.json requires the native pass.
 
+## Who created the blocks? (Section VII-I and Supplement S14)
+
+    python -B creators.py
+
+For each signed workload the worker is the unique address named three times in the six-claim cycle. The script checks every recorded author against the block header, includes all first ingress reads from time zero through the end of injection and counts each height once. It includes the initially equal period and excludes follow-up. The post-height-20 columns give a separate sensitivity check. Groups run in the same order within each arm. Divide pooled counts by 288 seconds at the lower two offers or 96 seconds at the higher two. A shared request can appear in anyone's block. The final column counts reads of such requests naming the worker independently of who created the block.
+
+Caching is off by default. Reuse is a deployment option for repeated checks of identical signatures. For the matched 96-second runs, the worker created 253 vs 217 blocks with caching vs Stock at 1,024 requests/s and 191 vs 215 at 1,536/s. For the corresponding uncached Work arm the counts were 156 and 54. All three comparisons have the same sign within each rate. The 32-second runs at the upper two offers describe bursts.
+
 ## Rebuilding the application
 
 Check out the pinned revision into a separate directory. Use the GitHub project's documented dependencies, including Go 1.26.5 for binary matching. From the repository root run the following command once.
