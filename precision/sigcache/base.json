@@ -1,0 +1,10 @@
+{
+  "overload": {
+    "build.py": "ff6d4f5a9c8d1767c5151095832a6b2ec42e5b98939f518220e10d2643624ef2",
+    "sender.go": "58517a8a440225a75792d118e1d5fe25192ba2ee849f284709846560188111ce"
+  },
+  "blocks": {
+    "windows-amd64": "0ebf0d9d91efc50d31a87e7b149a295ae32da8f9096018f618797b21f09f08ba",
+    "linux-amd64": "8cf809a1b74548d6ac583ca6b544719bdfaba803868a4caea5dbef468b855dd3"
+  }
+}

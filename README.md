@@ -5,6 +5,23 @@ This repository contains the test programs, public records and analysis
 for the recovery and load experiments. It includes no production configuration.
 The laboratory signers and deterministic fixtures are unsuitable for deployment.
 
+## Reusing verified signatures (VII-D, VII-E and Supplement S14)
+
+Run from the repository root with Python 3.11 or later. These commands
+use the standard library and make no network requests.
+
+~~~console
+python -B precision/sigcache/table.py
+python -B precision/sigcache/audit.py
+~~~
+
+The first command prints the rows of Table S19 and the matched effects.
+The second checks all 36 timing records against the signed-input manifests
+and recomputes the two deadline measures. The [experiment guide](precision/sigcache/README.md)
+also covers the Go application overlay, fresh builds, full replay and
+per-validator counters. These trials form a separate experiment from the
+Work, RR and Stock comparison in Table S16.
+
 ## Seven-member schedules and the 32-second request window (S7.2, S12)
 
 From the repository root with Python 3.11+ and no network connection:
